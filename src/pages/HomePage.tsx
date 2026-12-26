@@ -1,122 +1,39 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Arrow, DemoTag, Ltr, MenuIcon } from './ui'
-import { byId, destinations, feels, heroStops, pendingFields, trips, type FeelId, type Scope, type Trip } from './data'
+import { Link } from 'react-router'
+import { useCompare } from '../compare/useCompare'
+import ComparePanel from '../components/ComparePanel'
+import { PRIMARY_CTA as CTA } from '../components/siteNav'
+import { Arrow, DemoNotice, DemoTag, Eyebrow, RouteLine, useDocumentTitle } from '../components/ui'
+import { byId, destinations, feels, heroStops, type FeelId, type Scope } from '../data/landing'
+import { daysLabel, featuredPackages, formatPrice, typeLabel, type TravelPackage } from '../data/packages'
 
-// DreamWay Travel homepage — "Route Lines" direction.
-// Provisional tokens: ink #0E1B1A · bone #F4F1EA · green #0F4C45 · signal #FF5A1F.
+// DreamWay Travel landing page — "Route Lines" direction with the approved brand palette.
 // Radii: cards rounded-3xl · controls rounded-xl · chips rounded-full.
 
-const navLinks = [
-  { href: '#feel', label: 'ابدأ بإحساس' },
-  { href: '#destinations', label: 'الوجهات' },
-  { href: '#trips', label: 'الرحلات' },
-  { href: '#how', label: 'إزاي بنخطّط' },
-]
-
-const PRIMARY_CTA = 'اختار إحساس رحلتك'
+const PRIMARY_CTA = CTA.label
 const scopeLabel: Record<Scope, string> = { in: 'داخل مصر', out: 'خارج مصر' }
 
-const compareRows: [string, ((t: Trip) => string) | null][] = [
-  ['المسار', (t) => t.route.join(' ← ')],
-  ['المدة', (t) => `${t.days} أيام`],
-  ['الطابع', (t) => t.style],
-  ['يناسب', (t) => t.who],
-  ...pendingFields.map((f): [string, null] => [f, null]),
-]
-
-/** Supplied DreamWay Travel logo (light-background version). Used only on light surfaces, never recolored. */
-function Logo({ className = '' }: { className?: string }) {
-  return <img src="/brand/dreamway-travel-logo.png" alt="DreamWay Travel" width={534} height={207} className={`w-auto ${className}`} />
-}
-
-function Eyebrow({ n, children, light = false }: { n: string; children: string; light?: boolean }) {
-  return (
-    <p className={`flex items-center gap-3 font-kufi text-sm font-bold ${light ? 'text-paper' : 'text-charcoal/70'}`}>
-      <span className="grid h-7 w-7 place-items-center rounded-full bg-sand text-xs text-charcoal">{n}</span>
-      {children}
-    </p>
-  )
-}
-
-function RouteLine({ stops, className = '' }: { stops: string[]; className?: string }) {
-  return (
-    <ol className={`flex items-start ${className}`} aria-label={`المسار: ${stops.join('، ثم ')}`}>
-      {stops.map((r, i) => (
-        <li key={r} className="relative flex-1 text-center text-xs font-medium">
-          {i < stops.length - 1 && (
-            <span aria-hidden="true" className="absolute start-1/2 top-[7px] w-full border-t-2 border-dashed border-current/30" />
-          )}
-          <span
-            aria-hidden="true"
-            className={`relative mx-auto block h-4 w-4 rounded-full border-2 border-current ${i === 0 ? 'bg-sand' : 'bg-white'}`}
-          />
-          <span className="mt-2 block">{r}</span>
-        </li>
-      ))}
-    </ol>
-  )
-}
-
 export default function HomePage() {
+  useDocumentTitle('')
   const [path, setPath] = useState<Scope>('in')
   const [scope, setScope] = useState<Scope | 'all'>('all')
   const [feel, setFeel] = useState<FeelId>('adventure')
   const [feelOnly, setFeelOnly] = useState(false)
-  const [compare, setCompare] = useState<string[]>([])
   const [open, setOpen] = useState<string | null>(null)
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [activeSection, setActiveSection] = useState('')
+  const { ids: compare, has, toggle, isFull } = useCompare()
   const [edges, setEdges] = useState({ start: true, end: true })
   const track = useRef<HTMLDivElement>(null)
-  const menuButton = useRef<HTMLButtonElement>(null)
 
   const activeFeel = feels.find((f) => f.id === feel)!
   const feelWord = (id: FeelId) => feels.find((f) => f.id === id)!.word
   const shown = destinations.filter((d) => (scope === 'all' || d.scope === scope) && (!feelOnly || activeFeel.dests.includes(d.id)))
-  const matching = trips.filter((t) => t.feels.includes(feel))
-  const orderedTrips = [...matching, ...trips.filter((t) => !t.feels.includes(feel))]
-  const compared = trips.filter((t) => compare.includes(t.id))
+  const matching = featuredPackages.filter((t) => t.feels.includes(feel))
+  const orderedTrips = [...matching, ...featuredPackages.filter((t) => !t.feels.includes(feel))]
 
   const choosePath = (p: Scope) => {
     setPath(p)
     setScope(p) // the hero choice carries into destination browsing
   }
-  const toggleCompare = (id: string) => setCompare((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]))
-
-  // Mobile menu: close on Escape (returning focus to the toggle) and when the desktop nav takes over.
-  useEffect(() => {
-    if (!menuOpen) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setMenuOpen(false)
-        menuButton.current?.focus()
-      }
-    }
-    const mq = window.matchMedia('(min-width: 1024px)')
-    const onWide = () => mq.matches && setMenuOpen(false)
-    window.addEventListener('keydown', onKey)
-    mq.addEventListener('change', onWide)
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      mq.removeEventListener('change', onWide)
-    }
-  }, [menuOpen])
-
-  // Header state: highlight the section currently in view.
-  useEffect(() => {
-    const ids = navLinks.map((l) => l.href.slice(1))
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => e.isIntersecting && setActiveSection(e.target.id))
-      },
-      { rootMargin: '-45% 0px -50% 0px' },
-    )
-    ids.forEach((id) => {
-      const el = document.getElementById(id)
-      if (el) io.observe(el)
-    })
-    return () => io.disconnect()
-  }, [])
 
   // Subtle scroll reveal, skipped entirely when the visitor prefers reduced motion.
   useEffect(() => {
@@ -169,82 +86,7 @@ export default function HomePage() {
   }
 
   return (
-    <div id="top" className="bg-paper pb-24 font-plex text-charcoal md:pb-0">
-      <a
-        href="#main"
-        className="press sr-only z-50 rounded-xl bg-ocean px-4 py-3 font-kufi text-sm font-bold text-paper focus:not-sr-only focus:fixed focus:start-4 focus:top-4"
-      >
-        تخطَّ إلى المحتوى
-      </a>
-
-      {/* ── Navigation ── */}
-      <header className="sticky top-0 z-40 px-4 pt-3 md:px-8">
-        <div className="mx-auto flex max-w-[88rem] items-center justify-between gap-4 rounded-3xl border border-charcoal/8 bg-paper px-4 py-2 text-charcoal shadow-[0_12px_32px_-22px_rgba(32,41,44,0.45)] md:px-6">
-          <a href="#top" className="inline-flex min-h-11 shrink-0 items-center rounded-lg" aria-label="DreamWay Travel — أعلى الصفحة">
-            <Logo className="h-11 md:h-14" />
-          </a>
-          <nav aria-label="التنقل الرئيسي" className="hidden items-center gap-7 text-sm lg:flex">
-            {navLinks.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                aria-current={activeSection === l.href.slice(1) ? 'location' : undefined}
-                className={`relative inline-flex min-h-11 items-center px-1 transition-colors hover:text-ocean ${
-                  activeSection === l.href.slice(1) ? 'font-bold text-ocean' : 'text-charcoal/80'
-                }`}
-              >
-                {l.label}
-                <span
-                  aria-hidden="true"
-                  className={`absolute inset-x-1 bottom-1.5 h-0.5 rounded-full bg-sand transition-transform duration-300 ${
-                    activeSection === l.href.slice(1) ? 'scale-x-100' : 'scale-x-0'
-                  }`}
-                />
-              </a>
-            ))}
-          </nav>
-          <div className="flex items-center gap-4">
-            <span className="hidden text-xs text-charcoal/65 xl:inline">
-              العربية · <Ltr>English</Ltr> قريبًا
-            </span>
-            <a
-              href="#feel"
-              className="press hidden min-h-11 items-center rounded-xl bg-ocean px-5 font-kufi text-sm font-bold text-paper hover:bg-ocean-deep md:inline-flex"
-            >
-              {PRIMARY_CTA}
-            </a>
-            <button
-              type="button"
-              ref={menuButton}
-              className="grid h-11 w-11 place-items-center rounded-xl hover:bg-charcoal/5 lg:hidden"
-              aria-expanded={menuOpen}
-              aria-controls="site-menu"
-              onClick={() => setMenuOpen((v) => !v)}
-            >
-              <span className="sr-only">{menuOpen ? 'إغلاق القائمة' : 'فتح القائمة'}</span>
-              <MenuIcon open={menuOpen} />
-            </button>
-          </div>
-        </div>
-        {menuOpen && (
-          <nav id="site-menu" aria-label="قائمة الجوال" className="animate-rise mx-auto mt-2 max-w-[88rem] rounded-3xl border border-charcoal/8 bg-paper p-3 text-charcoal shadow-[0_12px_32px_-22px_rgba(32,41,44,0.45)] lg:hidden">
-            {navLinks.map((l, i) => (
-              <a
-                key={l.href}
-                href={l.href}
-                onClick={() => setMenuOpen(false)}
-                className="press flex items-center gap-4 rounded-xl px-4 py-4 font-kufi text-lg font-bold hover:bg-sky/20"
-              >
-                <span className="text-sm text-ocean">{String(i + 1).padStart(2, '0')}</span>
-                {l.label}
-              </a>
-            ))}
-            <p className="px-4 py-3 text-xs text-charcoal/65">النسخة الإنجليزية في مرحلة لاحقة</p>
-          </nav>
-        )}
-      </header>
-
-      <main id="main">
+    <div className="pb-24 md:pb-0">
         {/* ── Hero ── */}
         <section className="px-4 pt-10 pb-20 md:px-8 md:pt-14" aria-labelledby="hero-title">
           <div className="mx-auto grid max-w-[88rem] gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
@@ -559,120 +401,39 @@ export default function HomePage() {
                   )}
                 </p>
               </div>
-              <DemoTag className="text-charcoal/65">رحلات نموذجية للتصميم فقط</DemoTag>
+              <Link
+                to="/trips"
+                className="press inline-flex min-h-12 items-center gap-2 rounded-xl border-2 border-ocean/40 px-5 font-kufi text-sm font-bold text-ocean-deep hover:border-ocean"
+              >
+                تصفّح كل الباقات
+                <Arrow />
+              </Link>
             </div>
+            <DemoNotice className="mt-6 max-w-3xl" />
 
             <div data-reveal className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
               {orderedTrips.map((t) => (
                 <TripCard
-                  key={t.id}
+                  key={t.slug}
                   trip={t}
                   match={t.feels.includes(feel)}
                   matchWord={activeFeel.word}
                   feelWords={t.feels.map(feelWord)}
-                  picked={compare.includes(t.id)}
-                  expanded={open === t.id}
-                  onToggleCompare={() => toggleCompare(t.id)}
-                  onToggleDetails={() => setOpen((o) => (o === t.id ? null : t.id))}
+                  picked={has(t.slug)}
+                  compareFull={isFull}
+                  expanded={open === t.slug}
+                  onToggleCompare={() => toggle(t.slug)}
+                  onToggleDetails={() => setOpen((o) => (o === t.slug ? null : t.slug))}
                 />
               ))}
             </div>
 
             {/* Comparison */}
             <p className="sr-only" aria-live="polite">
-              {compare.length === 0 ? 'لا توجد رحلات في المقارنة.' : `في المقارنة: ${compare.length} من ${trips.length} رحلات.`}
+              {compare.length === 0 ? 'لا توجد باقات في المقارنة.' : `في المقارنة: ${compare.length} من 4 باقات كحد أقصى.`}
             </p>
             <div id="compare" className="mt-10 scroll-mt-28 rounded-3xl border-2 border-dashed border-charcoal/15 p-5 md:p-8">
-              {compared.length < 2 ? (
-                <p className="text-center text-sm leading-[1.8] text-charcoal/65">
-                  {compared.length === 0 ? 'اضغط «قارن» على رحلتين أو أكتر علشان تشوفهم جنب بعض.' : 'اختار رحلة كمان علشان تبدأ المقارنة.'}
-                </p>
-              ) : (
-                <div className="animate-fade">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <h3 className="font-kufi text-2xl font-bold">{compared.length === 2 ? 'مقارنة رحلتين' : `مقارنة ${compared.length} رحلات`}</h3>
-                    <button type="button" onClick={() => setCompare([])} className="min-h-11 rounded-xl px-3 text-sm font-bold underline-offset-4 hover:underline">
-                      مسح المقارنة
-                    </button>
-                  </div>
-
-                  {/* Desktop/tablet: side-by-side table */}
-                  <table className="mt-6 hidden w-full table-fixed border-collapse text-sm md:table">
-                    <thead>
-                      <tr>
-                        <th scope="col" className="w-32 pb-4 text-start font-normal">
-                          <span className="sr-only">البند</span>
-                        </th>
-                        {compared.map((t) => (
-                          <th key={t.id} scope="col" className="pb-4 pe-4 text-start align-bottom">
-                            <span className="block font-kufi text-base leading-[1.5] font-bold">{t.title}</span>
-                            <button
-                              type="button"
-                              onClick={() => toggleCompare(t.id)}
-                              className="mt-1 min-h-9 text-xs font-medium text-charcoal/65 underline-offset-4 hover:text-charcoal hover:underline"
-                            >
-                              إزالة<span className="sr-only"> {t.title} من المقارنة</span>
-                            </button>
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {compareRows.map(([label, get]) => (
-                        <tr key={label} className="border-t border-charcoal/10">
-                          <th scope="row" className="py-3.5 text-start font-normal text-charcoal/65">
-                            {label}
-                          </th>
-                          {compared.map((t) => (
-                            <td key={t.id} className={`py-3.5 pe-4 ${get ? 'font-medium' : 'text-charcoal/65'}`}>
-                              {get ? get(t) : 'يُضاف عند التأكيد'}
-                            </td>
-                          ))}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-
-                  {/* Mobile: attribute-first list so values stay comparable without sideways scrolling */}
-                  <div className="mt-5 md:hidden">
-                    <ul className="flex flex-wrap gap-2" aria-label="الرحلات في المقارنة">
-                      {compared.map((t, i) => (
-                        <li key={t.id}>
-                          <button
-                            type="button"
-                            onClick={() => toggleCompare(t.id)}
-                            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ocean ps-1.5 pe-4 text-xs font-bold text-paper"
-                          >
-                            <span className="grid h-7 w-7 place-items-center rounded-full bg-sand text-charcoal">{i + 1}</span>
-                            {t.title.split(':')[0]}
-                            <span aria-hidden="true" className="opacity-60">×</span>
-                            <span className="sr-only">إزالة من المقارنة</span>
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                    <dl className="mt-5 divide-y divide-charcoal/10 border-t border-charcoal/10">
-                      {compareRows.map(([label, get]) => (
-                        <div key={label} className="py-4">
-                          <dt className="text-xs text-charcoal/65">{label}</dt>
-                          {get ? (
-                            <dd className="mt-2 space-y-1.5">
-                              {compared.map((t, i) => (
-                                <p key={t.id} className="flex gap-2 text-sm font-medium">
-                                  <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-sand text-[10px] font-bold">{i + 1}</span>
-                                  {get(t)}
-                                </p>
-                              ))}
-                            </dd>
-                          ) : (
-                            <dd className="mt-1 text-sm text-charcoal/65">يُضاف عند التأكيد</dd>
-                          )}
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-                </div>
-              )}
+              <ComparePanel />
             </div>
           </div>
         </section>
@@ -738,36 +499,15 @@ export default function HomePage() {
                 {PRIMARY_CTA}
                 <Arrow />
               </a>
-              <a
-                href="#trips"
+              <Link
+                to="/trips"
                 className="press inline-flex min-h-14 items-center rounded-xl border-2 border-ocean/40 bg-paper px-7 font-kufi text-base font-bold text-ocean-deep hover:border-ocean"
               >
-                قارن بين الرحلات
-              </a>
+                تصفّح كل الباقات
+              </Link>
             </div>
           </div>
         </section>
-      </main>
-
-      {/* ── Footer ── */}
-      <footer className="px-4 pb-6 md:px-8">
-        <div className="mx-auto flex max-w-[88rem] flex-col gap-8 border-t-2 border-sand px-2 pt-10 pb-4 md:flex-row md:items-end md:justify-between md:px-4">
-          <div>
-            <a href="#top" className="inline-flex rounded-lg" aria-label="DreamWay Travel — أعلى الصفحة">
-              <Logo className="h-16 md:h-20" />
-            </a>
-            <p className="mt-3 max-w-sm text-sm leading-[1.8] text-charcoal/70">نسخة تجريبية للمراجعة. كل الوجهات والرحلات المعروضة توضيحية.</p>
-          </div>
-          <nav aria-label="روابط التذييل" className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
-            {navLinks.map((l) => (
-              <a key={l.href} href={l.href} className="inline-flex min-h-11 items-center text-charcoal/80 hover:text-ocean">
-                {l.label}
-              </a>
-            ))}
-          </nav>
-        </div>
-      </footer>
-
       {/* ── One-hand mobile action ── */}
       <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-charcoal/10 bg-paper/95 p-3 backdrop-blur md:hidden">
         <a href="#feel" className="press flex min-h-13 flex-1 items-center justify-center gap-2 rounded-xl bg-ocean font-kufi text-base font-bold text-paper">
@@ -790,15 +530,17 @@ function TripCard({
   matchWord,
   feelWords,
   picked,
+  compareFull,
   expanded,
   onToggleCompare,
   onToggleDetails,
 }: {
-  trip: Trip
+  trip: TravelPackage
   match: boolean
   matchWord: string
   feelWords: string[]
   picked: boolean
+  compareFull: boolean
   expanded: boolean
   onToggleCompare: () => void
   onToggleDetails: () => void
@@ -810,19 +552,24 @@ function TripCard({
       }`}
     >
       <div className="relative h-44 overflow-hidden">
-        <img src={t.img} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        <img src={t.images[0].src} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
         <span className="absolute start-3 top-3 flex flex-wrap gap-1.5">
-          <span className="rounded-full bg-white px-3 py-1 text-xs font-medium">نموذج توضيحي</span>
+          <span className="rounded-full bg-white px-3 py-1 text-xs font-medium">باقة تجريبية</span>
           {match && <span className="animate-fade rounded-full bg-ocean px-3 py-1 font-kufi text-xs font-bold text-paper">يناسب {matchWord}</span>}
         </span>
       </div>
 
       <div className="flex flex-1 flex-col p-6">
         <div className="flex items-start justify-between gap-4">
-          <h3 className="font-kufi text-xl leading-[1.55] font-bold">{t.title}</h3>
+          <h3 className="font-kufi text-xl leading-[1.55] font-bold">
+            <Link to={`/trips/${t.slug}`} className="hover:text-ocean">
+              {t.title}
+            </Link>
+          </h3>
           <p className="shrink-0 rounded-2xl bg-paper px-3 py-2 text-center">
             <span className="block font-kufi text-2xl leading-none font-bold">{t.days}</span>
             <span className="mt-1 block text-xs">أيام</span>
+            <span className="sr-only">المدة {daysLabel(t.days)}</span>
           </p>
         </div>
 
@@ -830,8 +577,8 @@ function TripCard({
 
         <dl className="mt-6 space-y-2.5 border-t border-charcoal/10 pt-5 text-sm">
           {[
-            ['الطابع', t.style],
-            ['يناسب', t.who],
+            ['النوع', typeLabel(t.type)],
+            ['يناسب', t.audience],
             ['الإحساس', feelWords.join(' · ')],
           ].map(([k, v]) => (
             <div key={k} className="grid grid-cols-[4.5rem_1fr] gap-2">
@@ -841,17 +588,17 @@ function TripCard({
           ))}
         </dl>
 
-        <p className="mt-4 rounded-xl bg-paper px-3 py-2.5 text-xs leading-[1.8] text-charcoal/65">
-          {pendingFields.join('، ')}: <span className="font-medium text-charcoal/75">تُضاف عند التأكيد</span>
+        <p className="mt-4 rounded-xl bg-paper px-3 py-2.5 text-xs leading-[1.8] text-charcoal/70">
+          يبدأ من <span className="font-kufi text-sm font-bold text-ocean-deep">{formatPrice(t.samplePrice)}</span> للفرد · سعر تجريبي
         </p>
 
         {expanded && (
-          <ol id={`${t.id}-outline`} className="animate-fade mt-4 rounded-2xl border border-charcoal/10 p-4 text-sm">
+          <ol id={`${t.slug}-outline`} className="animate-fade mt-4 rounded-2xl border border-charcoal/10 p-4 text-sm">
             <li className="mb-2 text-xs text-charcoal/65">خط السير المقترح</li>
-            {t.outline.map(([place, stay]) => (
-              <li key={place} className="flex justify-between border-t border-charcoal/8 py-2">
-                <span className="font-medium">{place}</span>
-                <span className="text-charcoal/65">{stay}</span>
+            {t.itinerary.map((d, i) => (
+              <li key={i} className="flex justify-between gap-3 border-t border-charcoal/8 py-2">
+                <span className="text-charcoal/65">اليوم {i + 1}</span>
+                <span className="text-end font-medium">{d.title}</span>
               </li>
             ))}
           </ol>
@@ -861,7 +608,7 @@ function TripCard({
           <button
             type="button"
             aria-expanded={expanded}
-            aria-controls={`${t.id}-outline`}
+            aria-controls={`${t.slug}-outline`}
             onClick={onToggleDetails}
             className="press min-h-12 flex-1 rounded-xl bg-ocean px-4 font-kufi text-sm font-bold text-paper hover:bg-ocean-deep"
           >
@@ -870,14 +617,22 @@ function TripCard({
           <button
             type="button"
             aria-pressed={picked}
+            disabled={!picked && compareFull}
             onClick={onToggleCompare}
-            className={`min-h-12 rounded-xl border-2 px-4 font-kufi text-sm font-bold transition-colors ${
+            className={`press min-h-12 rounded-xl border-2 px-4 font-kufi text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
               picked ? 'border-ocean bg-ocean/10' : 'border-charcoal/15 hover:border-charcoal/40'
             }`}
           >
             {picked ? 'في المقارنة' : 'قارن'}
           </button>
         </div>
+        <Link
+          to={`/trips/${t.slug}`}
+          className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 font-kufi text-sm font-bold text-ocean underline-offset-4 hover:underline"
+        >
+          تفاصيل الباقة كاملة
+          <Arrow />
+        </Link>
       </div>
     </article>
   )

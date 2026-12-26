@@ -22,6 +22,12 @@ routes and feeling suggestions are illustrative. No inner pages, backend or inte
 - Hand-test on real iOS and Android devices with screen readers (VoiceOver, TalkBack).
 - Optimise images (responsive `srcset`, lazy loading below the fold).
 
+## Phase 2 — done
+- `/trips` (listing with search, filters, sorting and URL-synced state) and `/trips/:slug` (details, itinerary, gallery, inquiry placeholder, related trips).
+- One sample dataset: `src/data/packages.ts` (10 fictional packages, all labelled as demo content). Swap this module for an API that returns the same `TravelPackage` shape.
+- One comparison store (`src/compare/useCompare.ts`, kept for the browser session) shared by the landing page and the trip pages.
+- Inquiry channels: `src/config/inquiry.ts` (empty until real contact details are confirmed).
+
 ## P3 — Proposed inner pages (build only after P0)
 | Page | Purpose |
 |---|---|

@@ -1,4 +1,4 @@
-// Illustrative homepage content. Nothing here is a confirmed DreamWay service, trip or fact.
+// Illustrative homepage discovery content (destinations and feelings). Trip packages live in ./packages. Nothing here is a confirmed DreamWay service, trip or fact.
 export type Scope = 'in' | 'out'
 export type FeelId = 'adventure' | 'relax' | 'culture' | 'nature' | 'city'
 
@@ -38,80 +38,3 @@ export const heroStops: Record<Scope, string[]> = {
   in: ['luxor', 'redsea', 'siwa'],
   out: ['istanbul', 'georgia', 'lisbon'],
 }
-
-export type Trip = {
-  id: string
-  title: string
-  route: string[]
-  days: number
-  style: string
-  who: string
-  feels: FeelId[]
-  img: string
-  outline: [string, string][]
-}
-
-export const trips: Trip[] = [
-  {
-    id: 't1',
-    title: 'البحر الأحمر بين الشعاب والجبال',
-    route: ['الغردقة', 'مرسى علم'],
-    days: 6,
-    style: 'بحر ونشاط معتدل',
-    who: 'أصدقاء أو أزواج',
-    feels: ['adventure', 'relax'],
-    img: '/images/b-reef.webp',
-    outline: [
-      ['الغردقة', '3 ليالٍ'],
-      ['مرسى علم', 'ليلتان'],
-    ],
-  },
-  {
-    id: 't2',
-    title: 'النيل من الأقصر إلى أسوان',
-    route: ['الأقصر', 'إسنا', 'أسوان'],
-    days: 5,
-    style: 'ثقافة بإيقاع هادئ',
-    who: 'العائلات',
-    feels: ['culture', 'relax'],
-    img: '/images/b-luxor.webp',
-    outline: [
-      ['الأقصر', 'ليلتان'],
-      ['إسنا', 'زيارة نهارية'],
-      ['أسوان', 'ليلتان'],
-    ],
-  },
-  {
-    id: 't3',
-    title: 'جورجيا: جبال ومدن قديمة',
-    route: ['تبليسي', 'كازبيجي', 'سيغناغي'],
-    days: 8,
-    style: 'طبيعة ومشي',
-    who: 'محبو النشاط',
-    feels: ['nature', 'adventure'],
-    img: '/images/b-georgia.webp',
-    outline: [
-      ['تبليسي', '3 ليالٍ'],
-      ['كازبيجي', 'ليلتان'],
-      ['سيغناغي', 'ليلتان'],
-    ],
-  },
-  {
-    id: 't4',
-    title: 'إسطنبول: مدينة بين قارتين',
-    route: ['الفاتح', 'بيوغلو', 'كاديكوي'],
-    days: 5,
-    style: 'مدينة ومشي',
-    who: 'أصدقاء أو أزواج',
-    feels: ['city', 'culture'],
-    img: '/images/b-istanbul.webp',
-    outline: [
-      ['الفاتح', 'ليلتان'],
-      ['بيوغلو', 'ليلتان'],
-      ['كاديكوي', 'زيارة نهارية'],
-    ],
-  },
-]
-
-/** Fields we intentionally do not fill until real data exists. */
-export const pendingFields = ['الإقامة', 'ما تشمله الرحلة', 'السعر والمواعيد']

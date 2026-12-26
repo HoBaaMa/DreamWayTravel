@@ -1,0 +1,22 @@
+import { Outlet, ScrollRestoration } from 'react-router'
+import SiteFooter from './SiteFooter'
+import SiteHeader from './SiteHeader'
+
+export default function RootLayout() {
+  return (
+    <div id="top" className="min-h-screen bg-paper font-plex text-charcoal">
+      <a
+        href="#main"
+        className="press sr-only z-50 rounded-xl bg-ocean px-4 py-3 font-kufi text-sm font-bold text-paper focus:not-sr-only focus:fixed focus:start-4 focus:top-4"
+      >
+        تخطَّ إلى المحتوى
+      </a>
+      <SiteHeader />
+      <main id="main">
+        <Outlet />
+      </main>
+      <SiteFooter />
+      <ScrollRestoration />
+    </div>
+  )
+}
