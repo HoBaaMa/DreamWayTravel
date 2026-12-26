@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Arrow, DemoTag, Ltr, MenuIcon } from './ui'
 import { byId, destinations, feels, heroStops, pendingFields, trips, type FeelId, type Scope, type Trip } from './data'
 
@@ -65,7 +65,10 @@ export default function HomePage() {
   const [compare, setCompare] = useState<string[]>([])
   const [open, setOpen] = useState<string | null>(null)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState('')
+  const [edges, setEdges] = useState({ start: true, end: true })
   const track = useRef<HTMLDivElement>(null)
+  const menuButton = useRef<HTMLButtonElement>(null)
 
   const activeFeel = feels.find((f) => f.id === feel)!
   const feelWord = (id: FeelId) => feels.find((f) => f.id === id)!.word
@@ -80,6 +83,82 @@ export default function HomePage() {
   }
   const toggleCompare = (id: string) => setCompare((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]))
 
+  // Mobile menu: close on Escape (returning focus to the toggle) and when the desktop nav takes over.
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false)
+        menuButton.current?.focus()
+      }
+    }
+    const mq = window.matchMedia('(min-width: 1024px)')
+    const onWide = () => mq.matches && setMenuOpen(false)
+    window.addEventListener('keydown', onKey)
+    mq.addEventListener('change', onWide)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      mq.removeEventListener('change', onWide)
+    }
+  }, [menuOpen])
+
+  // Header state: highlight the section currently in view.
+  useEffect(() => {
+    const ids = navLinks.map((l) => l.href.slice(1))
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => e.isIntersecting && setActiveSection(e.target.id))
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    )
+    ids.forEach((id) => {
+      const el = document.getElementById(id)
+      if (el) io.observe(el)
+    })
+    return () => io.disconnect()
+  }, [])
+
+  // Subtle scroll reveal, skipped entirely when the visitor prefers reduced motion.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const els = [...document.querySelectorAll<HTMLElement>('[data-reveal]')]
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-visible')
+            io.unobserve(e.target)
+          }
+        })
+      },
+      { rootMargin: '0px 0px -8% 0px' },
+    )
+    els.forEach((el) => {
+      el.classList.add('reveal')
+      io.observe(el)
+    })
+    return () => io.disconnect()
+  }, [])
+
+  // Carousel edge state, so the arrows show when there is nothing further to scroll.
+  const updateEdges = useCallback(() => {
+    const el = track.current
+    if (!el) return setEdges({ start: true, end: true })
+    const max = el.scrollWidth - el.clientWidth
+    const pos = Math.abs(el.scrollLeft) // RTL scrollLeft runs 0 → negative
+    const tolerance = 8 // snap points can settle a few pixels short of the edges
+    setEdges({ start: pos <= tolerance, end: pos >= max - tolerance })
+  }, [])
+  // A new filter result starts from the first card.
+  useEffect(() => {
+    track.current?.scrollTo({ left: 0, behavior: 'instant' })
+  }, [scope, feelOnly])
+  useEffect(() => {
+    updateEdges()
+    window.addEventListener('resize', updateEdges)
+    return () => window.removeEventListener('resize', updateEdges)
+  }, [updateEdges, scope, feelOnly, feel])
+
   // Scroll in reading direction: in RTL, "forward" is negative x.
   const scrollTrack = (dir: 1 | -1) => {
     const el = track.current
@@ -93,7 +172,7 @@ export default function HomePage() {
     <div id="top" className="bg-paper pb-24 font-plex text-charcoal md:pb-0">
       <a
         href="#main"
-        className="sr-only z-50 rounded-xl bg-ocean px-4 py-3 font-kufi text-sm font-bold text-paper focus:not-sr-only focus:fixed focus:start-4 focus:top-4"
+        className="press sr-only z-50 rounded-xl bg-ocean px-4 py-3 font-kufi text-sm font-bold text-paper focus:not-sr-only focus:fixed focus:start-4 focus:top-4"
       >
         تخطَّ إلى المحتوى
       </a>
@@ -106,8 +185,21 @@ export default function HomePage() {
           </a>
           <nav aria-label="التنقل الرئيسي" className="hidden items-center gap-7 text-sm lg:flex">
             {navLinks.map((l) => (
-              <a key={l.href} href={l.href} className="text-charcoal/80 transition-colors hover:text-ocean">
+              <a
+                key={l.href}
+                href={l.href}
+                aria-current={activeSection === l.href.slice(1) ? 'location' : undefined}
+                className={`relative inline-flex min-h-11 items-center px-1 transition-colors hover:text-ocean ${
+                  activeSection === l.href.slice(1) ? 'font-bold text-ocean' : 'text-charcoal/80'
+                }`}
+              >
                 {l.label}
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-1 bottom-1.5 h-0.5 rounded-full bg-sand transition-transform duration-300 ${
+                    activeSection === l.href.slice(1) ? 'scale-x-100' : 'scale-x-0'
+                  }`}
+                />
               </a>
             ))}
           </nav>
@@ -117,12 +209,13 @@ export default function HomePage() {
             </span>
             <a
               href="#feel"
-              className="hidden rounded-xl bg-ocean px-5 py-2.5 font-kufi text-sm font-bold text-paper transition-colors hover:bg-ocean-deep md:inline-block"
+              className="press hidden min-h-11 items-center rounded-xl bg-ocean px-5 font-kufi text-sm font-bold text-paper hover:bg-ocean-deep md:inline-flex"
             >
               {PRIMARY_CTA}
             </a>
             <button
               type="button"
+              ref={menuButton}
               className="grid h-11 w-11 place-items-center rounded-xl hover:bg-charcoal/5 lg:hidden"
               aria-expanded={menuOpen}
               aria-controls="site-menu"
@@ -140,7 +233,7 @@ export default function HomePage() {
                 key={l.href}
                 href={l.href}
                 onClick={() => setMenuOpen(false)}
-                className="flex items-center gap-4 rounded-xl px-4 py-4 font-kufi text-lg font-bold hover:bg-sky/20"
+                className="press flex items-center gap-4 rounded-xl px-4 py-4 font-kufi text-lg font-bold hover:bg-sky/20"
               >
                 <span className="text-sm text-ocean">{String(i + 1).padStart(2, '0')}</span>
                 {l.label}
@@ -156,7 +249,7 @@ export default function HomePage() {
         <section className="px-4 pt-10 pb-20 md:px-8 md:pt-14" aria-labelledby="hero-title">
           <div className="mx-auto grid max-w-[88rem] gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
             <div className="flex flex-col justify-center">
-              <h1 id="hero-title" className="animate-rise font-kufi [text-wrap:balance] text-[clamp(2.1rem,4.3vw,4.1rem)] leading-[1.45] font-bold">
+              <h1 id="hero-title" className="animate-rise font-kufi [text-wrap:balance] text-[clamp(2.1rem,6vw,3.4rem)] leading-[1.45] lg:text-[clamp(2.6rem,4.3vw,4.1rem)] font-bold">
                 مش كل رحلة بتبدأ من مكان…
                 <br />
                 <span className="text-ocean">بعضها بيبدأ بإحساس.</span>
@@ -167,12 +260,12 @@ export default function HomePage() {
               <div className="animate-rise mt-9 flex flex-wrap items-center gap-3 [animation-delay:200ms]">
                 <a
                   href="#feel"
-                  className="inline-flex min-h-14 items-center gap-3 rounded-xl bg-ocean px-7 font-kufi text-base font-bold text-paper transition-colors hover:bg-ocean-deep"
+                  className="press inline-flex min-h-14 items-center gap-3 rounded-xl bg-ocean px-7 font-kufi text-base font-bold text-paper transition-colors hover:bg-ocean-deep"
                 >
                   {PRIMARY_CTA}
                   <Arrow />
                 </a>
-                <a href="#trips" className="inline-flex min-h-14 items-center rounded-xl px-5 font-kufi text-base font-bold underline-offset-8 hover:underline">
+                <a href="#trips" className="press inline-flex min-h-14 items-center rounded-xl px-5 font-kufi text-base font-bold underline-offset-8 hover:underline">
                   شوف رحلات نموذجية
                 </a>
               </div>
@@ -205,7 +298,7 @@ export default function HomePage() {
 
             {/* Route collage: three stops read as one journey */}
             <div className="relative">
-              <div key={path} className="grid h-[min(74vh,660px)] min-h-[440px] grid-cols-5 grid-rows-6 gap-3">
+              <div key={path} className="grid h-[380px] grid-cols-5 grid-rows-6 gap-2 sm:h-[480px] sm:gap-3 lg:h-[min(74vh,660px)] lg:min-h-[440px]">
                 {heroStops[path].map((id, i) => {
                   const d = byId(id)
                   return (
@@ -248,7 +341,8 @@ export default function HomePage() {
             <div
               role="group"
               aria-label="اختار إحساسًا"
-              className="-mx-4 mt-8 flex snap-x gap-3 overflow-x-auto px-4 py-3 [scrollbar-width:none] md:mx-0 md:mt-10 md:h-[420px] md:overflow-visible md:px-0 md:py-0"
+              data-reveal
+              className="mt-8 grid grid-cols-2 gap-3 md:mt-10 md:flex md:h-[420px]"
             >
               {feels.map((f) => {
                 const active = f.id === feel
@@ -258,13 +352,15 @@ export default function HomePage() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setFeel(f.id)}
-                    className={`group relative h-60 w-[44%] shrink-0 snap-start overflow-hidden rounded-3xl text-start transition-[flex-grow,box-shadow] duration-500 ease-out sm:w-[30%] md:h-full md:w-auto md:shrink md:basis-0 ${
+                    className={`press group relative h-36 overflow-hidden rounded-3xl text-start transition-[flex-grow,box-shadow,transform] duration-500 ease-out last:col-span-2 sm:h-48 md:h-full md:basis-0 ${
                       active ? 'ring-4 ring-ocean ring-offset-4 ring-offset-paper md:flex-[2.6]' : 'md:flex-[1]'
                     }`}
                   >
                     <img
                       src={f.img}
                       alt=""
+                      loading="lazy"
+                      decoding="async"
                       className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 ${active ? 'scale-100' : 'scale-105 group-hover:scale-100'}`}
                     />
                     <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-charcoal/85 to-transparent" />
@@ -284,7 +380,10 @@ export default function HomePage() {
               })}
             </div>
 
-            <div key={feel} className="animate-fade mt-8 grid gap-8 rounded-3xl bg-white p-6 md:mt-10 md:grid-cols-[1fr_1.5fr] md:gap-12 md:p-10" aria-live="polite">
+            <p className="sr-only" aria-live="polite">
+              اخترت {activeFeel.word}. {activeFeel.dests.length} وجهات مقترحة و{matching.length} رحلات نموذجية مناسبة.
+            </p>
+            <div key={feel} className="animate-fade mt-8 grid gap-8 rounded-3xl bg-white p-6 md:mt-10 md:grid-cols-[1fr_1.5fr] md:gap-12 md:p-10">
               <div className="flex flex-col">
                 <p className="text-sm text-charcoal/65">اخترت</p>
                 <p className="mt-1 font-kufi text-3xl leading-[1.4] font-bold text-ocean-deep">{activeFeel.word}</p>
@@ -293,14 +392,14 @@ export default function HomePage() {
                   <a
                     href="#destinations"
                     onClick={() => setFeelOnly(true)}
-                    className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-ocean px-5 font-kufi text-sm font-bold text-paper hover:bg-ocean-deep"
+                    className="press inline-flex min-h-12 items-center gap-2 rounded-xl bg-ocean px-5 font-kufi text-sm font-bold text-paper hover:bg-ocean-deep"
                   >
                     الوجهات المناسبة
                     <Arrow />
                   </a>
                   <a
                     href="#trips"
-                    className="inline-flex min-h-12 items-center gap-2 rounded-xl border-2 border-charcoal/15 px-5 font-kufi text-sm font-bold hover:border-charcoal/40"
+                    className="press inline-flex min-h-12 items-center gap-2 rounded-xl border-2 border-charcoal/15 px-5 font-kufi text-sm font-bold hover:border-charcoal/40"
                   >
                     {matching.length === 0 ? 'شوف كل الرحلات' : matching.length === 1 ? 'رحلة نموذجية مناسبة' : matching.length === 2 ? 'رحلتان مناسبتان' : `${matching.length} رحلات مناسبة`}
                   </a>
@@ -312,7 +411,7 @@ export default function HomePage() {
                     const d = byId(id)
                     return (
                       <li key={id}>
-                        <img src={d.img} alt={d.alt} className="aspect-[3/4] w-full rounded-2xl object-cover" />
+                        <img src={d.img} alt={d.alt} loading="lazy" decoding="async" className="aspect-[3/4] w-full rounded-2xl object-cover" />
                         <p className="mt-3 font-kufi text-base leading-[1.5] font-bold md:text-lg">{d.name}</p>
                         <p className="text-xs text-charcoal/65 md:text-sm">{d.region}</p>
                       </li>
@@ -339,11 +438,21 @@ export default function HomePage() {
                 <p className="mt-3 max-w-md text-paper/65">قلّب بين الوجهات داخل مصر وخارجها، أو اعرض اللي يناسب إحساسك بس.</p>
               </div>
               <div className="flex gap-2">
-                <button type="button" onClick={() => scrollTrack(-1)} className="grid h-12 w-12 place-items-center rounded-full border border-paper/25 hover:bg-white/10">
+                <button
+                  type="button"
+                  onClick={() => scrollTrack(-1)}
+                  disabled={edges.start}
+                  className="press grid h-12 w-12 place-items-center rounded-full border border-paper/25 hover:bg-white/10 disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent"
+                >
                   <span className="sr-only">الوجهات السابقة</span>
                   <Arrow className="rotate-180 text-xl" />
                 </button>
-                <button type="button" onClick={() => scrollTrack(1)} className="grid h-12 w-12 place-items-center rounded-full bg-sky text-charcoal hover:bg-paper">
+                <button
+                  type="button"
+                  onClick={() => scrollTrack(1)}
+                  disabled={edges.end}
+                  className="press grid h-12 w-12 place-items-center rounded-full bg-sky text-charcoal hover:bg-paper disabled:cursor-default disabled:opacity-35 disabled:hover:bg-sky"
+                >
                   <span className="sr-only">الوجهات التالية</span>
                   <Arrow className="text-xl" />
                 </button>
@@ -388,18 +497,25 @@ export default function HomePage() {
                 <button type="button" onClick={() => {
                     setScope('all')
                     setFeelOnly(false)
-                  }} className="mt-4 min-h-11 rounded-xl px-4 font-kufi text-sm font-bold text-sky underline-offset-4 hover:underline">
+                  }} className="press mt-4 min-h-11 rounded-xl px-4 font-kufi text-sm font-bold text-sky underline-offset-4 hover:underline">
                   اعرض كل الوجهات
                 </button>
               </div>
             ) : (
-              <div ref={track} className="-mx-4 mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-4 pb-2 [scrollbar-width:none] md:-mx-8 md:px-8">
+              <div
+                ref={track}
+                onScroll={updateEdges}
+                role="region"
+                aria-label="قائمة الوجهات، مرّر أفقيًا"
+                tabIndex={0}
+                className="-mx-4 mt-8 flex snap-x snap-mandatory scroll-px-4 gap-5 overflow-x-auto scroll-smooth px-4 pt-1 pb-3 [scrollbar-width:none] focus-visible:outline-offset-[-2px] md:-mx-8 md:scroll-px-8 md:px-8"
+              >
                 {shown.map((d, i) => {
                   const fits = activeFeel.dests.includes(d.id)
                   return (
                     <article key={d.id} className="group animate-fade w-[72%] shrink-0 snap-start sm:w-[44%] lg:w-[23%]">
                       <div className={`relative overflow-hidden rounded-3xl ring-offset-4 ring-offset-charcoal ${fits ? 'ring-2 ring-sky' : ''}`}>
-                        <img src={d.img} alt={d.alt} className="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                        <img src={d.img} alt={d.alt} loading="lazy" decoding="async" className="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                         <span className="absolute start-3 top-3 rounded-full bg-paper px-3 py-1 font-kufi text-xs font-bold text-charcoal">{scopeLabel[d.scope]}</span>
                       </div>
                       <div className="mt-4 flex items-baseline gap-3">
@@ -446,7 +562,7 @@ export default function HomePage() {
               <DemoTag className="text-charcoal/65">رحلات نموذجية للتصميم فقط</DemoTag>
             </div>
 
-            <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            <div data-reveal className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
               {orderedTrips.map((t) => (
                 <TripCard
                   key={t.id}
@@ -463,7 +579,10 @@ export default function HomePage() {
             </div>
 
             {/* Comparison */}
-            <div id="compare" className="mt-10 scroll-mt-28 rounded-3xl border-2 border-dashed border-charcoal/15 p-5 md:p-8" aria-live="polite">
+            <p className="sr-only" aria-live="polite">
+              {compare.length === 0 ? 'لا توجد رحلات في المقارنة.' : `في المقارنة: ${compare.length} من ${trips.length} رحلات.`}
+            </p>
+            <div id="compare" className="mt-10 scroll-mt-28 rounded-3xl border-2 border-dashed border-charcoal/15 p-5 md:p-8">
               {compared.length < 2 ? (
                 <p className="text-center text-sm leading-[1.8] text-charcoal/65">
                   {compared.length === 0 ? 'اضغط «قارن» على رحلتين أو أكتر علشان تشوفهم جنب بعض.' : 'اختار رحلة كمان علشان تبدأ المقارنة.'}
@@ -570,7 +689,7 @@ export default function HomePage() {
               </h2>
               <DemoTag className="text-paper">رحلة مقترحة للزائر، قيد التأكيد</DemoTag>
             </div>
-            <ol className="mt-14 grid gap-10 md:grid-cols-3 md:gap-6">
+            <ol data-reveal className="mt-14 grid gap-10 md:grid-cols-3 md:gap-6">
               {[
                 { t: 'اكتشف اللي يناسبك', d: 'ابدأ بإحساس أو بوجهة، وضيّق الاختيارات على مهلك.', href: '#feel', cta: 'ابدأ بإحساس' },
                 { t: 'استكشف تفاصيل الرحلة', d: 'المسار والمدة والطابع قدامك بوضوح، وتقدر تقارن بين أكتر من رحلة.', href: '#trips', cta: 'شوف الرحلات' },
@@ -602,7 +721,7 @@ export default function HomePage() {
 
         {/* ── Closing CTA ── */}
         <section className="px-4 py-16 md:px-8 md:py-24" aria-labelledby="cta-title">
-          <div className="mx-auto max-w-[88rem] rounded-3xl bg-sky/25 px-6 py-16 text-center md:py-20">
+          <div data-reveal className="mx-auto max-w-[88rem] rounded-3xl bg-sky/25 px-6 py-16 text-center md:py-20">
             <h2 id="cta-title" className="font-kufi text-[clamp(1.9rem,4.5vw,3.75rem)] leading-[1.45] font-bold">
               لسه مش عارف تروح فين؟
               <br />
@@ -614,14 +733,14 @@ export default function HomePage() {
             <div className="mt-9 flex flex-wrap justify-center gap-3">
               <a
                 href="#feel"
-                className="inline-flex min-h-14 items-center gap-3 rounded-xl bg-ocean px-8 font-kufi text-base font-bold text-paper hover:bg-ocean-deep"
+                className="press inline-flex min-h-14 items-center gap-3 rounded-xl bg-ocean px-8 font-kufi text-base font-bold text-paper hover:bg-ocean-deep"
               >
                 {PRIMARY_CTA}
                 <Arrow />
               </a>
               <a
                 href="#trips"
-                className="inline-flex min-h-14 items-center rounded-xl border-2 border-ocean/40 bg-paper px-7 font-kufi text-base font-bold text-ocean-deep hover:border-ocean"
+                className="press inline-flex min-h-14 items-center rounded-xl border-2 border-ocean/40 bg-paper px-7 font-kufi text-base font-bold text-ocean-deep hover:border-ocean"
               >
                 قارن بين الرحلات
               </a>
@@ -651,12 +770,12 @@ export default function HomePage() {
 
       {/* ── One-hand mobile action ── */}
       <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-charcoal/10 bg-paper/95 p-3 backdrop-blur md:hidden">
-        <a href="#feel" className="flex min-h-13 flex-1 items-center justify-center gap-2 rounded-xl bg-ocean font-kufi text-base font-bold text-paper">
+        <a href="#feel" className="press flex min-h-13 flex-1 items-center justify-center gap-2 rounded-xl bg-ocean font-kufi text-base font-bold text-paper">
           {PRIMARY_CTA}
           <Arrow />
         </a>
         {compare.length > 0 && (
-          <a href="#compare" className="animate-fade flex min-h-13 items-center rounded-xl border-2 border-ocean px-4 font-kufi text-sm font-bold text-ocean">
+          <a href="#compare" className="press animate-fade flex min-h-13 items-center rounded-xl border-2 border-ocean px-4 font-kufi text-sm font-bold text-ocean">
             المقارنة ({compare.length})
           </a>
         )}
@@ -685,9 +804,13 @@ function TripCard({
   onToggleDetails: () => void
 }) {
   return (
-    <article className={`flex flex-col overflow-hidden rounded-3xl bg-white ring-2 transition-shadow ${picked ? 'ring-ocean' : 'ring-charcoal/5'}`}>
-      <div className="relative h-44">
-        <img src={t.img} alt="" className="h-full w-full object-cover" />
+    <article
+      className={`group flex flex-col overflow-hidden rounded-3xl bg-white ring-2 transition-[box-shadow,transform] duration-300 hover:shadow-[0_22px_44px_-28px_rgba(32,41,44,0.45)] motion-safe:hover:-translate-y-1 ${
+        picked ? 'ring-ocean' : 'ring-charcoal/5'
+      }`}
+    >
+      <div className="relative h-44 overflow-hidden">
+        <img src={t.img} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
         <span className="absolute start-3 top-3 flex flex-wrap gap-1.5">
           <span className="rounded-full bg-white px-3 py-1 text-xs font-medium">نموذج توضيحي</span>
           {match && <span className="animate-fade rounded-full bg-ocean px-3 py-1 font-kufi text-xs font-bold text-paper">يناسب {matchWord}</span>}
@@ -740,7 +863,7 @@ function TripCard({
             aria-expanded={expanded}
             aria-controls={`${t.id}-outline`}
             onClick={onToggleDetails}
-            className="min-h-12 flex-1 rounded-xl bg-ocean px-4 font-kufi text-sm font-bold text-paper hover:bg-ocean-deep"
+            className="press min-h-12 flex-1 rounded-xl bg-ocean px-4 font-kufi text-sm font-bold text-paper hover:bg-ocean-deep"
           >
             {expanded ? 'إخفاء خط السير' : 'خط السير'}
           </button>
