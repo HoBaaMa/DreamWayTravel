@@ -10,11 +10,11 @@ routes and feeling suggestions are illustrative. No inner pages, backend or inte
 4. Legal and trust facts: company registration, ETAA licence (if held), policies, and any approved reviews or team profiles.
 5. Copy register: Egyptian colloquial for voice with Modern Standard Arabic for data (current), or a single register.
 
-## P1 — Brand identity
-- Logo and wordmark to replace the text-only "DreamWay. Travel".
-- Confirm or replace the provisional palette (ink, bone, green, signal orange) and the type pair (Noto Kufi Arabic, IBM Plex Sans Arabic).
-- Numeral convention: currently Western digits across the homepage.
-- Licensed or commissioned photography to replace the generated images, keeping the same bright-daylight grading.
+## P1 — Brand identity (applied)
+- Done: supplied Logo #2 in the header and footer (light surfaces only), and the agreed palette (Ocean Blue, Sky Blue, Warm White, Charcoal, Sand Gold) as theme tokens in `src/index.css`.
+- Needed: a transparent and a reversed (light-on-dark) logo, plus an approved compact or icon mark for favicon and small sizes.
+- Confirm the type pair (Noto Kufi Arabic for headings, IBM Plex Sans Arabic for body) against the logo's serif wordmark.
+- Licensed or commissioned photography to replace the generated images.
 
 ## P2 — Homepage approval and polish
 - Replace demo content with confirmed data, and remove the demo labels only for verified items.

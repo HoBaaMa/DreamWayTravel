@@ -1,9 +1,15 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;600;700;800&display=swap');
 @import 'tailwindcss';
 
-/* Provisional design tokens: not final brand decisions. */
-/* Palette: ink #0E1B1A · bone #F4F1EA · green #0F4C45 · signal #FF5A1F */
+/* DreamWay Travel brand tokens (agreed working palette). */
 @theme {
+  --color-ocean: #28769c; /* primary brand blue: buttons, links, selected states */
+  --color-ocean-deep: #1f5f7e; /* hover/pressed shade of Ocean Blue */
+  --color-sky: #79b9ce; /* secondary blue: soft backgrounds, accents on dark */
+  --color-paper: #f8f8f5; /* warm white: main background */
+  --color-charcoal: #20292c; /* text and dark contrast */
+  --color-sand: #d9c49d; /* sand gold: sparing highlights, borders */
+
   --font-plex: 'IBM Plex Sans Arabic', system-ui, sans-serif;
   --font-kufi: 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', sans-serif;
 }
@@ -23,7 +29,7 @@
 
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
     /* Dark surfaces set --focus to the light tone so the ring stays visible. */
-    outline: 2px solid var(--focus, #0e1b1a);
+    outline: 2px solid var(--focus, #20292c);
     outline-offset: 3px;
   }
 
