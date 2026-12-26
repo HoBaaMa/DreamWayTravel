@@ -1,1 +1,10 @@
-{}
+{
+  "description": "A travel planning app for DreamWay Travel customers to explore trip options, organize itineraries, and plan memorable journeys with ease.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
