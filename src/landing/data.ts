@@ -1,4 +1,4 @@
-// Illustrative content for Concept B. Nothing here is a confirmed DreamWay service, trip or fact.
+// Illustrative homepage content. Nothing here is a confirmed DreamWay service, trip or fact.
 export type Scope = 'in' | 'out'
 export type FeelId = 'adventure' | 'relax' | 'culture' | 'nature' | 'city'
 
@@ -46,7 +46,7 @@ export type Trip = {
   days: number
   style: string
   who: string
-  feel: FeelId
+  feels: FeelId[]
   img: string
   outline: [string, string][]
 }
@@ -59,7 +59,7 @@ export const trips: Trip[] = [
     days: 6,
     style: 'بحر ونشاط معتدل',
     who: 'أصدقاء أو أزواج',
-    feel: 'adventure',
+    feels: ['adventure', 'relax'],
     img: '/images/b-reef.webp',
     outline: [
       ['الغردقة', '3 ليالٍ'],
@@ -73,7 +73,7 @@ export const trips: Trip[] = [
     days: 5,
     style: 'ثقافة بإيقاع هادئ',
     who: 'العائلات',
-    feel: 'culture',
+    feels: ['culture', 'relax'],
     img: '/images/b-luxor.webp',
     outline: [
       ['الأقصر', 'ليلتان'],
@@ -88,12 +88,27 @@ export const trips: Trip[] = [
     days: 8,
     style: 'طبيعة ومشي',
     who: 'محبو النشاط',
-    feel: 'nature',
+    feels: ['nature', 'adventure'],
     img: '/images/b-georgia.webp',
     outline: [
       ['تبليسي', '3 ليالٍ'],
       ['كازبيجي', 'ليلتان'],
       ['سيغناغي', 'ليلتان'],
+    ],
+  },
+  {
+    id: 't4',
+    title: 'إسطنبول: مدينة بين قارتين',
+    route: ['الفاتح', 'بيوغلو', 'كاديكوي'],
+    days: 5,
+    style: 'مدينة ومشي',
+    who: 'أصدقاء أو أزواج',
+    feels: ['city', 'culture'],
+    img: '/images/b-istanbul.webp',
+    outline: [
+      ['الفاتح', 'ليلتان'],
+      ['بيوغلو', 'ليلتان'],
+      ['كاديكوي', 'زيارة نهارية'],
     ],
   },
 ]

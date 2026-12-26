@@ -1,10 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700;800;900&display=swap');
 @import 'tailwindcss';
 
-/* Temporary exploration tokens: not final brand decisions. */
+/* Provisional design tokens: not final brand decisions. */
+/* Palette: ink #0E1B1A · bone #F4F1EA · green #0F4C45 · signal #FF5A1F */
 @theme {
   --font-plex: 'IBM Plex Sans Arabic', system-ui, sans-serif;
-  --font-amiri: 'Amiri', 'Noto Naskh Arabic', serif;
   --font-kufi: 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', sans-serif;
 }
 
@@ -13,7 +13,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
-    scroll-padding-top: 4rem;
+    scroll-padding-top: 6.5rem;
   }
 
   body {
@@ -22,7 +22,8 @@
   }
 
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
-    outline: 2px solid currentColor;
+    /* Dark surfaces set --focus to the light tone so the ring stays visible. */
+    outline: 2px solid var(--focus, #0e1b1a);
     outline-offset: 3px;
   }
 
@@ -42,10 +43,6 @@
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
 }
-@keyframes reveal {
-  from { clip-path: inset(0 0 100% 0); }
-  to { clip-path: inset(0 0 0 0); }
-}
 @keyframes fade {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -53,9 +50,6 @@
 
 @utility animate-rise {
   animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-@utility animate-reveal {
-  animation: reveal 1.1s cubic-bezier(0.7, 0, 0.2, 1) both;
 }
 @utility animate-fade {
   animation: fade 0.5s ease both;
