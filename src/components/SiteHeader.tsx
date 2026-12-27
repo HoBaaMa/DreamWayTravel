@@ -11,6 +11,8 @@ export default function SiteHeader() {
   const menuButton = useRef<HTMLButtonElement>(null)
   const isHome = pathname === '/'
   const loading = useNavigation().state === 'loading'
+  // Transparent over the home page's dark hero: switch to light text until the background appears.
+  const onDark = isHome && !scrolled
 
   // Close the menu on route change.
   useEffect(() => setMenuOpen(false), [pathname])
@@ -70,7 +72,7 @@ export default function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 px-4 pt-3 [view-transition-name:site-header] md:px-8">
       <div
-        className={`relative mx-auto flex max-w-[88rem] items-center justify-between gap-4 overflow-hidden rounded-3xl border px-4 py-2 text-charcoal transition-[background-color,border-color,box-shadow] duration-300 md:px-6 ${scrolled ? 'border-charcoal/8 bg-paper shadow-[0_12px_32px_-22px_rgba(32,41,44,0.45)]' : 'border-transparent bg-transparent shadow-none'}`}
+        className={`relative mx-auto flex max-w-[88rem] items-center justify-between gap-4 overflow-hidden rounded-3xl border px-4 py-2 transition-[background-color,border-color,box-shadow,color] duration-300 md:px-6 ${onDark ? 'text-paper' : 'text-charcoal'} ${scrolled ? 'border-charcoal/8 bg-paper shadow-[0_12px_32px_-22px_rgba(32,41,44,0.45)]' : 'border-transparent bg-transparent shadow-none'}`}
       >
         {/* Reading progress, drawn like the route under the logo's airplane */}
         <span aria-hidden="true" className="scroll-progress absolute inset-x-6 bottom-0 h-[2px] rounded-full bg-sand" />
@@ -82,7 +84,7 @@ export default function SiteHeader() {
           className="inline-flex min-h-11 shrink-0 items-center rounded-lg"
           aria-label="DreamWay Travel — الرئيسية"
         >
-          <Logo className="h-11 md:h-14" />
+          <Logo className={`h-11 transition-[filter] duration-300 md:h-14 ${onDark ? 'brightness-0 invert' : ''}`} />
         </Link>
         <nav aria-label="التنقل الرئيسي" className="hidden items-center gap-5 text-sm lg:flex xl:gap-6">
           {siteNav.map((item) => {
@@ -93,7 +95,7 @@ export default function SiteHeader() {
                 to={item.to}
                 viewTransition={!('section' in item && isHome)}
                 aria-current={active ? ('section' in item ? 'location' : 'page') : undefined}
-                className={`relative inline-flex min-h-11 items-center px-1 whitespace-nowrap transition-colors hover:text-ocean ${active ? 'font-bold text-ocean' : 'text-charcoal/80'}`}
+                className={`relative inline-flex min-h-11 items-center px-1 whitespace-nowrap transition-colors ${onDark ? `hover:text-sand ${active ? 'font-bold text-paper' : 'text-paper/85'}` : `hover:text-ocean ${active ? 'font-bold text-ocean' : 'text-charcoal/80'}`}`}
               >
                 {item.label}
                 <span
@@ -105,7 +107,7 @@ export default function SiteHeader() {
           })}
         </nav>
         <div className="flex items-center gap-4">
-          <span className="hidden text-xs text-charcoal/65 xl:inline">
+          <span className={`hidden text-xs xl:inline ${onDark ? 'text-paper/75' : 'text-charcoal/65'}`}>
             العربية · <Ltr>English</Ltr> قريبًا
           </span>
           <Link
@@ -118,7 +120,7 @@ export default function SiteHeader() {
           <button
             ref={menuButton}
             type="button"
-            className="grid h-11 w-11 place-items-center rounded-xl hover:bg-charcoal/5 lg:hidden"
+            className={`grid h-11 w-11 place-items-center rounded-xl lg:hidden ${onDark ? 'hover:bg-paper/10' : 'hover:bg-charcoal/5'}`}
             aria-expanded={menuOpen}
             aria-controls="site-menu"
             onClick={() => setMenuOpen((v) => !v)}
