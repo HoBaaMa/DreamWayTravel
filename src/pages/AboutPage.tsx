@@ -28,31 +28,37 @@ export default function AboutPage() {
 function Hero() {
   const h = about.hero
   return (
-    <section className="px-4 pt-4 md:px-8" aria-labelledby="about-title">
-      <div className="relative isolate mx-auto flex min-h-[clamp(34rem,86svh,52rem)] max-w-[88rem] flex-col overflow-hidden rounded-[2rem] bg-ocean-deep text-paper [--focus:var(--color-sky)]">
-        <div className="hero-clip absolute inset-0 -z-10" style={delay(0)}>
-          <img src={h.image.src} alt={h.image.alt} fetchPriority="high" className="hero-settle hero-drift h-full w-full object-cover object-[50%_70%]" style={delay(60)} />
+    // Full-bleed, full-screen: pulled up behind the floating sticky header (74px mobile, 86px md+).
+    <section className="-mt-[74px] md:-mt-[86px]" aria-labelledby="about-title">
+      <div className="relative isolate flex h-[100svh] min-h-[36rem] flex-col overflow-hidden bg-ocean-deep text-paper [--focus:var(--color-sky)]">
+        <div className="animate-fade absolute inset-0 -z-10">
+          {/* Portrait screens crop toward the traveler (left third of the photo). */}
+          <img src={h.image.src} alt={h.image.alt} fetchPriority="high" className="hero-settle hero-drift h-full w-full object-cover object-[24%_50%] sm:object-[35%_60%] lg:object-[50%_70%]" style={delay(60)} />
         </div>
-        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-ocean-deep/75 via-ocean-deep/25 to-charcoal/70" />
+        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-ocean-deep/80 via-ocean-deep/30 to-charcoal/75" />
 
-        {/* A flight path drawn across the sky, ending at the horizon. Decorative. */}
-        <svg aria-hidden="true" viewBox="0 0 1200 600" preserveAspectRatio="none" className="absolute inset-0 -z-10 h-full w-full text-sky">
+        {/* A flight path across the sky, ending at the horizon. Separate portrait and landscape curves so it never stretches. Decorative. */}
+        <svg aria-hidden="true" viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 -z-10 h-full w-full text-sky md:hidden">
+          {/* Hugs the start edge past the headline, then sweeps across the lower sky toward the horizon. */}
+          <path className="about-hero-path" pathLength="1" d="M425 100C385 210 405 400 340 480S150 520 -30 610" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="0.008 0.013" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        </svg>
+        <svg aria-hidden="true" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 -z-10 hidden h-full w-full text-sky md:block">
           <path className="about-hero-path" pathLength="1" d="M1240 120C1010 70 930 260 760 250S520 120 380 230 140 470 -40 430" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="0.006 0.01" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
         </svg>
 
-        <div className="mx-auto w-full max-w-4xl px-6 pt-20 text-center md:pt-28">
+        <div className="mx-auto w-full max-w-4xl px-6 pt-[calc(74px+3rem)] text-center max-md:[@media(max-height:720px)]:pt-[calc(74px+1.75rem)] md:pt-[calc(86px+5rem)]">
           <div className="hero-in flex justify-center" style={delay(80)}>
             <Eyebrow light>{h.eyebrow}</Eyebrow>
           </div>
-          <h1 id="about-title" className="mt-6 font-kufi text-[clamp(2.2rem,6.4vw,4.6rem)] leading-[1.45] font-bold [text-shadow:0_4px_30px_rgba(23,26,43,0.45)] [text-wrap:balance]">
+          <h1 id="about-title" className="mt-6 font-kufi text-[clamp(2.2rem,6.4vw,4.6rem)] leading-[1.45] font-bold [text-shadow:0_4px_30px_rgba(23,26,43,0.45)] [text-wrap:balance] max-md:[@media(max-height:720px)]:mt-4 max-md:[@media(max-height:720px)]:text-[1.9rem]">
             <HeroLines lines={[h.lines[0], <span className="font-['Amiri',serif] text-[1.15em] text-sky italic">{h.lines[1]}</span>]} start={200} step={180} />
           </h1>
-          <p className="hero-in mx-auto mt-6 max-w-2xl text-lg leading-[1.9] text-paper/90 md:text-xl" style={delay(620)}>
+          <p className="hero-in mx-auto mt-6 max-w-2xl text-lg leading-[1.9] text-paper/90 [text-shadow:0_2px_16px_rgba(23,26,43,0.6)] max-md:[@media(max-height:720px)]:mt-4 max-md:[@media(max-height:720px)]:text-base max-md:[@media(max-height:720px)]:leading-[1.8] md:text-xl" style={delay(620)}>
             {h.text}
           </p>
         </div>
 
-        <a href="#who" className="hero-in group mx-auto mt-auto mb-6 flex min-h-11 flex-col items-center gap-3 pt-10 text-sm font-medium text-paper/85 hover:text-paper" style={delay(900)}>
+        <a href="#who" className="hero-in group mx-auto mt-auto mb-6 flex min-h-11 flex-col items-center gap-3 pt-8 text-sm font-medium text-paper/85 hover:text-paper" style={delay(900)}>
           {h.scrollCue}
           <span aria-hidden="true" className="relative h-12 w-px overflow-hidden bg-paper/30">
             <span className="about-scroll-dot absolute inset-x-0 top-0 h-4 bg-sky" />
