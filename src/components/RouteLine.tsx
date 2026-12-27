@@ -35,7 +35,7 @@ export default function RouteLine({ stops, className = '' }: { stops: string[]; 
   const mask = useId()
   return (
     <div className={`@container ${className}`}>
-      <div data-reveal="route" className="route-scene relative overflow-hidden rounded-2xl bg-[#043526] text-white">
+      <div data-reveal="route" className="route-scene relative overflow-hidden rounded-2xl bg-ocean-deep text-white">
         <svg aria-hidden="true" viewBox="0 0 1000 160" preserveAspectRatio="none" className="absolute inset-x-0 top-[4%] h-[44%] w-full" fill="white">
           <mask id={mask}>
             <path className="route-ink" d={flightPath} pathLength="1" strokeDasharray="1" stroke="white" strokeWidth="12" fill="none" />
@@ -55,7 +55,7 @@ export default function RouteLine({ stops, className = '' }: { stops: string[]; 
           {stops.map((stop) => (
             <li key={stop} className="route-photo relative min-w-0 flex-1">
               <img src={`/images/${photos[stop]}.webp`} alt="" loading="lazy" className="h-full w-full object-cover" />
-              <span className="absolute flex items-center gap-0.5 whitespace-nowrap rounded-full bg-[#e34420] font-bold shadow-sm">
+              <span className="absolute flex items-center gap-0.5 whitespace-nowrap rounded-full bg-accent text-charcoal font-bold shadow-sm">
                 <svg aria-hidden="true" viewBox="0 0 16 20" className="w-[.85em]" fill="currentColor">
                   <path fillRule="evenodd" d="M8 20S0 11 0 8a8 8 0 1 1 16 0c0 3-8 12-8 12ZM8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6" />
                 </svg>
