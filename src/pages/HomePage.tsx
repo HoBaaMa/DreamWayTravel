@@ -1,5 +1,4 @@
 import TripPreview from '../components/TripPreview'
-import RouteLine from '../components/RouteLine'
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link, useViewTransitionState } from 'react-router'
 import { useCompare } from '../compare/useCompare'
@@ -500,7 +499,6 @@ function TripCard({
             <span className="sr-only">المدة {daysLabel(t.days)}</span>
           </p>
         </div>
-        <RouteLine stops={t.route} className="mt-5" />
         <dl className="mt-6 space-y-2.5 border-t border-charcoal/10 pt-5 text-sm">
           {[
             ['النوع', typeLabel(t.type)],
