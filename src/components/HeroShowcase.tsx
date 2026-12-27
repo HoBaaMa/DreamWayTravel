@@ -4,7 +4,7 @@ import { Link } from 'react-router'
 import { heroSlides } from '../data/heroShowcase'
 import { packageDestinations } from '../data/packages'
 import { prefersReducedMotion } from '../motion/motion'
-import { Arrow, Chevron, HeroLines, delay } from './ui'
+import { Arrow, HeroLines, delay } from './ui'
 
 /**
  * Full-screen cinematic hero (mobile-first). Layout follows the approved reference:
@@ -20,7 +20,6 @@ export default function HeroShowcase() {
   const [loaded, setLoaded] = useState<Set<number>>(() => new Set([0]))
   const [videoFailed, setVideoFailed] = useState<Set<number>>(() => new Set())
   const [allowVideo, setAllowVideo] = useState(false)
-  // Auto-advance: `playing` is the visitor's choice; the others pause it temporarily.
   const [playing, setPlaying] = useState(() => !prefersReducedMotion())
   const [hovering, setHovering] = useState(false)
   const [focusInside, setFocusInside] = useState(false)
@@ -38,7 +37,7 @@ export default function HeroShowcase() {
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const syncMotion = () => {
-      if (motion.matches) setPlaying(false)
+      setPlaying(!motion.matches)
       setAllowVideo(!motion.matches && window.matchMedia('(min-width: 768px)').matches && !conn?.saveData)
     }
     syncMotion()
@@ -244,19 +243,8 @@ export default function HeroShowcase() {
             })}
           </ul>
           {/* Slider progress */}
-          <div className="me-5 ms-auto flex w-fit items-center gap-2 lg:me-0">
-            <button type="button" className="scene-control" aria-label="الوجهة السابقة" onClick={() => select((active + count - 1) % count)}>
-              <Chevron className="size-5 rotate-180" />
-            </button>
-            <button type="button" className="scene-control" aria-label={playing ? 'إيقاف العرض التلقائي' : 'تشغيل العرض التلقائي'} onClick={() => setPlaying(!playing)}>
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4" fill="currentColor">
-                <path d={playing ? 'M5 3h5v18H5zM14 3h5v18h-5z' : 'M6 2v20l15-10z'} />
-              </svg>
-            </button>
-            <button type="button" className="scene-control" aria-label="الوجهة التالية" onClick={() => select((active + 1) % count)}>
-              <Chevron className="size-5" />
-            </button>
-            <div aria-hidden="true" className="relative ms-2 h-1 w-24 overflow-hidden rounded-full bg-paper/25 sm:w-40">
+          <div className="me-5 ms-auto mt-4 w-fit lg:me-0">
+            <div aria-hidden="true" className="relative h-1 w-32 overflow-hidden rounded-full bg-paper/25 sm:w-40">
               <span
                 className="absolute inset-y-0 start-0 w-1/5 overflow-hidden rounded-full bg-paper/45 transition-transform duration-500 ease-[var(--ease-out)]"
                 style={{ transform: `translateX(calc(${active} * var(--fwd) * 100%))` }}
