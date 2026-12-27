@@ -5,6 +5,7 @@ export const siteNav = [
   { to: '/destinations', label: 'الوجهات' },
   { to: '/trips', label: 'الرحلات والباقات' },
   { to: '/#how', label: 'إزاي بنخطّط', section: 'how' },
+  { to: '/about', label: 'من نحن' },
 ] as const
 
 export const PRIMARY_CTA = { to: '/#feel', label: 'اختار إحساس رحلتك' }

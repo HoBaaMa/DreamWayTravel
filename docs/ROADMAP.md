@@ -11,7 +11,7 @@
 | Phase 2.1.1 | Synchronization and deployment | Completed |
 | Phase 2.1.2 | Final browser and device QA | Completed — [QA record](QA-2.1.2.md) |
 | Phase 3 | Destinations | Completed — awaiting user review |
-| Phase 4 | About Us | Upcoming |
+| Phase 4 | About Us | Completed — awaiting user review |
 | Phase 5 | Contact and inquiries | Upcoming |
 | Phase 6 | Backend and production readiness | Upcoming |
 
@@ -60,6 +60,14 @@ pairings plus the feelings of its trips) and the trip page "اتعرّف على 
 - Search matches the destination's own fields (name, country, region, tagline, description, highlight titles), not package titles.
 - Page titles and descriptions are set client-side; crawlers that do not run JavaScript see the site default. The site stays `noindex`, and no canonical URLs are set until the production domain is confirmed.
 - Tested in headless Chromium only. Safari, Firefox, physical devices and screen readers have not been tested.
+
+## Phase 4 — About Us
+
+Route `/about` (lazy-loaded), linked as "من نحن" in the header, mobile menu and footer quick links (`siteNav`).
+Sections: hero, who we are, mission → vision (one drawn route), values, the DreamWay experience (links to
+`/destinations`, `/#feel`, `/trips`), closing CTA to `/destinations`. All copy is provisional and lives in
+`src/data/about.ts`; it contains no dates, addresses, licences, partners, team, testimonials or metrics.
+New photos: `public/images/about-hero.webp`, `about-map.webp` (AI-generated, illustrative).
 
 ## Business and product backlog
 

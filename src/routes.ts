@@ -17,6 +17,7 @@ export const router = createBrowserRouter(
         { path: 'trips/:slug', lazy: async () => ({ Component: (await import('./pages/TripDetailPage')).default }) },
         { path: 'destinations', lazy: async () => ({ Component: (await import('./pages/DestinationsPage')).default }) },
         { path: 'destinations/:slug', lazy: async () => ({ Component: (await import('./pages/DestinationDetailPage')).default }) },
+        { path: 'about', lazy: async () => ({ Component: (await import('./pages/AboutPage')).default }) },
         { path: '*', Component: NotFoundPage },
       ],
     },

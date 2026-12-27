@@ -416,3 +416,59 @@
 .journey-marker, .journey-progress {
   transition: offset-distance 1s var(--ease-inout), stroke-dashoffset 1s var(--ease-inout);
 }
+
+/* ── About page ──────────────────────────────────────────────────────────── */
+/* Hero flight path: dashes travel slowly along the curve after it fades in. */
+.about-hero-path {
+  opacity: 0.7;
+  animation:
+    fade 1.2s var(--ease-out) 700ms both,
+    about-dash 40s linear infinite;
+}
+@keyframes about-dash {
+  to { stroke-dashoffset: -1; }
+}
+.about-scroll-dot {
+  animation: about-scroll 2.2s var(--ease-inout) infinite;
+}
+@keyframes about-scroll {
+  0% { transform: translateY(-100%); }
+  70%, 100% { transform: translateY(320%); }
+}
+/* Highlighted phrases get a soft brushed underline. */
+.about-mark {
+  background-image: linear-gradient(var(--color-sky), var(--color-sky));
+  background-size: 100% 0.28em;
+  background-position: 0 88%;
+  background-repeat: no-repeat;
+  background-color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-inline: 0.06em;
+}
+/* Mission → vision route draws on reveal; pins pop once the line arrives. */
+.about-ink { transition: stroke-dashoffset 2.2s var(--ease-inout); }
+.about-route.reveal:not(.is-visible) .about-ink { stroke-dashoffset: 1; }
+.about-route.reveal .about-pin { transition: transform 500ms var(--ease-out) 300ms; }
+.about-route.reveal article:last-of-type .about-pin { transition-delay: 1.9s; }
+.about-route.reveal:not(.is-visible) .about-pin { transform: scale(0); }
+/* Values: the active row draws an underline in the reading direction. */
+.about-value-line {
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--dur-major) var(--ease-out);
+}
+[dir='ltr'] .about-value-line { transform-origin: left; }
+.about-value.is-active .about-value-line { transform: scaleX(1); }
+/* Experience: hovered or focused panel widens (desktop only). */
+@media (min-width: 1024px) {
+  .about-panel { transition: flex-grow var(--dur-reveal) var(--ease-out); }
+  .about-panel:hover,
+  .about-panel:focus-within { flex-grow: 1.9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-hero-path,
+  .about-scroll-dot { animation: none !important; }
+  .about-route .about-ink { stroke-dashoffset: 0 !important; }
+  .about-route .about-pin { transform: none !important; }
+}
