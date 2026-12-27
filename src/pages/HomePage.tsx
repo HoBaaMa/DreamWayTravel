@@ -2,10 +2,11 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 're
 import { Link, useViewTransitionState } from 'react-router'
 import { useCompare } from '../compare/useCompare'
 import ComparePanel from '../components/ComparePanel'
+import HeroShowcase from '../components/HeroShowcase'
 import { PRIMARY_CTA as CTA } from '../components/siteNav'
-import { Arrow, DemoNotice, DemoTag, Eyebrow, HeroLines, RouteLine, delay, useDocumentTitle } from '../components/ui'
+import { Arrow, DemoNotice, DemoTag, Eyebrow, RouteLine, useDocumentTitle } from '../components/ui'
 import { tiltHandlers } from '../motion/motion'
-import { byId, destinations, feels, heroStops, type FeelId, type Scope } from '../data/landing'
+import { byId, destinations, feels, type FeelId, type Scope } from '../data/landing'
 import { daysLabel, featuredPackages, formatPrice, typeLabel, type TravelPackage } from '../data/packages'
 
 // DreamWay Travel landing page — "Route Lines" direction with the approved brand palette.
@@ -16,7 +17,6 @@ const scopeLabel: Record<Scope, string> = { in: 'داخل مصر', out: 'خار�
 
 export default function HomePage() {
   useDocumentTitle('')
-  const [path, setPath] = useState<Scope>('in')
   const [scope, setScope] = useState<Scope | 'all'>('all')
   const [feel, setFeel] = useState<FeelId>('adventure')
   const [feelOnly, setFeelOnly] = useState(false)
@@ -32,10 +32,6 @@ export default function HomePage() {
   const matching = featuredPackages.filter((t) => t.feels.includes(feel))
   const orderedTrips = [...matching, ...featuredPackages.filter((t) => !t.feels.includes(feel))]
 
-  const choosePath = (p: Scope) => {
-    setPath(p)
-    setScope(p) // the hero choice carries into destination browsing
-  }
 
   // Carousel edge state, so the arrows show when there is nothing further to scroll.
   const updateEdges = useCallback(() => {
@@ -68,91 +64,7 @@ export default function HomePage() {
 
   return (
     <div className="pb-24 md:pb-0">
-        {/* ── Hero ── */}
-        <section className="px-4 pt-10 pb-20 md:px-8 md:pt-14" aria-labelledby="hero-title">
-          <div className="mx-auto grid max-w-[88rem] gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
-            <div className="flex flex-col justify-center">
-              <h1 id="hero-title" className="font-kufi [text-wrap:balance] text-[clamp(2.1rem,6vw,3.4rem)] leading-[1.45] lg:text-[clamp(2.6rem,4.3vw,4.1rem)] font-bold">
-                <HeroLines lines={['مش كل رحلة بتبدأ من مكان…', <span className="text-ocean">بعضها بيبدأ بإحساس.</span>]} start={150} step={160} />
-              </h1>
-              <p className="hero-in mt-6 max-w-xl text-lg leading-[1.85] text-charcoal/75" style={delay(520)}>
-                اختار الإحساس اللي نفسك فيه، وشوف وجهات ورحلات ممكن تناسبه، بمسارها ومدتها وطابعها قدامك بوضوح.
-              </p>
-              <div className="hero-in mt-9 flex flex-wrap items-center gap-3" style={delay(660)}>
-                <a
-                  href="#feel"
-                  className="press inline-flex min-h-14 items-center gap-3 rounded-xl bg-ocean px-7 font-kufi text-base font-bold text-paper transition-colors hover:bg-ocean-deep"
-                >
-                  {PRIMARY_CTA}
-                  <Arrow />
-                </a>
-                <a href="#trips" className="press inline-flex min-h-14 items-center rounded-xl px-5 font-kufi text-base font-bold underline-offset-8 hover:underline">
-                  شوف رحلات نموذجية
-                </a>
-              </div>
-              <p className="hero-in mt-3 text-sm text-charcoal/65" style={delay(740)}>5 أحاسيس، وكل واحد بيقترح عليك وجهات ورحلات.</p>
-
-              <fieldset className="hero-in mt-10 border-t border-charcoal/12 pt-7" style={delay(840)}>
-                <legend className="sr-only">اختار اتجاه السفر (تصنيف مقترح)</legend>
-                <div className="mb-4 flex flex-wrap items-center gap-3" aria-hidden="true">
-                  <span className="font-kufi text-sm font-bold">عايز تسافر فين؟</span>
-                  <DemoTag className="text-charcoal/65">تصنيف مقترح، قيد التأكيد</DemoTag>
-                </div>
-                <div className="grid max-w-xl grid-cols-2 gap-2">
-                  {(['in', 'out'] as const).map((id) => (
-                    <label
-                      key={id}
-                      className={`press cursor-pointer rounded-xl border-2 px-4 py-3.5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-charcoal ${
-                        path === id ? 'border-ocean bg-ocean text-paper' : 'border-charcoal/15 hover:border-ocean/50'
-                      }`}
-                    >
-                      <input type="radio" name="path" value={id} checked={path === id} onChange={() => choosePath(id)} className="sr-only" />
-                      <span className="block font-kufi text-base font-bold">{id === 'in' ? 'أزور مصر' : 'أسافر من مصر'}</span>
-                      <span className={`mt-0.5 block text-xs ${path === id ? 'text-paper/90' : 'text-charcoal/65'}`}>
-                        {id === 'in' ? 'وجهات داخل مصر' : 'وجهات خارج مصر'}
-                      </span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-            </div>
-
-            {/* Route collage: three stops read as one journey */}
-            <div className="relative">
-              <div key={path} className="grid h-[380px] grid-cols-5 grid-rows-6 gap-2 sm:h-[480px] sm:gap-3 lg:h-[min(74vh,660px)] lg:min-h-[440px]">
-                {heroStops[path].map((id, i) => {
-                  const d = byId(id)
-                  return (
-                    <figure
-                      key={id}
-                      className={`relative overflow-hidden rounded-3xl ${i === 0 ? 'hero-clip col-span-3 row-span-6' : 'hero-clip-start col-span-2 row-span-3'}`}
-                      style={delay(120 + i * 160)}
-                    >
-                      <img
-                        src={d.img}
-                        alt={d.alt}
-                        data-parallax={i === 0 ? '0.06' : undefined}
-                        className={`hero-settle h-full w-full object-cover ${i === 0 ? 'hero-drift scale-[1.08]' : ''}`}
-                        style={delay(180 + i * 160)}
-                      />
-                      <figcaption style={delay(700 + i * 140)} className="hero-in absolute start-3 top-3 flex items-center gap-2 rounded-full bg-paper py-1 ps-1 pe-3 font-kufi text-xs font-bold">
-                        <span className="grid h-6 w-6 place-items-center rounded-full bg-charcoal text-paper">{i + 1}</span>
-                        {d.name}
-                      </figcaption>
-                    </figure>
-                  )
-                })}
-              </div>
-              <div className="hero-in relative z-10 -mt-12 me-4 ms-8 rounded-2xl bg-paper px-5 pt-4 pb-3 shadow-[0_18px_40px_-20px_rgba(14,27,26,0.55)] sm:ms-24 md:-mt-14" style={delay(900)}>
-                <p className="flex items-center justify-between gap-3 text-xs text-charcoal/65">
-                  <span className="font-kufi font-bold text-charcoal">فكرة مسار</span>
-                  <span>صور توضيحية</span>
-                </p>
-                <RouteLine key={path} stops={heroStops[path].map((id) => byId(id).name)} className="mt-3 text-charcoal" />
-              </div>
-            </div>
-          </div>
-        </section>
+        <HeroShowcase />
 
         {/* ── 01 Emotional discovery ── */}
         <section id="feel" className="px-4 py-20 md:px-8 md:py-24" aria-labelledby="feel-title">

@@ -33,8 +33,3 @@ export const feels: { id: FeelId; word: string; line: string; img: string; dests
   { id: 'nature', word: 'طبيعة', line: 'مساحات مفتوحة، وهوا نضيف، وطرق تمشيها على رجليك.', img: '/images/b-georgia.webp', dests: ['georgia', 'siwa', 'dahab'] },
   { id: 'city', word: 'استكشاف المدن', line: 'شوارع تتوه فيها بمزاجك، وأحياء لكل واحد فيها شخصيته.', img: '/images/b-istanbul.webp', dests: ['istanbul', 'lisbon', 'cairo'] },
 ]
-
-export const heroStops: Record<Scope, string[]> = {
-  in: ['luxor', 'redsea', 'siwa'],
-  out: ['istanbul', 'georgia', 'lisbon'],
-}
