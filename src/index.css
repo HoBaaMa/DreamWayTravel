@@ -399,3 +399,26 @@
     animation: none !important;
   }
 }
+
+/* The front stays in flow so the postcard never changes the grid height. */
+.journey-front, .journey-back {
+  backface-visibility: hidden;
+  transform: perspective(1200px) rotateY(0);
+}
+.journey-front { transition: transform .65s var(--ease-inout); }
+.journey-front[inert] { transform: perspective(1200px) rotateY(180deg); }
+.journey-back { animation: flip-postcard .65s var(--ease-inout) both; }
+@keyframes flip-postcard {
+  from { transform: perspective(1200px) rotateY(-180deg); }
+}
+.journey { --focus: white; isolation: isolate; }
+.journey-image { animation: journey-arrival .65s var(--ease-out) both; }
+@keyframes journey-arrival {
+  from { opacity: .4; transform: translateX(-7%) scale(1.15); }
+  to { opacity: 1; transform: none; }
+}
+.journey-trail { animation: trace-stops 1.8s ease-out both; }
+@keyframes trace-stops {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}

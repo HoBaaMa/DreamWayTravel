@@ -1,3 +1,4 @@
+import TripPreview, { previews } from '../components/TripPreview'
 import RouteLine from '../components/RouteLine'
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link, useViewTransitionState } from 'react-router'
@@ -440,105 +441,103 @@ function TripCard({
   onToggleCompare: () => void
   onToggleDetails: () => void
 }) {
+  const trigger = useRef<HTMLButtonElement>(null)
+  const mode = previews[t.slug] ?? 'flip'
+  const closePreview = () => {
+    onToggleDetails()
+    requestAnimationFrame(() => trigger.current?.focus({ preventScroll: true }))
+  }
   const href = `/trips/${t.slug}`
   const morphing = useViewTransitionState(href)
   return (
     <article
-      className={`group flex flex-col overflow-hidden rounded-3xl bg-white ring-2 transition-[box-shadow,transform] duration-300 hover:shadow-[0_22px_44px_-28px_rgba(32,41,44,0.45)] motion-safe:hover:-translate-y-1 ${
+      className={`group relative flex min-w-0 flex-col overflow-hidden rounded-3xl bg-white ring-2 transition-[box-shadow,transform] duration-300 hover:shadow-[0_22px_44px_-28px_rgba(32,41,44,0.45)] motion-safe:hover:-translate-y-1 ${
         picked ? 'ring-ocean' : 'ring-charcoal/5'
       }`}
     >
-      <div className="relative h-44 overflow-hidden">
-        <img
-          src={t.images[0].src}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          style={{ viewTransitionName: morphing ? `trip-${t.slug}` : undefined }}
-          className="h-full w-full object-cover transition-[scale] duration-700 ease-[var(--ease-out)] group-hover:scale-[1.07]"
-        />
-        <span className="absolute start-3 top-3 flex flex-wrap gap-1.5">
-          <span className="rounded-full bg-white px-3 py-1 text-xs font-medium">باقة تجريبية</span>
-          {match && <span className="animate-fade rounded-full bg-ocean px-3 py-1 font-kufi text-xs font-bold text-paper">يناسب {matchWord}</span>}
-        </span>
-      </div>
-
-      <div className="flex flex-1 flex-col p-6">
-        <div className="flex items-start justify-between gap-4">
-          <h3 className="font-kufi text-xl leading-[1.55] font-bold">
-            <Link to={href} viewTransition className="hover:text-ocean">
-              {t.title}
-            </Link>
-          </h3>
-          <p className="shrink-0 rounded-2xl bg-paper px-3 py-2 text-center">
-            <span className="block font-kufi text-2xl leading-none font-bold">{t.days}</span>
-            <span className="mt-1 block text-xs">أيام</span>
-            <span className="sr-only">المدة {daysLabel(t.days)}</span>
-          </p>
+      <div inert={expanded && mode !== 'story'} className={`flex flex-1 flex-col ${mode === 'flip' ? 'journey-front' : ''}`}>
+        <div className="relative h-44 overflow-hidden">
+          <img
+            src={t.images[0].src}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            style={{ viewTransitionName: morphing ? `trip-${t.slug}` : undefined }}
+            className="h-full w-full object-cover transition-[scale] duration-700 ease-[var(--ease-out)] group-hover:scale-[1.07]"
+          />
+          <span className="absolute start-3 top-3 flex flex-wrap gap-1.5">
+            <span className="rounded-full bg-white px-3 py-1 text-xs font-medium">باقة تجريبية</span>
+            {match && <span className="animate-fade rounded-full bg-ocean px-3 py-1 font-kufi text-xs font-bold text-paper">يناسب {matchWord}</span>}
+          </span>
         </div>
 
-        <RouteLine key={String(expanded)} stops={t.route} className="mt-5" />
+        <div className="flex flex-1 flex-col p-6">
+          <div className="flex items-start justify-between gap-4">
+            <h3 className="font-kufi text-xl leading-[1.55] font-bold">
+              <Link to={href} viewTransition className="hover:text-ocean">
+                {t.title}
+              </Link>
+            </h3>
+            <p className="shrink-0 rounded-2xl bg-paper px-3 py-2 text-center">
+              <span className="block font-kufi text-2xl leading-none font-bold">{t.days}</span>
+              <span className="mt-1 block text-xs">أيام</span>
+              <span className="sr-only">المدة {daysLabel(t.days)}</span>
+            </p>
+          </div>
 
-        <dl className="mt-6 space-y-2.5 border-t border-charcoal/10 pt-5 text-sm">
-          {[
-            ['النوع', typeLabel(t.type)],
-            ['يناسب', t.audience],
-            ['الإحساس', feelWords.join(' · ')],
-          ].map(([k, v]) => (
-            <div key={k} className="grid grid-cols-[4.5rem_1fr] gap-2">
-              <dt className="text-charcoal/65">{k}</dt>
-              <dd className="font-medium">{v}</dd>
-            </div>
-          ))}
-        </dl>
+          <RouteLine stops={t.route} className="mt-5" />
 
-        <p className="mt-4 rounded-xl bg-paper px-3 py-2.5 text-xs leading-[1.8] text-charcoal/70">
-          يبدأ من <span className="font-kufi text-sm font-bold text-ocean-deep">{formatPrice(t.samplePrice)}</span> للفرد · سعر تجريبي
-        </p>
-
-        {expanded && (
-          <ol id={`${t.slug}-outline`} className="animate-fade mt-4 rounded-2xl border border-charcoal/10 p-4 text-sm">
-            <li className="mb-2 text-xs text-charcoal/65">خط السير المقترح</li>
-            {t.itinerary.map((d, i) => (
-              <li key={i} className="flex justify-between gap-3 border-t border-charcoal/8 py-2">
-                <span className="text-charcoal/65">اليوم {i + 1}</span>
-                <span className="text-end font-medium">{d.title}</span>
-              </li>
+          <dl className="mt-6 space-y-2.5 border-t border-charcoal/10 pt-5 text-sm">
+            {[
+              ['النوع', typeLabel(t.type)],
+              ['يناسب', t.audience],
+              ['الإحساس', feelWords.join(' · ')],
+            ].map(([k, v]) => (
+              <div key={k} className="grid grid-cols-[4.5rem_1fr] gap-2">
+                <dt className="text-charcoal/65">{k}</dt>
+                <dd className="font-medium">{v}</dd>
+              </div>
             ))}
-          </ol>
-        )}
+          </dl>
 
-        <div className="mt-auto flex gap-2 pt-6">
-          <button
-            type="button"
-            aria-expanded={expanded}
-            aria-controls={`${t.slug}-outline`}
-            onClick={onToggleDetails}
-            className="press min-h-12 flex-1 rounded-xl bg-ocean px-4 font-kufi text-sm font-bold text-paper hover:bg-ocean-deep"
+          <p className="mt-4 rounded-xl bg-paper px-3 py-2.5 text-xs leading-[1.8] text-charcoal/70">
+            يبدأ من <span className="font-kufi text-sm font-bold text-ocean-deep">{formatPrice(t.samplePrice)}</span> للفرد · سعر تجريبي
+          </p>
+
+          <div className="mt-auto flex gap-2 pt-6">
+            <button
+              type="button"
+              aria-expanded={expanded}
+              ref={trigger}
+              aria-haspopup={mode === 'story' ? 'dialog' : undefined}
+              onClick={onToggleDetails}
+              className="press min-h-12 flex-1 rounded-xl bg-ocean px-4 font-kufi text-sm font-bold text-paper hover:bg-ocean-deep"
+            >
+              خط السير
+            </button>
+            <button
+              type="button"
+              aria-pressed={picked}
+              disabled={!picked && compareFull}
+              onClick={onToggleCompare}
+              className={`press min-h-12 rounded-xl border-2 px-4 font-kufi text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+                picked ? 'border-ocean bg-ocean/10' : 'border-charcoal/15 hover:border-charcoal/40'
+              }`}
+            >
+              {picked ? 'في المقارنة' : 'قارن'}
+            </button>
+          </div>
+          <Link
+            to={href}
+            viewTransition
+            className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 font-kufi text-sm font-bold text-ocean underline-offset-4 hover:underline"
           >
-            {expanded ? 'إخفاء خط السير' : 'خط السير'}
-          </button>
-          <button
-            type="button"
-            aria-pressed={picked}
-            disabled={!picked && compareFull}
-            onClick={onToggleCompare}
-            className={`press min-h-12 rounded-xl border-2 px-4 font-kufi text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
-              picked ? 'border-ocean bg-ocean/10' : 'border-charcoal/15 hover:border-charcoal/40'
-            }`}
-          >
-            {picked ? 'في المقارنة' : 'قارن'}
-          </button>
+            تفاصيل الباقة كاملة
+            <Arrow />
+          </Link>
         </div>
-        <Link
-          to={href}
-          viewTransition
-          className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 font-kufi text-sm font-bold text-ocean underline-offset-4 hover:underline"
-        >
-          تفاصيل الباقة كاملة
-          <Arrow />
-        </Link>
       </div>
+      {expanded && <TripPreview trip={t} close={closePreview} />}
     </article>
   )
 }
