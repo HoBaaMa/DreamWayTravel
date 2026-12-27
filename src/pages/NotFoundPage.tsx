@@ -13,10 +13,10 @@ export default function NotFoundPage({ message = 'الصفحة اللي بتدو
       </h1>
       <p className="mx-auto mt-3 max-w-md leading-[1.8] text-charcoal/70">{message}</p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <Link to="/trips" className="press inline-flex min-h-12 items-center rounded-xl bg-ocean px-6 font-kufi text-sm font-bold text-paper hover:bg-ocean-deep">
+        <Link to="/trips" viewTransition className="press inline-flex min-h-12 items-center rounded-xl bg-ocean px-6 font-kufi text-sm font-bold text-paper hover:bg-ocean-deep">
           تصفّح الباقات
         </Link>
-        <Link to="/" className="press inline-flex min-h-12 items-center rounded-xl border-2 border-charcoal/15 px-6 font-kufi text-sm font-bold">
+        <Link to="/" viewTransition className="press inline-flex min-h-12 items-center rounded-xl border-2 border-charcoal/15 px-6 font-kufi text-sm font-bold">
           الرئيسية
         </Link>
       </div>

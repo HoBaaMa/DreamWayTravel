@@ -1,8 +1,13 @@
-import { Outlet, ScrollRestoration } from 'react-router'
+import { Outlet, ScrollRestoration, useLocation } from 'react-router'
+import { useParallax, useRevealObserver } from '../motion/motion'
 import SiteFooter from './SiteFooter'
 import SiteHeader from './SiteHeader'
 
 export default function RootLayout() {
+  const { pathname } = useLocation()
+  useRevealObserver(pathname)
+  useParallax(pathname)
+
   return (
     <div id="top" className="min-h-screen bg-paper font-plex text-charcoal">
       <a

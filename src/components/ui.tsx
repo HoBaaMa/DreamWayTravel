@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, type CSSProperties, type ReactNode } from 'react'
 
 /** Forward arrow. Drawn pointing right, mirrored in RTL because its meaning is directional. */
 export function Arrow({ className = '' }: { className?: string }) {
@@ -9,22 +9,21 @@ export function Arrow({ className = '' }: { className?: string }) {
       fill="none"
       stroke="currentColor"
       strokeWidth={1.6}
-      className={`h-[1em] w-[1em] shrink-0 rtl:-scale-x-100 ${className}`}
+      className={`arrow-nudge h-[1em] w-[1em] shrink-0 rtl:-scale-x-100 ${className}`}
     >
       <path d="M4 12h16M14 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
 
+/** Two lines that morph into a cross. */
 export function MenuIcon({ open }: { open: boolean }) {
+  const line = 'absolute start-0 h-[1.6px] w-6 rounded-full bg-current transition-transform duration-300 ease-[var(--ease-out)]'
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.6} className="h-6 w-6">
-      {open ? (
-        <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
-      ) : (
-        <path d="M4 8h16M4 16h16" strokeLinecap="round" />
-      )}
-    </svg>
+    <span aria-hidden="true" className="relative block h-6 w-6">
+      <span className={`${line} top-[7px] ${open ? 'translate-y-[4.5px] rotate-45' : ''}`} />
+      <span className={`${line} top-[16px] ${open ? '-translate-y-[4.5px] -rotate-45' : ''}`} />
+    </span>
   )
 }
 
@@ -56,24 +55,26 @@ export function Logo({ className = '' }: { className?: string }) {
 
 export function Eyebrow({ n, children, light = false }: { n?: string; children: ReactNode; light?: boolean }) {
   return (
-    <p className={`flex items-center gap-3 font-kufi text-sm font-bold ${light ? 'text-paper' : 'text-charcoal/70'}`}>
-      {n && <span className="grid h-7 w-7 place-items-center rounded-full bg-sand text-xs text-charcoal">{n}</span>}
+    <p data-reveal="eyebrow" className={`flex items-center gap-3 font-kufi text-sm font-bold ${light ? 'text-paper' : 'text-charcoal/70'}`}>
+      {n && <span className="eyebrow-dot grid h-7 w-7 place-items-center rounded-full bg-sand text-xs text-charcoal">{n}</span>}
       {children}
+      <span aria-hidden="true" className="eyebrow-line h-0.5 w-10 rounded-full bg-sand" />
     </p>
   )
 }
 
+/** Route diagram. Draws itself stop by stop when it scrolls into view. */
 export function RouteLine({ stops, className = '' }: { stops: string[]; className?: string }) {
   return (
-    <ol className={`flex items-start ${className}`} aria-label={`المسار: ${stops.join('، ثم ')}`}>
+    <ol data-reveal="route" className={`flex items-start ${className}`} aria-label={`المسار: ${stops.join('، ثم ')}`}>
       {stops.map((r, i) => (
         <li key={r} className="relative flex-1 text-center text-xs font-medium">
           {i < stops.length - 1 && (
-            <span aria-hidden="true" className="absolute start-1/2 top-[7px] w-full border-t-2 border-dashed border-current/30" />
+            <span aria-hidden="true" className="route-link absolute start-1/2 top-[7px] w-full border-t-2 border-dashed border-current/30" />
           )}
           <span
             aria-hidden="true"
-            className={`relative mx-auto block h-4 w-4 rounded-full border-2 border-current ${i === 0 ? 'bg-sand' : 'bg-white'}`}
+            className={`route-dot relative mx-auto block h-4 w-4 rounded-full border-2 border-current ${i === 0 ? 'bg-sand' : 'bg-white'}`}
           />
           <span className="mt-2 block">{r}</span>
         </li>
@@ -81,6 +82,22 @@ export function RouteLine({ stops, className = '' }: { stops: string[]; classNam
     </ol>
   )
 }
+
+/** Splits a headline into masked lines that rise in sequence. `lines` are rendered as blocks. */
+export function HeroLines({ lines, start = 120, step = 130 }: { lines: ReactNode[]; start?: number; step?: number }) {
+  return (
+    <>
+      {lines.map((l, i) => (
+        <span key={i} className="hero-line">
+          <span style={{ '--d': start + i * step } as CSSProperties}>{l}</span>
+        </span>
+      ))}
+    </>
+  )
+}
+
+/** Inline style helper for animation delays used by the hero classes. */
+export const delay = (ms: number) => ({ '--d': ms }) as CSSProperties
 
 /** The required demonstration-content notice, shown wherever sample packages appear. */
 export function DemoNotice({ className = '', tone = 'light' }: { className?: string; tone?: 'light' | 'dark' }) {

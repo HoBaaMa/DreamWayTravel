@@ -39,11 +39,14 @@ export default function CompareTray() {
         <div className="mx-auto flex max-w-3xl items-center gap-3 rounded-3xl border border-charcoal/10 bg-paper/95 p-2.5 shadow-[0_18px_44px_-22px_rgba(32,41,44,0.6)] backdrop-blur">
           <div className="flex -space-x-3 ps-1 rtl:space-x-reverse" aria-hidden="true">
             {thumbs.map((p) => (
-              <img key={p!.slug} src={p!.images[0].src} alt="" className="h-10 w-10 rounded-full border-2 border-paper object-cover" />
+              <img key={p!.slug} src={p!.images[0].src} alt="" className="animate-pop h-10 w-10 rounded-full border-2 border-paper object-cover" />
             ))}
           </div>
           <p className="min-w-0 flex-1 text-sm font-medium" aria-live="polite">
-            في المقارنة: <span className="font-bold text-ocean-deep">{ids.length}</span>
+            في المقارنة:{' '}
+            <span key={ids.length} className="animate-bump inline-block font-bold text-ocean-deep">
+              {ids.length}
+            </span>
             <span className="hidden sm:inline"> {ids.length < 2 ? '· اختار باقة كمان' : ''}</span>
           </p>
           <button type="button" onClick={clear} className="press hidden min-h-11 rounded-xl px-3 text-sm font-bold underline-offset-4 hover:underline sm:inline-block">

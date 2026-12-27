@@ -24,12 +24,12 @@ export default function Itinerary({ days, idPrefix }: { days: ItineraryDay[]; id
           {allOpen ? 'إغلاق كل الأيام' : 'فتح كل الأيام'}
         </button>
       </div>
-      <ol className="mt-2 space-y-3">
+      <ol data-reveal="stagger" className="mt-2 space-y-3">
         {days.map((d, i) => {
           const expanded = open.has(i)
           const panelId = `${idPrefix}-day-${i + 1}`
           return (
-            <li key={i} className={`overflow-hidden rounded-3xl border-2 bg-white transition-colors ${expanded ? 'border-ocean/40' : 'border-charcoal/8'}`}>
+            <li key={i} className={`overflow-hidden rounded-3xl border-2 bg-white transition-[border-color,box-shadow] duration-[var(--dur-card)] ${expanded ? 'border-ocean/40 shadow-[0_18px_40px_-30px_rgba(40,118,156,0.6)]' : 'border-charcoal/8 hover:border-charcoal/20'}`}>
               <h3>
                 <button
                   type="button"
@@ -38,7 +38,7 @@ export default function Itinerary({ days, idPrefix }: { days: ItineraryDay[]; id
                   onClick={() => toggle(i)}
                   className="flex min-h-16 w-full items-center gap-4 px-5 py-4 text-start md:px-6"
                 >
-                  <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full font-kufi text-sm font-bold ${expanded ? 'bg-ocean text-paper' : 'bg-sand text-charcoal'}`}>
+                  <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full font-kufi text-sm font-bold transition-colors duration-[var(--dur-card)] ${expanded ? 'bg-ocean text-paper' : 'bg-sand text-charcoal'}`}>
                     {i + 1}
                   </span>
                   <span className="min-w-0 flex-1">
@@ -50,21 +50,32 @@ export default function Itinerary({ days, idPrefix }: { days: ItineraryDay[]; id
                   </svg>
                 </button>
               </h3>
-              {expanded && (
-                <div id={panelId} className="animate-fade grid gap-5 border-t border-charcoal/8 px-5 py-5 md:grid-cols-[1fr_16rem] md:px-6">
-                  <div>
-                    <p className="leading-[1.85] text-charcoal/85">{d.description}</p>
-                    <ul className="mt-4 flex flex-wrap gap-2">
-                      {d.activities.map((a) => (
-                        <li key={a} className="rounded-full bg-sky/25 px-3 py-1.5 text-sm font-medium">
-                          {a}
-                        </li>
-                      ))}
-                    </ul>
+              {/* Height animates via grid rows; collapsed content is inert so it can't be focused. */}
+              <div
+                id={panelId}
+                inert={!expanded}
+                className={`grid transition-[grid-template-rows] duration-500 ease-[var(--ease-out)] ${expanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+              >
+                <div className="min-h-0 overflow-hidden">
+                  <div
+                    className={`grid gap-5 border-t border-charcoal/8 px-5 py-5 transition-[opacity,translate] duration-500 ease-[var(--ease-out)] md:grid-cols-[1fr_16rem] md:px-6 ${
+                      expanded ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0'
+                    }`}
+                  >
+                    <div>
+                      <p className="leading-[1.85] text-charcoal/85">{d.description}</p>
+                      <ul className="mt-4 flex flex-wrap gap-2">
+                        {d.activities.map((a) => (
+                          <li key={a} className="rounded-full bg-sky/25 px-3 py-1.5 text-sm font-medium">
+                            {a}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    {d.image && <img src={d.image.src} alt={d.image.alt} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-2xl object-cover" />}
                   </div>
-                  {d.image && <img src={d.image.src} alt={d.image.alt} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-2xl object-cover" />}
                 </div>
-              )}
+              </div>
             </li>
           )
         })}

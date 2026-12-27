@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useLocation } from 'react-router'
+import { Link, useLocation, useNavigation } from 'react-router'
 import { Ltr, Logo, MenuIcon } from './ui'
 import { PRIMARY_CTA, siteNav } from './siteNav'
 
@@ -9,6 +9,7 @@ export default function SiteHeader() {
   const [activeSection, setActiveSection] = useState('')
   const menuButton = useRef<HTMLButtonElement>(null)
   const isHome = pathname === '/'
+  const loading = useNavigation().state === 'loading'
 
   // Close the menu on route change.
   useEffect(() => setMenuOpen(false), [pathname])
@@ -51,25 +52,30 @@ export default function SiteHeader() {
     'section' in item ? isHome && activeSection === item.section : pathname.startsWith(item.to)
 
   return (
-    <header className="sticky top-0 z-40 px-4 pt-3 md:px-8">
-      <div className="mx-auto flex max-w-[88rem] items-center justify-between gap-4 rounded-3xl border border-charcoal/8 bg-paper px-4 py-2 text-charcoal shadow-[0_12px_32px_-22px_rgba(32,41,44,0.45)] md:px-6">
+    <header className="sticky top-0 z-40 px-4 pt-3 [view-transition-name:site-header] md:px-8">
+      <div className="relative mx-auto flex max-w-[88rem] items-center justify-between gap-4 overflow-hidden rounded-3xl border border-charcoal/8 bg-paper px-4 py-2 text-charcoal shadow-[0_12px_32px_-22px_rgba(32,41,44,0.45)] md:px-6">
+        {/* Reading progress, drawn like the route under the logo's airplane */}
+        <span aria-hidden="true" className="scroll-progress absolute inset-x-6 bottom-0 h-[2px] rounded-full bg-sand" />
+        {loading && <span aria-hidden="true" className="nav-loading absolute inset-x-0 top-0 h-[3px] rounded-full bg-ocean" />}
         <Link
           to="/"
+          viewTransition
           onClick={() => isHome && window.scrollTo({ top: 0 })}
           className="inline-flex min-h-11 shrink-0 items-center rounded-lg"
           aria-label="DreamWay Travel — الرئيسية"
         >
           <Logo className="h-11 md:h-14" />
         </Link>
-        <nav aria-label="التنقل الرئيسي" className="hidden items-center gap-6 text-sm lg:flex">
+        <nav aria-label="التنقل الرئيسي" className="hidden items-center gap-5 text-sm lg:flex xl:gap-6">
           {siteNav.map((item) => {
             const active = isActive(item)
             return (
               <Link
                 key={item.to}
                 to={item.to}
+                viewTransition={!('section' in item && isHome)}
                 aria-current={active ? ('section' in item ? 'location' : 'page') : undefined}
-                className={`relative inline-flex min-h-11 items-center px-1 transition-colors hover:text-ocean ${active ? 'font-bold text-ocean' : 'text-charcoal/80'}`}
+                className={`relative inline-flex min-h-11 items-center px-1 whitespace-nowrap transition-colors hover:text-ocean ${active ? 'font-bold text-ocean' : 'text-charcoal/80'}`}
               >
                 {item.label}
                 <span
@@ -86,6 +92,7 @@ export default function SiteHeader() {
           </span>
           <Link
             to={PRIMARY_CTA.to}
+            viewTransition={!isHome}
             className="press hidden min-h-11 items-center rounded-xl bg-ocean px-5 font-kufi text-sm font-bold text-paper hover:bg-ocean-deep md:inline-flex"
           >
             {PRIMARY_CTA.label}
@@ -107,7 +114,7 @@ export default function SiteHeader() {
         <nav
           id="site-menu"
           aria-label="قائمة الجوال"
-          className="animate-rise mx-auto mt-2 max-w-[88rem] rounded-3xl border border-charcoal/8 bg-paper p-3 text-charcoal shadow-[0_12px_32px_-22px_rgba(32,41,44,0.45)] lg:hidden"
+          className="animate-fade mx-auto mt-2 max-w-[88rem] origin-top rounded-3xl border border-charcoal/8 bg-paper p-3 text-charcoal shadow-[0_12px_32px_-22px_rgba(32,41,44,0.45)] lg:hidden"
         >
           {siteNav.map((item, i) => {
             const active = isActive(item)
@@ -115,9 +122,11 @@ export default function SiteHeader() {
               <Link
                 key={item.to}
                 to={item.to}
+                viewTransition={!('section' in item && isHome)}
                 onClick={() => setMenuOpen(false)}
                 aria-current={active ? 'page' : undefined}
-                className={`press flex items-center gap-4 rounded-xl px-4 py-4 font-kufi text-lg font-bold hover:bg-sky/20 ${active ? 'bg-sky/20 text-ocean-deep' : ''}`}
+                style={{ animationDelay: `${60 + i * 50}ms` }}
+                className={`press animate-rise flex items-center gap-4 rounded-xl px-4 py-4 font-kufi text-lg font-bold hover:bg-sky/20 ${active ? 'bg-sky/20 text-ocean-deep' : ''}`}
               >
                 <span className="text-sm text-ocean">{String(i + 1).padStart(2, '0')}</span>
                 {item.label}

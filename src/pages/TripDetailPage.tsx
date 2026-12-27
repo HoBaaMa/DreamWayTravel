@@ -5,7 +5,7 @@ import Gallery from '../components/Gallery'
 import InquiryCTA from '../components/InquiryCTA'
 import Itinerary from '../components/Itinerary'
 import PackageCard from '../components/PackageCard'
-import { Arrow, CheckIcon, Chevron, CrossIcon, DemoNotice, Eyebrow, RouteLine, useDocumentTitle } from '../components/ui'
+import { Arrow, CheckIcon, Chevron, CrossIcon, DemoNotice, Eyebrow, HeroLines, RouteLine, delay, useDocumentTitle } from '../components/ui'
 import { daysLabel, formatPrice, getPackage, nightsLabel, relatedPackages, typeLabel } from '../data/packages'
 import NotFoundPage from './NotFoundPage'
 
@@ -35,7 +35,7 @@ export default function TripDetailPage() {
       <nav aria-label="مسار التنقل" className="px-4 pt-3 md:px-8 md:pt-6">
         <ol className="mx-auto flex max-w-[88rem] flex-wrap items-center gap-1.5 text-sm text-charcoal/70">
           <li>
-            <Link to="/" className="inline-flex min-h-11 items-center hover:text-ocean">
+            <Link to="/" viewTransition className="inline-flex min-h-11 items-center hover:text-ocean">
               الرئيسية
             </Link>
           </li>
@@ -43,7 +43,7 @@ export default function TripDetailPage() {
             <Chevron className="h-3.5 w-3.5" />
           </li>
           <li>
-            <Link to="/trips" className="inline-flex min-h-11 items-center hover:text-ocean">
+            <Link to="/trips" viewTransition className="inline-flex min-h-11 items-center hover:text-ocean">
               الرحلات والباقات
             </Link>
           </li>
@@ -66,12 +66,12 @@ export default function TripDetailPage() {
               {pkg.destination.name}
               {pkg.destination.name !== pkg.destination.country && ` · ${pkg.destination.country}`}
             </Eyebrow>
-            <h1 id="trip-title" className="animate-rise mt-4 font-kufi text-[clamp(2rem,5vw,3.4rem)] leading-[1.45] font-bold [text-wrap:balance]">
-              {pkg.title}
+            <h1 id="trip-title" className="mt-4 font-kufi text-[clamp(2rem,5vw,3.4rem)] leading-[1.45] font-bold [text-wrap:balance]">
+              <HeroLines key={pkg.slug} lines={[pkg.title]} start={160} />
             </h1>
-            <p className="animate-rise mt-4 max-w-xl text-lg leading-[1.85] text-charcoal/80 [animation-delay:100ms]">{pkg.summary}</p>
+            <p key={`s-${pkg.slug}`} className="hero-in mt-4 max-w-xl text-lg leading-[1.85] text-charcoal/80" style={delay(320)}>{pkg.summary}</p>
 
-            <dl className="animate-rise mt-5 grid grid-cols-3 md:mt-7 divide-x divide-charcoal/10 rounded-2xl border border-charcoal/10 bg-white py-4 text-center [animation-delay:160ms]">
+            <dl key={`f-${pkg.slug}`} className="hero-in mt-5 grid grid-cols-3 divide-x divide-charcoal/10 rounded-2xl border border-charcoal/10 bg-white py-4 text-center md:mt-7" style={delay(440)}>
               <div className="px-2">
                 <dt className="text-xs text-charcoal/65">المدة</dt>
                 <dd className="mt-1 font-kufi text-lg font-bold">{daysLabel(pkg.days)}</dd>
@@ -86,7 +86,7 @@ export default function TripDetailPage() {
               </div>
             </dl>
 
-            <div className="animate-rise mt-5 flex flex-wrap gap-3 md:mt-7 [animation-delay:220ms]">
+            <div key={`c-${pkg.slug}`} className="hero-in mt-5 flex flex-wrap gap-3 md:mt-7" style={delay(560)}>
               <a href="#inquiry" className="press inline-flex min-h-14 items-center gap-3 rounded-xl bg-ocean px-7 font-kufi text-base font-bold text-paper hover:bg-ocean-deep">
                 استفسر عن الباقة
                 <Arrow />
@@ -107,7 +107,13 @@ export default function TripDetailPage() {
             <DemoNotice className="mt-7" />
           </div>
           <figure className="relative -order-1 lg:order-none">
-            <img src={hero.src} alt={hero.alt} className="animate-fade aspect-[16/9] w-full rounded-3xl object-cover md:aspect-[2/1] lg:aspect-auto lg:h-full lg:max-h-[620px]" />
+            <img
+              key={pkg.slug}
+              src={hero.src}
+              alt={hero.alt}
+              style={{ viewTransitionName: `trip-${pkg.slug}` }}
+              className="animate-fade aspect-[16/9] w-full rounded-3xl object-cover md:aspect-[2/1] lg:aspect-auto lg:h-full lg:max-h-[620px]"
+            />
             <figcaption className="absolute start-4 top-4 rounded-full bg-paper px-3 py-1 text-xs font-medium">صورة توضيحية</figcaption>
           </figure>
         </div>
@@ -118,12 +124,12 @@ export default function TripDetailPage() {
         <div className="mx-auto grid max-w-[88rem] gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
           <div>
             <Eyebrow n="01">نظرة عامة</Eyebrow>
-            <h2 id="overview-title" className="mt-4 font-kufi text-3xl leading-[1.45] font-bold md:text-4xl">
+            <h2 id="overview-title" data-reveal="mask" className="mt-4 font-kufi text-3xl leading-[1.45] font-bold md:text-4xl">
               عن الرحلة
             </h2>
             <p className="mt-5 max-w-2xl text-lg leading-[1.9] text-charcoal/85">{pkg.overview}</p>
             <h3 className="mt-10 font-kufi text-xl font-bold">أبرز ما في الرحلة</h3>
-            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            <ul data-reveal="stagger" className="mt-4 grid gap-3 sm:grid-cols-2">
               {pkg.highlights.map((h) => (
                 <li key={h} className="flex items-start gap-3 rounded-2xl bg-white p-4">
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-sky/30 text-ocean-deep">
@@ -134,7 +140,7 @@ export default function TripDetailPage() {
               ))}
             </ul>
           </div>
-          <aside aria-labelledby="facts-title" className="h-fit rounded-3xl border border-charcoal/10 bg-white p-6 md:p-8">
+          <aside data-reveal aria-labelledby="facts-title" className="h-fit rounded-3xl border border-charcoal/10 bg-white p-6 md:p-8">
             <h3 id="facts-title" className="font-kufi text-xl font-bold">
               معلومات مهمة
             </h3>
@@ -158,7 +164,7 @@ export default function TripDetailPage() {
       <section className="px-4 py-14 md:px-8" aria-labelledby="itinerary-title">
         <div className="mx-auto max-w-4xl">
           <Eyebrow n="02">خط السير</Eyebrow>
-          <h2 id="itinerary-title" className="mt-4 font-kufi text-3xl leading-[1.45] font-bold md:text-4xl">
+          <h2 id="itinerary-title" data-reveal="mask" className="mt-4 font-kufi text-3xl leading-[1.45] font-bold md:text-4xl">
             يوم بيوم
           </h2>
           <p className="mt-3 text-charcoal/70">برنامج مقترح لأغراض العرض، قابل للتعديل.</p>
@@ -172,11 +178,11 @@ export default function TripDetailPage() {
       <section className="px-4 py-14 md:px-8" aria-labelledby="included-title">
         <div className="mx-auto max-w-[88rem]">
           <Eyebrow n="03">ما تشمله الباقة</Eyebrow>
-          <h2 id="included-title" className="mt-4 font-kufi text-3xl leading-[1.45] font-bold md:text-4xl">
+          <h2 id="included-title" data-reveal="mask" className="mt-4 font-kufi text-3xl leading-[1.45] font-bold md:text-4xl">
             يشمل ولا يشمل
           </h2>
           <p className="mt-3 text-charcoal/70">قائمة توضيحية، ولا تمثل خدمات مؤكدة.</p>
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <div data-reveal="stagger" className="mt-8 grid gap-5 md:grid-cols-2">
             <div className="rounded-3xl bg-white p-6 md:p-8">
               <h3 className="font-kufi text-xl font-bold text-ocean-deep">يشمل</h3>
               <ul className="mt-5 space-y-3">
@@ -211,7 +217,7 @@ export default function TripDetailPage() {
       <section className="px-4 py-14 md:px-8" aria-labelledby="gallery-title">
         <div className="mx-auto max-w-[88rem]">
           <Eyebrow n="04">الصور</Eyebrow>
-          <h2 id="gallery-title" className="mt-4 mb-8 font-kufi text-3xl leading-[1.45] font-bold md:text-4xl">
+          <h2 id="gallery-title" data-reveal="mask" className="mt-4 mb-8 font-kufi text-3xl leading-[1.45] font-bold md:text-4xl">
             لمحة من الرحلة
           </h2>
           <Gallery images={pkg.images} title={pkg.title} />
@@ -222,7 +228,9 @@ export default function TripDetailPage() {
       {/* ── Inquiry ── */}
       <div className="px-4 py-14 md:px-8">
         <div className="mx-auto max-w-[88rem]">
-          <InquiryCTA packageTitle={pkg.title} slug={pkg.slug} />
+          <div data-reveal>
+            <InquiryCTA packageTitle={pkg.title} slug={pkg.slug} />
+          </div>
         </div>
       </div>
 
@@ -230,15 +238,15 @@ export default function TripDetailPage() {
       <section className="px-4 py-14 md:px-8" aria-labelledby="related-title">
         <div className="mx-auto max-w-[88rem]">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 id="related-title" className="font-kufi text-3xl leading-[1.45] font-bold md:text-4xl">
+            <h2 id="related-title" data-reveal="mask" className="font-kufi text-3xl leading-[1.45] font-bold md:text-4xl">
               باقات ممكن تعجبك
             </h2>
-            <Link to="/trips" className="press inline-flex min-h-11 items-center gap-2 font-kufi text-sm font-bold text-ocean underline-offset-4 hover:underline">
+            <Link to="/trips" viewTransition className="press inline-flex min-h-11 items-center gap-2 font-kufi text-sm font-bold text-ocean underline-offset-4 hover:underline">
               كل الباقات
               <Arrow />
             </Link>
           </div>
-          <ul className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <ul data-reveal="stagger" className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {related.map((p) => (
               <li key={p.slug} className="flex">
                 <PackageCard pkg={p} />

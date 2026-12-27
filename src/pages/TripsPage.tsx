@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { useSearchParams } from 'react-router'
 import CompareTray, { trapFocus } from '../components/CompareTray'
 import PackageCard from '../components/PackageCard'
-import { Arrow, CrossIcon, DemoNotice, Eyebrow, FilterIcon, SearchIcon, useDocumentTitle } from '../components/ui'
+import { Arrow, CrossIcon, DemoNotice, Eyebrow, FilterIcon, HeroLines, SearchIcon, delay, useDocumentTitle } from '../components/ui'
 import {
   durationBuckets,
   normalizeArabic,
@@ -101,27 +101,39 @@ export default function TripsPage() {
         <div className="mx-auto grid max-w-[88rem] items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
           <div>
             <Eyebrow>الرحلات والباقات</Eyebrow>
-            <h1 id="trips-page-title" className="animate-rise mt-5 font-kufi text-[clamp(2.1rem,5.5vw,3.25rem)] leading-[1.45] font-bold [text-wrap:balance] lg:text-[clamp(2.4rem,3.6vw,3.6rem)]">
-              باقات واضحة التفاصيل،
-              <br />
-              <span className="text-ocean">من أول نظرة.</span>
+            <h1 id="trips-page-title" className="mt-5 font-kufi text-[clamp(2.1rem,5.5vw,3.25rem)] leading-[1.45] font-bold [text-wrap:balance] lg:text-[clamp(2.4rem,3.6vw,3.6rem)]">
+              <HeroLines lines={['باقات واضحة التفاصيل،', <span className="text-ocean">من أول نظرة.</span>]} />
             </h1>
-            <p className="animate-rise mt-5 max-w-xl text-lg leading-[1.85] text-charcoal/80 [animation-delay:120ms]">
+            <p className="hero-in mt-5 max-w-xl text-lg leading-[1.85] text-charcoal/80" style={delay(420)}>
               رحلات داخل مصر وخارجها، بمسارها ومدتها ونوعها قدامك. دوّر وصفّي ورتّب، وقارن بين لحد 4 باقات قبل ما تقرّر.
             </p>
-            <div className="animate-rise mt-8 flex flex-wrap items-center gap-4 [animation-delay:200ms]">
+            <div className="hero-in mt-8 flex flex-wrap items-center gap-4" style={delay(560)}>
               <a href="#results" className="press inline-flex min-h-14 items-center gap-3 rounded-xl bg-ocean px-7 font-kufi text-base font-bold text-paper hover:bg-ocean-deep">
                 تصفّح الباقات
                 <Arrow />
               </a>
               <span className="text-sm text-charcoal/70">{packagesLabel(packages.length)} للعرض</span>
             </div>
-            <DemoNotice className="animate-rise mt-8 max-w-xl [animation-delay:260ms]" />
+            <div className="hero-in mt-8 max-w-xl" style={delay(680)}>
+              <DemoNotice />
+            </div>
           </div>
           <div className="grid h-[320px] grid-cols-5 grid-rows-2 gap-3 sm:h-[420px] lg:h-[500px]" aria-hidden="true">
-            <img src="/images/p-cappadocia.webp" alt="" className="animate-rise col-span-3 row-span-2 h-full w-full rounded-3xl object-cover" />
-            <img src="/images/p-sharm-boat.webp" alt="" className="animate-rise col-span-2 h-full w-full rounded-3xl object-cover [animation-delay:100ms]" />
-            <img src="/images/p-karnak.webp" alt="" className="animate-rise col-span-2 h-full w-full rounded-3xl object-cover [animation-delay:200ms]" />
+            {[
+              ['/images/p-cappadocia.webp', 'col-span-3 row-span-2', 'hero-clip', 80],
+              ['/images/p-sharm-boat.webp', 'col-span-2', 'hero-clip-start', 260],
+              ['/images/p-karnak.webp', 'col-span-2', 'hero-clip-start', 400],
+            ].map(([src, span, clip, d], i) => (
+              <div key={src as string} className={`${span} ${clip} overflow-hidden rounded-3xl`} style={delay(d as number)}>
+                <img
+                  src={src as string}
+                  alt=""
+                  data-parallax={i === 0 ? '0.06' : undefined}
+                  className={`hero-settle h-full w-full object-cover ${i === 0 ? 'hero-drift scale-[1.08]' : ''}`}
+                  style={delay((d as number) + 60)}
+                />
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -134,15 +146,15 @@ export default function TripsPage() {
           </h2>
           <div className="rounded-3xl border border-charcoal/8 bg-white p-4 shadow-[0_16px_40px_-32px_rgba(32,41,44,0.5)] md:p-6">
             <div className="flex flex-col gap-3 md:flex-row">
-              <label className="relative flex-1">
+              <label className="group/search relative flex-1">
                 <span className="sr-only">ابحث باسم الباقة أو الوجهة</span>
-                <SearchIcon className="pointer-events-none absolute start-4 top-1/2 h-5 w-5 -translate-y-1/2 text-charcoal/50" />
+                <SearchIcon className="pointer-events-none absolute start-4 top-1/2 h-5 w-5 -translate-y-1/2 text-charcoal/50 transition-[color,scale] duration-[var(--dur-micro)] group-focus-within/search:scale-110 group-focus-within/search:text-ocean" />
                 <input
                   type="search"
                   value={f.q}
                   onChange={(e) => set('q', e.target.value)}
                   placeholder="ابحث باسم الباقة أو الوجهة، مثلًا: سيوة"
-                  className="min-h-12 w-full rounded-xl border-2 border-charcoal/12 bg-paper ps-12 pe-4 text-base placeholder:text-charcoal/50 focus:border-ocean focus:outline-none"
+                  className="min-h-12 w-full rounded-xl border-2 border-charcoal/12 bg-paper ps-12 pe-4 text-base transition-[border-color,box-shadow] duration-[var(--dur-micro)] placeholder:text-charcoal/50 focus:border-ocean focus:shadow-[0_0_0_4px_rgba(40,118,156,0.15)] focus:outline-none"
                 />
               </label>
               <div className="flex gap-3">
@@ -181,7 +193,7 @@ export default function TripsPage() {
                 key={c.key}
                 type="button"
                 onClick={() => set(c.key, '')}
-                className="press inline-flex min-h-10 items-center gap-2 rounded-full bg-sky/30 ps-4 pe-2 text-sm font-medium hover:bg-sky/50"
+                className="press animate-pop inline-flex min-h-10 items-center gap-2 rounded-full bg-sky/30 ps-4 pe-2 text-sm font-medium hover:bg-sky/50"
               >
                 {c.label}
                 <span className="grid h-6 w-6 place-items-center rounded-full bg-paper">
@@ -198,15 +210,15 @@ export default function TripsPage() {
           </div>
 
           {results.length > 0 ? (
-            <ul className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {results.map((p) => (
-                <li key={p.slug} className="animate-fade flex">
+            <ul key={`${f.q}|${f.dest}|${f.type}|${f.dur}|${f.price}|${sort}`} className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+              {results.map((p, i) => (
+                <li key={p.slug} className="card-in flex" style={{ '--i': i } as CSSProperties}>
                   <PackageCard pkg={p} />
                 </li>
               ))}
             </ul>
           ) : (
-            <div className="mt-6 rounded-3xl border-2 border-dashed border-charcoal/15 px-6 py-16 text-center">
+            <div className="animate-rise mt-6 rounded-3xl border-2 border-dashed border-charcoal/15 px-6 py-16 text-center">
               <p className="font-kufi text-2xl font-bold">مفيش باقات بالاختيارات دي</p>
               <p className="mx-auto mt-3 max-w-md leading-[1.8] text-charcoal/70">جرّب تشيل فلتر أو اتنين، أو ابحث باسم وجهة تانية.</p>
               <button type="button" onClick={resetFilters} className="press mt-6 inline-flex min-h-12 items-center rounded-xl bg-ocean px-6 font-kufi text-sm font-bold text-paper hover:bg-ocean-deep">
@@ -273,7 +285,7 @@ function FilterFields({ f, set }: { f: Filters; set: Setter }) {
               type="button"
               aria-pressed={f.type === t.id}
               onClick={() => set('type', t.id)}
-              className={`press min-h-11 rounded-full border-2 px-4 font-kufi text-sm font-bold transition-colors ${
+              className={`press min-h-11 rounded-full border-2 px-4 font-kufi text-sm font-bold ${
                 f.type === t.id ? 'border-ocean bg-ocean text-paper' : 'border-charcoal/12 hover:border-ocean/50'
               }`}
             >
@@ -294,11 +306,11 @@ function Select({ label, value, onChange, children, className = '' }: { label: s
         <select
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="min-h-12 w-full appearance-none rounded-xl border-2 border-charcoal/12 bg-paper ps-4 pe-10 text-sm font-medium focus:border-ocean focus:outline-none"
+          className="peer min-h-12 w-full appearance-none rounded-xl border-2 border-charcoal/12 bg-paper ps-4 pe-10 text-sm font-medium transition-[border-color,box-shadow] duration-[var(--dur-micro)] hover:border-charcoal/25 focus:border-ocean focus:shadow-[0_0_0_4px_rgba(40,118,156,0.15)] focus:outline-none"
         >
           {children}
         </select>
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={2} className="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-charcoal/60">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={2} className="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-charcoal/60 transition-[rotate,color] duration-[var(--dur-card)] peer-focus:rotate-180 peer-focus:text-ocean">
           <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </span>
