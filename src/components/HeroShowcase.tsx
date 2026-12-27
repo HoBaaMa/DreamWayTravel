@@ -11,12 +11,22 @@ import { Arrow, HeroLines, delay } from './ui'
  * start edge with the active card largest and captioned, a planning block with the CTA,
  * and a slider progress bar. Selecting a card swaps the background scene.
  */
+/** Time each destination stays on screen before the hero advances. */
+const AUTO_ADVANCE_MS = 6000
+
 export default function HeroShowcase() {
   const [active, setActive] = useState(0)
   const [loaded, setLoaded] = useState<Set<number>>(() => new Set([0]))
   const [videoFailed, setVideoFailed] = useState<Set<number>>(() => new Set())
   const [allowVideo, setAllowVideo] = useState(false)
-  const [interacted, setInteracted] = useState(false)
+  // Auto-advance: `playing` is the visitor's choice; the others pause it temporarily.
+  const [playing, setPlaying] = useState(true)
+  const [hovering, setHovering] = useState(false)
+  const [focusInside, setFocusInside] = useState(false)
+  const [inView, setInView] = useState(true)
+  const [pageVisible, setPageVisible] = useState(true)
+  const [cycle, setCycle] = useState(0) // restarts the countdown after any change
+  const [announcement, setAnnouncement] = useState('') // manual picks only; auto-advance stays silent
   const rootRef = useRef<HTMLElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   const count = heroSlides.length
@@ -46,8 +56,53 @@ export default function HeroShowcase() {
   const select = (i: number) => {
     preload(i)
     setActive(i)
-    setInteracted(true)
+    setCycle((c) => c + 1)
+    setAnnouncement(`الوجهة المختارة: ${heroSlides[i].name}. ${heroSlides[i].line}`)
   }
+  const running = playing && !hovering && !focusInside && inView && pageVisible
+
+  // Reduced motion: never start moving on its own (the visitor can still press play).
+  useEffect(() => {
+    if (prefersReducedMotion()) setPlaying(false)
+  }, [])
+
+  // Pause when the hero leaves the screen or the tab is hidden.
+  useEffect(() => {
+    const el = rootRef.current
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.25 })
+    io.observe(el)
+    const onVis = () => setPageVisible(document.visibilityState === 'visible')
+    document.addEventListener('visibilitychange', onVis)
+    return () => {
+      io.disconnect()
+      document.removeEventListener('visibilitychange', onVis)
+    }
+  }, [])
+
+  // Each new slide gets a full interval; pausing keeps whatever time is left so the
+  // countdown stays in step with the progress fill.
+  const remaining = useRef(AUTO_ADVANCE_MS)
+  useEffect(() => {
+    remaining.current = AUTO_ADVANCE_MS
+  }, [active, cycle])
+
+  // Advance to the next destination every AUTO_ADVANCE_MS while running.
+  useEffect(() => {
+    if (!running) return
+    const next = (active + 1) % count
+    preload(next) // fetch the upcoming scene ahead of the crossfade
+    const startedAt = performance.now()
+    const t = window.setTimeout(() => {
+      setActive(next)
+      setCycle((c) => c + 1)
+      setAnnouncement('')
+    }, remaining.current)
+    return () => {
+      window.clearTimeout(t)
+      remaining.current = Math.max(0, remaining.current - (performance.now() - startedAt))
+    }
+  }, [running, active, cycle, count])
   // The active card always sits last in the row (nearest the copy), like a carousel advancing.
   const orderOf = (i: number) => (i - active - 1 + count) % count
 
@@ -55,6 +110,11 @@ export default function HeroShowcase() {
     <section
       ref={rootRef}
       aria-labelledby="hero-title"
+      aria-roledescription="عرض متحرك"
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setHovering(true)}
+      onPointerLeave={() => setHovering(false)}
+      onFocus={(e) => e.target.matches(':focus-visible') && setFocusInside(true)}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setFocusInside(false)}
       className="relative isolate -mt-[74px] flex min-h-[100svh] flex-col overflow-hidden bg-charcoal pt-[74px] text-paper [--focus:#F8F8F5] md:-mt-[86px] md:pt-[86px]"
     >
       {/* ── Scene ── */}
@@ -166,11 +226,44 @@ export default function HeroShowcase() {
             })}
           </ul>
           {/* Slider progress */}
-          <div aria-hidden="true" className="me-5 ms-auto mt-4 [@media(max-height:700px)]:mt-2 h-1 w-32 overflow-hidden rounded-full bg-paper/25 sm:w-40 lg:me-[18%]">
-            <span className="block h-full w-1/5 rounded-full bg-paper transition-transform duration-500 ease-[var(--ease-out)]" style={{ transform: `translateX(calc(${active} * -100%))` }} />
+          <div className="me-5 ms-auto mt-4 flex w-fit items-center gap-3 [@media(max-height:700px)]:mt-2 lg:me-[18%]">
+            <div aria-hidden="true" className="relative h-1 w-32 overflow-hidden rounded-full bg-paper/25 sm:w-40">
+              <span
+                className="absolute inset-y-0 start-0 w-1/5 overflow-hidden rounded-full bg-paper/45 transition-transform duration-500 ease-[var(--ease-out)]"
+                style={{ transform: `translateX(calc(${active} * var(--fwd) * 100%))` }}
+              >
+                {/* Fills over the auto-advance interval; freezes while paused. */}
+                <span
+                  key={`${active}-${cycle}`}
+                  className="absolute inset-y-0 start-0 w-full origin-right rounded-full bg-paper ltr:origin-left"
+                  style={{
+                    animation: `draw ${AUTO_ADVANCE_MS}ms linear both`,
+                    animationPlayState: running ? 'running' : 'paused',
+                  }}
+                />
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setPlaying((p) => !p)}
+              aria-pressed={!playing}
+              className="press grid h-11 w-11 place-items-center rounded-full bg-paper/10 text-paper ring-1 ring-paper/25 hover:bg-paper/20"
+            >
+              <span className="sr-only">{playing ? 'إيقاف التنقل التلقائي بين الوجهات' : 'تشغيل التنقل التلقائي بين الوجهات'}</span>
+              {playing ? (
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4" fill="currentColor">
+                  <rect x="6" y="5" width="4" height="14" rx="1" />
+                  <rect x="14" y="5" width="4" height="14" rx="1" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4" fill="currentColor">
+                  <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" />
+                </svg>
+              )}
+            </button>
           </div>
           <p className="sr-only" aria-live="polite">
-            {interacted ? `الوجهة المختارة: ${slide.name}. ${slide.line}` : ''}
+            {announcement}
           </p>
         </div>
 
