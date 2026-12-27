@@ -34,8 +34,8 @@ export default function SiteFooter() {
       <div className="-mt-px bg-ocean px-6 pt-8 pb-28 text-paper [--focus:var(--color-sky)] md:px-10 md:pb-10">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-5 gap-y-9 lg:grid-cols-[1.45fr_1fr_1fr_1.2fr] lg:gap-12">
           <div className="col-span-2 lg:col-span-1">
-            <Link to="/" viewTransition className="inline-flex rounded-xl bg-white px-4 py-2" aria-label="DreamWay Travel — الرئيسية">
-              <Logo className="h-14" />
+            <Link to="/" viewTransition className="inline-flex rounded-xl" aria-label="DreamWay Travel — الرئيسية">
+              <Logo light className="h-14" />
             </Link>
             <p className="mt-4 max-w-64 leading-7 text-paper/85">من شواطئ دهب لرمال سيوة، بنساعدك تختار الرحلة اللي تشبهك.</p>
           </div>
