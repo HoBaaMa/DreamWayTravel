@@ -3,12 +3,13 @@
 
 /* DreamWay Travel brand tokens (agreed working palette). */
 @theme {
-  --color-ocean: #28769c; /* primary brand blue: buttons, links, selected states */
-  --color-ocean-deep: #1f5f7e; /* hover/pressed shade of Ocean Blue */
-  --color-sky: #79b9ce; /* secondary blue: soft backgrounds, accents on dark */
-  --color-paper: #f8f8f5; /* warm white: main background */
-  --color-charcoal: #20292c; /* text and dark contrast */
-  --color-sand: #d9c49d; /* sand gold: sparing highlights, borders */
+  --color-ocean: #2b2d6e; /* primary indigo: buttons, links, selected states */
+  --color-ocean-deep: #1f2152; /* hover/pressed shade of primary */
+  --color-sky: #7cc0e6; /* light sky: soft backgrounds, accents on dark */
+  --color-paper: #f4f7fb; /* cloud white: main background */
+  --color-charcoal: #171a2b; /* text and dark contrast */
+  --color-sand: #c9d3e3; /* cool mist: sparing highlights, borders */
+  --color-accent: #ff6b5a; /* coral: Book Now, offers (dark text) */
 
   --font-plex: 'IBM Plex Sans Arabic', system-ui, sans-serif;
   --font-kufi: 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', sans-serif;
