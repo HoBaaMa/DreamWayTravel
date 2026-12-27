@@ -391,8 +391,122 @@ export default function HomePage() {
             )
             const start = <a href="#feel" className="press inline-flex min-h-14 w-full items-center justify-center gap-4 rounded-xl bg-accent px-7 font-kufi font-bold text-charcoal hover:bg-[#ff8476] sm:w-auto">ابدأ تخطيط رحلتك <Arrow className="text-xl" /></a>
             const contact = <Link to="/contact" viewTransition className="press inline-flex min-h-14 w-full items-center justify-center gap-4 rounded-xl bg-accent px-7 font-kufi font-bold text-charcoal hover:bg-[#ff8476] sm:w-auto">تواصل معانا <Arrow className="text-xl" /></Link>
+            // Measure untransformed stops so the animation never changes its own scroll progress.
+            const followJourney = (root: HTMLDivElement | null) => {
+              if (!root) return
+              const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+              const stops = [...root.querySelectorAll<HTMLElement>('[data-stop]')]
+              const flight = root.querySelector<SVGPathElement>('[data-flight]')!
+              const plane = root.querySelector<SVGGElement>('[data-plane]')!
+              const clamp = (value: number) => Math.max(0, Math.min(1, value))
+              let frame = 0
+              let visible = false
+              const draw = () => {
+                frame = 0
+                const height = window.innerHeight
+                const boxes = stops.map(stop => stop.getBoundingClientRect())
+                const length = flight.getClientRects().length ? flight.getTotalLength() : 0
+                stops.forEach((stop, i) => {
+                  const box = boxes[i]
+                  if (!box.width) return
+                  const next = boxes[i + 1]
+                  const row = next?.top === box.top || boxes[i - 1]?.top === box.top
+                  const delay = row ? Number(stop.dataset.stop) * 0.07 : 0
+                  const progress = clamp((0.98 - delay - box.top / height) / 0.32)
+                  stop.style.setProperty('--arrival', progress.toFixed(3))
+                  if (stop.hasAttribute('data-route') && next) {
+                    const distance = row ? height * 0.07 : next.top - box.top
+                    const travel = clamp((height * (0.66 - delay) - box.top) / distance)
+                    stop.style.setProperty('--travel', travel.toFixed(3))
+                  }
+                  if (length && stop.hasAttribute('data-scene')) {
+                    const t = clamp((height - box.top) / (height * 0.68 + box.height))
+                    const point = flight.getPointAtLength(t * length)
+                    const ahead = flight.getPointAtLength(Math.min(length, t * length + 2))
+                    const angle = t === 1 ? -24 : Math.atan2(point.y - ahead.y, point.x - ahead.x) * 180 / Math.PI
+                    plane.setAttribute('transform', `translate(${point.x} ${point.y}) rotate(${angle})`)
+                  }
+                })
+              }
+              const schedule = () => {
+                if (visible && !motion.matches && !frame) frame = requestAnimationFrame(draw)
+              }
+              const syncMotion = () => {
+                if (motion.matches) {
+                  cancelAnimationFrame(frame)
+                  frame = 0
+                  plane.setAttribute('transform', 'translate(82 68) rotate(-24)')
+                } else schedule()
+              }
+              const observer = new IntersectionObserver(([entry]) => {
+                visible = entry.isIntersecting
+                schedule()
+              }, { rootMargin: '200px' })
+              observer.observe(root)
+              const resize = new ResizeObserver(schedule)
+              resize.observe(root)
+              window.addEventListener('scroll', schedule, { passive: true })
+              window.addEventListener('resize', schedule)
+              root.addEventListener('change', schedule)
+              root.addEventListener('toggle', schedule, true)
+              motion.addEventListener('change', syncMotion)
+              return () => {
+                cancelAnimationFrame(frame)
+                observer.disconnect()
+                resize.disconnect()
+                window.removeEventListener('scroll', schedule)
+                window.removeEventListener('resize', schedule)
+                root.removeEventListener('change', schedule)
+                root.removeEventListener('toggle', schedule, true)
+                motion.removeEventListener('change', syncMotion)
+              }
+            }
             return (
-              <div className="mx-auto max-w-7xl">
+              <div ref={followJourney} className="mx-auto max-w-7xl">
+                <style>{`
+                  @media (prefers-reduced-motion: no-preference) {
+                    #how [data-stop] {
+                      --remaining: calc(1 - var(--arrival, 1));
+                    }
+                    #how [data-stop]:focus-within { --remaining: 0; }
+                    #how .journey-panel, #how .journey-card, #how details, #how .journey-start {
+                      opacity: calc(1 - .76 * var(--remaining));
+                      transform: translateY(calc(44px * var(--remaining))) scale(calc(1 - .06 * var(--remaining)));
+                    }
+                    #how .journey-node {
+                      transform: scale(calc(1 - .32 * var(--remaining)));
+                      box-shadow: 0 0 0 calc(6px * var(--arrival, 1)) #7cc0e622;
+                    }
+                    #how .journey-leg::before {
+                      content: ''; position: absolute; inset: 0; background: var(--color-sky);
+                      transform-origin: top; transform: scaleY(var(--travel, 1));
+                    }
+                    #how .journey-leg svg {
+                      position: absolute; left: 50%; top: calc(100% * var(--travel, 1));
+                      transform: translate(-50%, -50%);
+                      opacity: clamp(0, min(var(--travel, 1), 1 - var(--travel, 1)) * 9, 1);
+                    }
+                    @media (min-width: 64rem) {
+                      #how .journey-leg::before { transform-origin: right; transform: scaleX(var(--travel, 1)); }
+                      #how .journey-leg svg {
+                        top: 50%; left: calc(100% - 100% * var(--travel, 1));
+                        transform: translate(-50%, -50%) rotate(90deg);
+                      }
+                    }
+                    #how .journey-card {
+                      transform-origin: bottom center;
+                      transform: translateY(calc(64px * var(--remaining))) rotate(calc(var(--tilt) * var(--remaining)));
+                    }
+                    #how .journey-stamp {
+                      opacity: clamp(0, 1 - 2 * var(--remaining), 1);
+                      transform: rotate(calc(-24deg * var(--remaining))) scale(calc(1 + .65 * var(--remaining)));
+                    }
+                    #how details {
+                      transform: translateX(calc(-52px * var(--remaining))) rotate(calc(-3deg * var(--remaining)));
+                    }
+                    #how [data-scene] circle + circle { transform: translateY(calc(48px * var(--remaining))); }
+                  }
+                `}</style>
                 <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
                   <div className="group-has-[#how-cards:checked]/how:[&>p]:text-ocean">
                     <Eyebrow n="04" light>إزاي بنخطّط</Eyebrow>
@@ -414,12 +528,14 @@ export default function HomePage() {
                 </div>
 
                 <div className="mt-8 group-has-[#how-cards:checked]/how:hidden group-has-[#how-pass:checked]/how:hidden md:mt-12">
-                  <ol data-reveal="stagger" className="grid gap-4 lg:grid-cols-4 lg:gap-6">
+                  <ol className="grid gap-7 lg:grid-cols-4 lg:gap-6">
                     {steps.map((step, i) => (
-                      <li key={step.title} className="relative flex gap-3 lg:flex-col lg:gap-5">
-                        {i < 3 && <span aria-hidden="true" className="absolute start-5 top-12 -bottom-3 border-s-2 border-dashed border-sky/60 lg:start-12 lg:-end-4 lg:top-5 lg:bottom-auto lg:border-s-0 lg:border-t-2" />}
-                        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-sky font-kufi text-sm font-bold text-ocean-deep">0{i+1}</span>
-                        <div className="flex-1 rounded-3xl border border-white/15 bg-linear-to-bl from-white/12 to-white/5 p-5 lg:p-6">
+                      <li key={step.title} data-stop={i} data-route className="relative flex gap-3 lg:flex-col lg:gap-5">
+                        {i < 3 && <span aria-hidden="true" className="journey-leg absolute start-[19px] top-12 -bottom-5 w-0.5 bg-sky/30 lg:start-12 lg:-end-4 lg:top-[19px] lg:bottom-auto lg:h-0.5 lg:w-auto">
+                          <svg viewBox="0 0 24 24" className="size-6 fill-paper motion-reduce:hidden"><path d="M10.5 21q1.5 4 3 0l.5-7 8-5V6l-8 3-.5-5L17 2V0l-5 1-5-1v2l3.5 2-.5 5-8-3v3l8 5Z" /></svg>
+                        </span>}
+                        <span className="journey-node grid size-10 shrink-0 place-items-center rounded-full bg-sky font-kufi text-sm font-bold text-ocean-deep">0{i+1}</span>
+                        <div className="journey-panel flex-1 rounded-3xl border border-white/15 bg-linear-to-bl from-white/12 to-white/5 p-5 lg:p-6">
                           <div className="flex flex-wrap items-center gap-3 lg:flex-col lg:items-start lg:gap-5">
                             <span className="text-sky">{symbol(step)}</span>
                             <h3 className="font-kufi text-lg font-bold lg:text-xl">{step.title}</h3>
@@ -431,37 +547,42 @@ export default function HomePage() {
                       </li>
                     ))}
                   </ol>
-                  <div className="mt-7 text-center md:mt-10">{start}</div>
+                  <div data-stop="0" className="mt-7 text-center md:mt-10"><div className="journey-start">{start}</div></div>
                 </div>
 
                 <ol className="mt-8 hidden gap-5 group-has-[#how-cards:checked]/how:grid md:mt-12 md:grid-cols-3">
                   {[{ ...steps[0], title: 'اكتشف اللي يناسبك', text: 'ابدأ بإحساس أو وجهة وشوف الاختيارات المناسبة ليك.' }, steps[2], steps[3]].map((step, i) => (
-                    <li key={step.title} className="animate-rise flex flex-col rounded-3xl border border-sand/60 bg-white p-6 shadow-[0_12px_36px_#2b2d6e09] lg:p-8">
+                    <li key={step.title} data-stop={i} className="odd:[--tilt:-5deg] even:[--tilt:5deg]">
+                      <div className="journey-card flex h-full flex-col rounded-3xl border border-sand/60 bg-white p-6 shadow-[0_12px_36px_#2b2d6e09] lg:p-8">
                       <div className="flex items-center justify-between">
                         <span className="grid size-14 place-items-center rounded-2xl bg-sky/20">{symbol(step)}</span>
-                        <span aria-hidden="true" className="text-6xl leading-none font-bold text-sand/65">0{i+1}</span>
+                        <span aria-hidden="true" className="journey-stamp text-6xl leading-none font-bold text-sand/65">0{i+1}</span>
                       </div>
                       <h3 className="mt-7 font-kufi text-xl font-bold">{step.title}</h3>
                       <p className="mt-3 mb-4 text-lg text-charcoal/80">{step.text}</p>
                       {step.href && <a href={step.href} className="mt-auto inline-flex min-h-12 items-center gap-3 self-start font-kufi text-sm font-bold hover:underline">{step.action}<Arrow /></a>}
                       {i === 2 && <Link to="/contact" viewTransition className="mt-auto inline-flex min-h-12 items-center gap-3 self-start font-kufi text-sm font-bold">تواصل معانا <Arrow /></Link>}
+                      </div>
                     </li>
                   ))}
                 </ol>
 
                 <div className="mt-8 hidden gap-6 group-has-[#how-pass:checked]/how:grid md:grid-cols-2 md:items-center lg:gap-16">
-                  <svg aria-hidden="true" viewBox="0 0 420 270" className="mx-auto h-32 md:h-auto md:w-full" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                  <svg data-stop="0" data-scene aria-hidden="true" viewBox="0 0 420 270" className="mx-auto h-44 max-w-full overflow-visible md:h-auto md:w-full" fill="none" strokeLinecap="round" strokeLinejoin="round">
                     <circle cx="208" cy="132" r="103" fill="var(--color-sky)" />
                     <circle cx="252" cy="105" r="41" fill="var(--color-accent)" />
                     <path d="M66 206 172 78l57 73 30-30 94 85Z" fill="var(--color-paper)" />
                     <path d="m66 206 77-93 4 28 23-13 12 18 12-40 35 45 30-30-17 42 48-5 63 48Z" fill="var(--color-sand)" />
                     <path d="M30 227q75-57 169-34t191-9M107 246q57-29 103-18t111-2" stroke="var(--color-sky)" strokeWidth="4" />
-                    <path d="M403 111C344 37 280 32 299 62S240-15 104 68" stroke="white" strokeWidth="2" strokeDasharray="5 7" />
-                    <path d="m47 97 24-25-3-29 7-4 14 23 14-9 6-15 4 1-2 20-50 42z" fill="white" />
+                    <path data-flight d="M403 111C344 37 280 32 299 62S240-15 82 68" stroke="white" strokeWidth="2" strokeDasharray="5 7" />
+                    <g data-plane transform="translate(82 68) rotate(-24)">
+                      <path d="M-34 0Q-31-5-20-5L-9-5 10-29H17L9-5 26-4 33-13H37L34 0 37 13H33L26 4 9 5 17 29H10L-9 5H-20Q-31 5-34 0Z" fill="white" />
+                    </g>
                   </svg>
                   <div className="space-y-3">
                     {steps.map((step, i) => (
-                      <details key={step.title} name="how-ticket" open={i===0} className="group/ticket rounded-2xl border border-white/25 open:bg-paper open:text-ocean open:[--focus:var(--color-ocean)]">
+                      <div key={step.title} data-stop={i}>
+                      <details name="how-ticket" open={i===0} className="group/ticket rounded-2xl border border-white/25 open:bg-paper open:text-ocean open:[--focus:var(--color-ocean)]">
                         <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 px-5 font-kufi text-sm font-bold sm:text-base [&::-webkit-details-marker]:hidden">
                           <span className="font-plex text-lg">0{i+1}</span>{step.title}
                           <svg aria-hidden="true" viewBox="0 0 20 20" className="ms-auto size-5" stroke="currentColor" strokeWidth="2"><path d="M3 10h14"/><path className="group-open/ticket:hidden" d="M10 3v14"/></svg>
@@ -471,7 +592,7 @@ export default function HomePage() {
                           <p className="text-lg text-charcoal">{step.text}</p>
                           <div className="relative mt-5 flex justify-center border-t-2 border-dashed border-sand pt-4 before:absolute before:-start-8 before:-top-3 before:size-6 before:rounded-full before:bg-ocean after:absolute after:-end-8 after:-top-3 after:size-6 after:rounded-full after:bg-ocean">
                             {i===3 ? contact : <button type="button" className="press inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-xl bg-ocean font-kufi text-sm font-bold text-white hover:bg-ocean-deep" onClick={(event) => {
-                              const next = event.currentTarget.closest('details')?.nextElementSibling
+                              const next = event.currentTarget.closest('[data-stop]')?.nextElementSibling?.querySelector('details')
                               if (next instanceof HTMLDetailsElement) {
                                 next.open = true
                                 next.querySelector('summary')?.focus()
@@ -480,6 +601,7 @@ export default function HomePage() {
                           </div>
                         </div>
                       </details>
+                      </div>
                     ))}
                   </div>
                 </div>
