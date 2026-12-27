@@ -245,24 +245,6 @@ export default function HeroShowcase() {
                 />
               </span>
             </div>
-            <button
-              type="button"
-              onClick={() => setPlaying((p) => !p)}
-              aria-pressed={!playing}
-              className="press grid h-11 w-11 place-items-center rounded-full bg-paper/10 text-paper ring-1 ring-paper/25 hover:bg-paper/20"
-            >
-              <span className="sr-only">{playing ? 'إيقاف التنقل التلقائي بين الوجهات' : 'تشغيل التنقل التلقائي بين الوجهات'}</span>
-              {playing ? (
-                <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4" fill="currentColor">
-                  <rect x="6" y="5" width="4" height="14" rx="1" />
-                  <rect x="14" y="5" width="4" height="14" rx="1" />
-                </svg>
-              ) : (
-                <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4" fill="currentColor">
-                  <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" />
-                </svg>
-              )}
-            </button>
           </div>
           <p className="sr-only" aria-live="polite">
             {announcement}
