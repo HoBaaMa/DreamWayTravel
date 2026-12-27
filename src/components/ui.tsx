@@ -50,7 +50,7 @@ export function Ltr({ children, className = '' }: { children: ReactNode; classNa
 
 /** Supplied DreamWay Travel logo (light-background version). Used only on light surfaces, never recolored. */
 export function Logo({ className = '' }: { className?: string }) {
-  return <img src="/brand/dreamway-travel-logo.png" alt="DreamWay Travel" width={534} height={207} className={`w-auto ${className}`} />
+  return <img src="/brand/dreamway-travel-logo.png" alt="DreamWay Travel" width={1000} height={313} className={`w-auto ${className}`} />
 }
 
 export function Eyebrow({ n, children, light = false }: { n?: string; children: ReactNode; light?: boolean }) {
