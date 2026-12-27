@@ -7,12 +7,28 @@ export default function SiteHeader() {
   const { pathname } = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('')
+  const [scrolled, setScrolled] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
   const isHome = pathname === '/'
   const loading = useNavigation().state === 'loading'
 
   // Close the menu on route change.
   useEffect(() => setMenuOpen(false), [pathname])
+
+  // Header stays transparent until the page has been scrolled past 5% of its scrollable height.
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      setScrolled(max > 0 && window.scrollY > max * 0.05)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [pathname])
 
   // Mobile menu: close on Escape (returning focus to the toggle) and when the desktop nav takes over.
   useEffect(() => {
@@ -53,7 +69,9 @@ export default function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 px-4 pt-3 [view-transition-name:site-header] md:px-8">
-      <div className="relative mx-auto flex max-w-[88rem] items-center justify-between gap-4 overflow-hidden rounded-3xl border border-charcoal/8 bg-paper px-4 py-2 text-charcoal shadow-[0_12px_32px_-22px_rgba(32,41,44,0.45)] md:px-6">
+      <div
+        className={`relative mx-auto flex max-w-[88rem] items-center justify-between gap-4 overflow-hidden rounded-3xl border px-4 py-2 text-charcoal transition-[background-color,border-color,box-shadow] duration-300 md:px-6 ${scrolled ? 'border-charcoal/8 bg-paper shadow-[0_12px_32px_-22px_rgba(32,41,44,0.45)]' : 'border-transparent bg-transparent shadow-none'}`}
+      >
         {/* Reading progress, drawn like the route under the logo's airplane */}
         <span aria-hidden="true" className="scroll-progress absolute inset-x-6 bottom-0 h-[2px] rounded-full bg-sand" />
         {loading && <span aria-hidden="true" className="nav-loading absolute inset-x-0 top-0 h-[3px] rounded-full bg-ocean" />}
