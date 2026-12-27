@@ -491,3 +491,7 @@
 @keyframes paper-flight {
   to { transform: translate(-5px, -6px) rotate(7deg); }
 }
+
+@layer base {
+  html:has(dialog:modal) { overflow: hidden; }
+}

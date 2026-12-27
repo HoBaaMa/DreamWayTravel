@@ -1,3 +1,4 @@
+import Booking from '../planning/Booking'
 import RouteLine from '../components/RouteLine'
 import { Link, useParams } from 'react-router'
 import { useCompare } from '../compare/useCompare'
@@ -66,7 +67,8 @@ export default function TripDetailPage() {
             </dl>
 
             <div key={`c-${pkg.slug}`} className="hero-in mt-5 flex flex-wrap gap-3 md:mt-7" style={delay(560)}>
-              <a href="#inquiry" className="press inline-flex min-h-14 items-center gap-3 rounded-xl bg-ocean px-7 font-kufi text-base font-bold text-paper hover:bg-ocean-deep">
+              <Booking key={pkg.slug} pkg={pkg} />
+              <a href="#inquiry" className="press inline-flex min-h-14 items-center gap-3 px-2 font-kufi font-bold text-ocean hover:underline">
                 استفسر عن الباقة
                 <Arrow />
               </a>
