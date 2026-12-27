@@ -378,45 +378,115 @@ export default function HomePage() {
         </section>
 
         {/* ── 04 Suggested planning journey ── */}
-        <section id="how" className="bg-ocean px-4 py-20 text-paper [--focus:#F4F1EA] md:px-8 md:py-24" aria-labelledby="how-title">
-          <div className="mx-auto max-w-[88rem]">
-            <Eyebrow n="04" light>
-              إزاي بنخطّط
-            </Eyebrow>
-            <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
-              <h2 id="how-title" data-reveal="mask" className="font-kufi text-[clamp(2rem,4.2vw,3rem)] leading-[1.4] font-bold">
-                من الفكرة للخطة، في 3 خطوات
-              </h2>
-              <DemoTag className="text-paper">رحلة مقترحة للزائر، قيد التأكيد</DemoTag>
-            </div>
-            <ol data-reveal="stagger" className="mt-14 grid gap-10 md:grid-cols-3 md:gap-6">
-              {[
-                { t: 'اكتشف اللي يناسبك', d: 'ابدأ بإحساس أو بوجهة، وضيّق الاختيارات على مهلك.', href: '#feel', cta: 'ابدأ بإحساس' },
-                { t: 'استكشف تفاصيل الرحلة', d: 'المسار والمدة والطابع قدامك بوضوح، وتقدر تقارن بين أكتر من رحلة.', href: '#trips', cta: 'شوف الرحلات' },
-                { t: 'تواصل لمناقشة خطتك', d: 'لما تكون جاهز، تتكلم عن التفاصيل قبل أي قرار.', href: null, cta: null },
-              ].map((s, i, arr) => (
-                <li key={s.t} className="relative flex gap-5 md:block">
-                  {i < arr.length - 1 && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute start-6 top-14 bottom-[-2.5rem] border-s-2 border-dashed border-sand/60 md:start-14 md:end-0 md:top-6 md:bottom-auto md:border-s-0 md:border-t-2"
-                    />
-                  )}
-                  <span className="relative grid h-12 w-12 shrink-0 place-items-center rounded-full bg-sand font-kufi text-lg font-bold text-charcoal">{i + 1}</span>
-                  <div className="md:mt-6 md:pe-8">
-                    <h3 className="font-kufi text-xl leading-[1.5] font-bold">{s.t}</h3>
-                    <p className="mt-2 max-w-sm text-base leading-[1.8] text-paper">{s.d}</p>
-                    {s.href && (
-                      <a href={s.href} className="mt-4 inline-flex min-h-11 items-center gap-2 font-kufi text-sm font-bold text-paper underline decoration-sand decoration-2 underline-offset-8 hover:decoration-paper">
-                        {s.cta}
-                        <Arrow />
-                      </a>
-                    )}
+        <section id="how" aria-labelledby="how-title" className="group/how relative isolate overflow-hidden bg-ocean px-4 py-12 text-paper transition-colors duration-300 [--focus:var(--color-paper)] has-[#how-cards:checked]:bg-paper has-[#how-cards:checked]:text-ocean has-[#how-cards:checked]:[--focus:var(--color-ocean)] md:px-8 md:py-20">
+          {(() => {
+            const steps = [
+              { title: 'اختار إحساسك', text: 'نفسك في مغامرة، ولا كام يوم هدوء بعيد عن الزحمة؟', icon: <><circle cx="12" cy="12" r="10" /><path d="m17 7-3 7-7 3 3-7z" /></>, href: '#feel', action: 'ابدأ بإحساس' },
+              { title: 'اكتشف وجهتك', text: 'شوف الوجهات اللي تناسبك، جوّه مصر أو برّه.', icon: <><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="3" /></>, href: '#destinations', action: 'استكشف الوجهات' },
+              { title: 'قارن واختار', text: 'قارن الأسعار والمدة وبرنامج كل رحلة على مهلك.', icon: <path d="M3 7h17l-4-4m5 14H4l4 4M3 7v5m18 5v-5" />, href: '#trips', action: 'شوف الرحلات' },
+              { title: 'ظبّط خطتك معانا', text: 'نتكلم سوا ونرتّب تفاصيل رحلتك قبل ما تقرّر.', icon: <path d="M4 16a9 9 0 1 1 4 4l-6 2zM8 10h8m-8 4h5" /> },
+            ]
+            const symbol = (step: typeof steps[number]) => (
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="size-7">{step.icon}</svg>
+            )
+            const start = <a href="#feel" className="press inline-flex min-h-14 w-full items-center justify-center gap-4 rounded-xl bg-accent px-7 font-kufi font-bold text-charcoal hover:bg-[#ff8476] sm:w-auto">ابدأ تخطيط رحلتك <Arrow className="text-xl" /></a>
+            const contact = <Link to="/contact" viewTransition className="press inline-flex min-h-14 w-full items-center justify-center gap-4 rounded-xl bg-accent px-7 font-kufi font-bold text-charcoal hover:bg-[#ff8476] sm:w-auto">تواصل معانا <Arrow className="text-xl" /></Link>
+            return (
+              <div className="mx-auto max-w-7xl">
+                <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+                  <div className="group-has-[#how-cards:checked]/how:[&>p]:text-ocean">
+                    <Eyebrow n="04" light>إزاي بنخطّط</Eyebrow>
+                    <h2 id="how-title" className="mt-4 font-kufi text-[clamp(1.65rem,4vw,3rem)] leading-relaxed font-bold">
+                      <span className="group-has-[#how-cards:checked]/how:hidden group-has-[#how-pass:checked]/how:hidden">رحلتك بتبدأ من هنا</span>
+                      <span className="hidden group-has-[#how-cards:checked]/how:inline">من الفكرة لرحلتك في ٣ خطوات</span>
+                      <span className="hidden group-has-[#how-pass:checked]/how:inline">جاهز تبدأ رحلتك؟</span>
+                    </h2>
                   </div>
-                </li>
-              ))}
-            </ol>
-          </div>
+                  <fieldset className="grid w-full max-w-sm shrink-0 grid-cols-3 rounded-2xl border border-current/20 bg-current/5 p-1 md:w-80">
+                    <legend className="sr-only">اختار تصميم خطوات الرحلة</legend>
+                    {['المسار', 'البطاقات', 'التذكرة'].map((label, i) => (
+                      <label key={label} className="flex min-h-12 cursor-pointer items-center justify-center gap-1.5 rounded-xl font-kufi text-xs font-bold hover:bg-current/5 has-checked:bg-white has-checked:text-ocean has-checked:shadow-sm has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[var(--focus)]">
+                        <input type="radio" name="how-layout" id={`how-${['route', 'cards', 'pass'][i]}`} defaultChecked={!i} className="sr-only" />
+                        <bdi className="font-plex text-sm">{'ABC'[i]}</bdi>{label}
+                      </label>
+                    ))}
+                  </fieldset>
+                </div>
+
+                <div className="mt-8 group-has-[#how-cards:checked]/how:hidden group-has-[#how-pass:checked]/how:hidden md:mt-12">
+                  <ol data-reveal="stagger" className="grid gap-4 lg:grid-cols-4 lg:gap-6">
+                    {steps.map((step, i) => (
+                      <li key={step.title} className="relative flex gap-3 lg:flex-col lg:gap-5">
+                        {i < 3 && <span aria-hidden="true" className="absolute start-5 top-12 -bottom-3 border-s-2 border-dashed border-sky/60 lg:start-12 lg:-end-4 lg:top-5 lg:bottom-auto lg:border-s-0 lg:border-t-2" />}
+                        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-sky font-kufi text-sm font-bold text-ocean-deep">0{i+1}</span>
+                        <div className="flex-1 rounded-3xl border border-white/15 bg-linear-to-bl from-white/12 to-white/5 p-5 lg:p-6">
+                          <div className="flex flex-wrap items-center gap-3 lg:flex-col lg:items-start lg:gap-5">
+                            <span className="text-sky">{symbol(step)}</span>
+                            <h3 className="font-kufi text-lg font-bold lg:text-xl">{step.title}</h3>
+                          </div>
+                          <p className="mt-2 leading-7 text-paper/90">{step.text}</p>
+                          {i > 0 && step.href && <a href={step.href} className="mt-2 inline-flex min-h-12 items-center gap-2 font-kufi text-sm font-bold text-sky hover:underline">{step.action}<Arrow /></a>}
+                          {i === 3 && <Link to="/contact" viewTransition className="mt-2 inline-flex min-h-12 items-center gap-2 font-kufi text-sm font-bold text-sky hover:underline">تواصل معانا <Arrow /></Link>}
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                  <div className="mt-7 text-center md:mt-10">{start}</div>
+                </div>
+
+                <ol className="mt-8 hidden gap-5 group-has-[#how-cards:checked]/how:grid md:mt-12 md:grid-cols-3">
+                  {[{ ...steps[0], title: 'اكتشف اللي يناسبك', text: 'ابدأ بإحساس أو وجهة وشوف الاختيارات المناسبة ليك.' }, steps[2], steps[3]].map((step, i) => (
+                    <li key={step.title} className="animate-rise flex flex-col rounded-3xl border border-sand/60 bg-white p-6 shadow-[0_12px_36px_#2b2d6e09] lg:p-8">
+                      <div className="flex items-center justify-between">
+                        <span className="grid size-14 place-items-center rounded-2xl bg-sky/20">{symbol(step)}</span>
+                        <span aria-hidden="true" className="text-6xl leading-none font-bold text-sand/65">0{i+1}</span>
+                      </div>
+                      <h3 className="mt-7 font-kufi text-xl font-bold">{step.title}</h3>
+                      <p className="mt-3 mb-4 text-lg text-charcoal/80">{step.text}</p>
+                      {step.href && <a href={step.href} className="mt-auto inline-flex min-h-12 items-center gap-3 self-start font-kufi text-sm font-bold hover:underline">{step.action}<Arrow /></a>}
+                      {i === 2 && <Link to="/contact" viewTransition className="mt-auto inline-flex min-h-12 items-center gap-3 self-start font-kufi text-sm font-bold">تواصل معانا <Arrow /></Link>}
+                    </li>
+                  ))}
+                </ol>
+
+                <div className="mt-8 hidden gap-6 group-has-[#how-pass:checked]/how:grid md:grid-cols-2 md:items-center lg:gap-16">
+                  <svg aria-hidden="true" viewBox="0 0 420 270" className="mx-auto h-32 md:h-auto md:w-full" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="208" cy="132" r="103" fill="var(--color-sky)" />
+                    <circle cx="252" cy="105" r="41" fill="var(--color-accent)" />
+                    <path d="M66 206 172 78l57 73 30-30 94 85Z" fill="var(--color-paper)" />
+                    <path d="m66 206 77-93 4 28 23-13 12 18 12-40 35 45 30-30-17 42 48-5 63 48Z" fill="var(--color-sand)" />
+                    <path d="M30 227q75-57 169-34t191-9M107 246q57-29 103-18t111-2" stroke="var(--color-sky)" strokeWidth="4" />
+                    <path d="M403 111C344 37 280 32 299 62S240-15 104 68" stroke="white" strokeWidth="2" strokeDasharray="5 7" />
+                    <path d="m47 97 24-25-3-29 7-4 14 23 14-9 6-15 4 1-2 20-50 42z" fill="white" />
+                  </svg>
+                  <div className="space-y-3">
+                    {steps.map((step, i) => (
+                      <details key={step.title} name="how-ticket" open={i===0} className="group/ticket rounded-2xl border border-white/25 open:bg-paper open:text-ocean open:[--focus:var(--color-ocean)]">
+                        <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 px-5 font-kufi text-sm font-bold sm:text-base [&::-webkit-details-marker]:hidden">
+                          <span className="font-plex text-lg">0{i+1}</span>{step.title}
+                          <svg aria-hidden="true" viewBox="0 0 20 20" className="ms-auto size-5" stroke="currentColor" strokeWidth="2"><path d="M3 10h14"/><path className="group-open/ticket:hidden" d="M10 3v14"/></svg>
+                        </summary>
+                        <div className="animate-fade px-5 pb-5">
+                          <div className="mb-4 flex gap-1.5" aria-hidden="true">{steps.map((s,j) => <span key={s.title} className={`h-1 flex-1 rounded-full ${j<=i ? 'bg-ocean' : 'bg-sand'}`} />)}</div>
+                          <p className="text-lg text-charcoal">{step.text}</p>
+                          <div className="relative mt-5 flex justify-center border-t-2 border-dashed border-sand pt-4 before:absolute before:-start-8 before:-top-3 before:size-6 before:rounded-full before:bg-ocean after:absolute after:-end-8 after:-top-3 after:size-6 after:rounded-full after:bg-ocean">
+                            {i===3 ? contact : <button type="button" className="press inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-xl bg-ocean font-kufi text-sm font-bold text-white hover:bg-ocean-deep" onClick={(event) => {
+                              const next = event.currentTarget.closest('details')?.nextElementSibling
+                              if (next instanceof HTMLDetailsElement) {
+                                next.open = true
+                                next.querySelector('summary')?.focus()
+                              }
+                            }}>الخطوة التالية <Arrow /></button>}
+                          </div>
+                        </div>
+                      </details>
+                    ))}
+                  </div>
+                </div>
+                <div className="mt-6 text-center"><DemoTag>رحلة مقترحة للزائر، قيد التأكيد</DemoTag></div>
+              </div>
+            )
+          })()}
         </section>
 
         <ClosingCard />
