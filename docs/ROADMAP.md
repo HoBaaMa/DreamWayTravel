@@ -8,18 +8,17 @@
 | Phase 1.5 | Landing page audit and refinement | Completed |
 | Phase 2 | Trips, packages and details | Completed |
 | Phase 2.1 | Visual QA and creative motion upgrade | Completed |
-| Phase 2.1.1 | Synchronization, metadata and deployment | In progress (metadata and docs done locally; GitHub push and Vercel deploy not yet verified) |
-| Phase 2.1.2 | Final browser and device QA | Pending |
+| Phase 2.1.1 | Synchronization, metadata and deployment | Completed (per project handoff) |
+| Phase 2.1.2 | Final browser and device QA | In progress — [results and release blockers](QA-2.1.2.md) |
 | Phase 3 | Destinations | Upcoming |
 | Phase 4 | About Us | Upcoming |
 | Phase 5 | Contact and inquiries | Upcoming |
 | Phase 6 | Backend and production readiness | Upcoming |
 
-### Phase 2.1.2 checklist (not yet performed)
-- Reduced-motion behaviour with the OS preference enabled.
-- Animation smoothness on real phones.
-- Safari and Firefox (Firefox has no View Transitions: normal navigation fallback).
-- Background-tab animation throttling.
+### Phase 2.1.2 remaining checks
+- Confirm native OS reduced motion, real phone performance and background-tab behavior.
+- Test Safari and Firefox, including actual View Transitions support or fallback.
+- Complete manual visual and accessibility review and verify the fixes on production.
 
 ## Business and product backlog
 

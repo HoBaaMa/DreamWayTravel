@@ -20,7 +20,7 @@ export default function HeroShowcase() {
   const [videoFailed, setVideoFailed] = useState<Set<number>>(() => new Set())
   const [allowVideo, setAllowVideo] = useState(false)
   // Auto-advance: `playing` is the visitor's choice; the others pause it temporarily.
-  const [playing, setPlaying] = useState(true)
+  const [playing, setPlaying] = useState(() => !prefersReducedMotion())
   const [hovering, setHovering] = useState(false)
   const [focusInside, setFocusInside] = useState(false)
   const [inView, setInView] = useState(true)
@@ -35,7 +35,14 @@ export default function HeroShowcase() {
 
   useEffect(() => {
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
-    setAllowVideo(!prefersReducedMotion() && window.matchMedia('(min-width: 768px)').matches && !conn?.saveData)
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const syncMotion = () => {
+      if (motion.matches) setPlaying(false)
+      setAllowVideo(!motion.matches && window.matchMedia('(min-width: 768px)').matches && !conn?.saveData)
+    }
+    syncMotion()
+    motion.addEventListener('change', syncMotion)
+    return () => motion.removeEventListener('change', syncMotion)
   }, [])
 
   // Play an optional loop only while the hero is visible.
@@ -60,11 +67,6 @@ export default function HeroShowcase() {
     setAnnouncement(`الوجهة المختارة: ${heroSlides[i].name}. ${heroSlides[i].line}`)
   }
   const running = playing && !hovering && !focusInside && inView && pageVisible
-
-  // Reduced motion: never start moving on its own (the visitor can still press play).
-  useEffect(() => {
-    if (prefersReducedMotion()) setPlaying(false)
-  }, [])
 
   // Pause when the hero leaves the screen or the tab is hidden.
   useEffect(() => {
