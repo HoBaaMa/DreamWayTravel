@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 're
 import { Link, useViewTransitionState } from 'react-router'
 import { useCompare } from '../compare/useCompare'
 import ComparePanel from '../components/ComparePanel'
+import ClosingCard from '../components/ClosingCard'
 import HeroShowcase from '../components/HeroShowcase'
 import { PRIMARY_CTA as CTA } from '../components/siteNav'
 import { Arrow, DemoNotice, DemoTag, Eyebrow, RouteLine, useDocumentTitle } from '../components/ui'
@@ -63,7 +64,7 @@ export default function HomePage() {
   }
 
   return (
-    <div className="pb-24 md:pb-0">
+    <div>
         <HeroShowcase />
 
         {/* ── 01 Emotional discovery ── */}
@@ -400,35 +401,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ── Closing CTA ── */}
-        <section className="px-4 py-16 md:px-8 md:py-24" aria-labelledby="cta-title">
-          <div data-reveal="clip" className="mx-auto max-w-[88rem] rounded-3xl bg-sky/25 px-6 py-16 text-center md:py-20">
-            <h2 id="cta-title" data-reveal="mask" className="font-kufi text-[clamp(1.9rem,4.5vw,3.75rem)] leading-[1.45] font-bold">
-              لسه مش عارف تروح فين؟
-              <br />
-              <span className="text-ocean">ابدأ بإحساس، والباقي هيوضح.</span>
-            </h2>
-            <p className="mx-auto mt-5 max-w-lg text-base leading-[1.8] text-charcoal/80">
-              اختار إحساس، وشوف الوجهات والرحلات اللي تناسبه، وقارن بينها قبل ما تقرّر.
-            </p>
-            <div className="mt-9 flex flex-wrap justify-center gap-3">
-              <a
-                href="#feel"
-                className="press inline-flex min-h-14 items-center gap-3 rounded-xl bg-ocean px-8 font-kufi text-base font-bold text-paper hover:bg-ocean-deep"
-              >
-                {PRIMARY_CTA}
-                <Arrow />
-              </a>
-              <Link
-                to="/trips"
-                viewTransition
-                className="press inline-flex min-h-14 items-center rounded-xl border-2 border-ocean/40 bg-paper px-7 font-kufi text-base font-bold text-ocean-deep hover:border-ocean"
-              >
-                تصفّح كل الباقات
-              </Link>
-            </div>
-          </div>
-        </section>
+        <ClosingCard />
       {/* ── One-hand mobile action ── */}
       <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-charcoal/10 bg-paper/95 p-3 backdrop-blur md:hidden">
         <a href="#feel" className="press flex min-h-13 flex-1 items-center justify-center gap-2 rounded-xl bg-ocean font-kufi text-base font-bold text-paper">

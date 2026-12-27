@@ -1,24 +1,62 @@
 import { Link } from 'react-router'
-import { Logo } from './ui'
+import { packageDestinations } from '../data/packages'
+import { DemoTag, Logo, Ltr } from './ui'
 import { siteNav } from './siteNav'
+
+const destinations = packageDestinations.slice(0, 4).map(({ id, name }) => ({
+  to: `/trips?dest=${id}`,
+  label: name,
+}))
+
+function FooterLandscape() {
+  return (
+    <div aria-hidden="true" className="relative h-[clamp(10rem,19vw,22rem)] overflow-hidden">
+      <svg viewBox="0 0 380 210" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" className="absolute right-0 bottom-[26%] h-[74%] text-sky">
+        <circle cx="221" cy="106" r="43" fill="currentColor" fillOpacity=".14" />
+        <path d="M5 195 96 86l87 109M96 86l24 109M77 109l16-3 8 4 13-2M136 195l69-82 71 82M205 113l17 82M223 195l47-57 50 57M270 138l12 57" fill="var(--color-paper)" />
+        <path d="M291 196q26-84 4-143h39q-22 59 4 143ZM294 53l-3-10h47l-4 10M298 43V31h33v12M303 31l4-7h15l5 7M315 24V3M301 72h27M305 100h19M304 136h21M300 162h30M305 36v6m6-6v6m7-6v6m6-6v6" />
+        <path d="M296 54l29 45-25 63 37 33M333 54l-28 45 25 63-37 33M303 71l21 65-30 58M327 71l-22 65 29 58M315 54v141M128 57q8-2 13 6 3-9 11-10m17-15q6-1 10 4 2-6 8-7M240 63q6-2 10 4 3-7 9-8" />
+      </svg>
+      <svg viewBox="0 0 1440 240" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-[78%] w-full text-sky">
+        <path fill="currentColor" opacity=".48" d="M0 165Q200 61 432 176C624 270 707 -45 1050 49Q1260 110 1440 95V240H0Z" />
+        <path fill="currentColor" opacity=".66" d="M0 130C233 59 327 253 581 180S954 6 1180 57Q1340 89 1440 155V240H0Z" />
+        <path fill="var(--color-ocean)" d="M0 143C160 16 300 260 537 206S871 -24 1110 24C1270 56 1365 145 1440 160V240H0Z" />
+      </svg>
+    </div>
+  )
+}
 
 export default function SiteFooter() {
   return (
-    <footer className="px-4 pb-6 md:px-8">
-      <div className="mx-auto flex max-w-[88rem] flex-col gap-8 border-t-2 border-sand px-2 pt-10 pb-4 md:flex-row md:items-end md:justify-between md:px-4">
-        <div>
-          <Link to="/" viewTransition className="inline-flex rounded-lg" aria-label="DreamWay Travel — الرئيسية">
-            <Logo className="h-16 md:h-20" />
-          </Link>
-          <p className="mt-3 max-w-sm text-sm leading-[1.8] text-charcoal/70">نسخة تجريبية للمراجعة. كل الوجهات والرحلات والباقات المعروضة توضيحية.</p>
-        </div>
-        <nav aria-label="روابط التذييل" className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
-          {siteNav.map((item) => (
-            <Link key={item.to} to={item.to} viewTransition className="inline-flex min-h-11 items-center text-charcoal/80 hover:text-ocean">
-              {item.label}
+    <footer>
+      <FooterLandscape />
+      <div className="-mt-px bg-ocean px-6 pt-8 pb-28 text-paper [--focus:var(--color-sky)] md:px-10 md:pb-10">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-5 gap-y-9 lg:grid-cols-[1.45fr_1fr_1fr_1.2fr] lg:gap-12">
+          <div className="col-span-2 lg:col-span-1">
+            <Link to="/" viewTransition className="inline-flex rounded-xl bg-white px-4 py-2" aria-label="DreamWay Travel — الرئيسية">
+              <Logo className="h-14" />
             </Link>
+            <p className="mt-4 max-w-64 leading-7 text-paper/85">من شواطئ دهب لرمال سيوة، بنساعدك تختار الرحلة اللي تشبهك.</p>
+          </div>
+          {[{ title: 'روابط سريعة', links: siteNav }, { title: 'اكتشف مصر', links: destinations }].map(({ title, links }) => (
+            <nav key={title} aria-label={title}>
+              <h2 className="mb-3 font-kufi text-lg font-bold">{title}</h2>
+              {links.map(({ to, label }) => (
+                <Link key={to} to={to} viewTransition className="flex min-h-10 w-fit items-center text-paper/85 transition-colors hover:text-sky hover:underline">{label}</Link>
+              ))}
+            </nav>
           ))}
-        </nav>
+          <div className="col-span-2 lg:col-span-1">
+            <h2 className="mb-3 font-kufi text-lg font-bold">تواصل معانا</h2>
+            <address className="grid justify-items-start leading-10 text-paper/85 not-italic">
+              <span>١٢ شارع النيل، الزمالك، القاهرة</span>
+              <Ltr>hello@dreamway.example</Ltr>
+              <Ltr>+20 2 0000 0000</Ltr>
+            </address>
+            <DemoTag className="mt-2 text-sky">بيانات تجريبية</DemoTag>
+          </div>
+        </div>
+        <p className="mx-auto mt-9 max-w-7xl border-t border-paper/20 pt-5 text-sm text-paper/75">نسخة تجريبية للمراجعة. كل الوجهات والرحلات والباقات المعروضة توضيحية.</p>
       </div>
     </footer>
   )
