@@ -9,4 +9,4 @@ export const siteNav = [
   { to: '/contact', label: 'تواصل معنا' },
 ] as const
 
-export const PRIMARY_CTA = { to: '/trip-builder', label: 'صمّم رحلتك' }
+export const PRIMARY_CTA = { to: '/#feel', label: 'اختار إحساس رحلتك' }

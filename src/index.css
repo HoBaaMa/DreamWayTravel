@@ -495,3 +495,26 @@
 @layer base {
   html:has(dialog:modal) { overflow: hidden; }
 }
+
+.dreamy {
+  --edge: clamp(0.75rem, 2vw, 1.5rem);
+  --gap: max(var(--edge), env(safe-area-inset-left), env(safe-area-inset-right));
+  --base: calc(var(--edge) + env(safe-area-inset-bottom));
+}
+.dreamy:lang(en), .dreamy:lang(en) .font-kufi { font-family: var(--font-plex); }
+.dreamy-launch, #dreamy-panel {
+  inset: auto;
+  inset-inline-end: var(--gap);
+  bottom: var(--base);
+}
+.dreamy-launch[data-comparing='true'] { bottom: calc(var(--base) + 5.5rem); }
+#dreamy-panel {
+  bottom: calc(var(--base) + var(--keyboard, 0px));
+  width: min(26rem, 100vw - 2 * var(--gap));
+  max-width: none;
+  height: min(41rem, var(--visible-height, 100dvh) - var(--base) - var(--edge) - env(safe-area-inset-top));
+  max-height: none;
+}
+@media (max-width: 40rem) {
+  #dreamy-panel { width: calc(100vw - 2 * var(--gap)); }
+}

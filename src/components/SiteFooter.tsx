@@ -18,7 +18,7 @@ function FooterLandscape() {
         <path d="M291 196q26-84 4-143h39q-22 59 4 143ZM294 53l-3-10h47l-4 10M298 43V31h33v12M303 31l4-7h15l5 7M315 24V3M301 72h27M305 100h19M304 136h21M300 162h30M305 36v6m6-6v6m7-6v6m6-6v6" />
         <path d="M296 54l29 45-25 63 37 33M333 54l-28 45 25 63-37 33M303 71l21 65-30 58M327 71l-22 65 29 58M315 54v141M128 57q8-2 13 6 3-9 11-10m17-15q6-1 10 4 2-6 8-7M240 63q6-2 10 4 3-7 9-8" />
       </svg>
-      <svg viewBox="0 0 1440 240" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-[78%] w-full text-sky">
+      <svg viewBox="0 0 1440 240" preserveAspectRatio="none" className="absolute right-0 bottom-0 h-[clamp(6.75rem,16.25vw,7.8rem)] w-full min-w-[36rem] text-sky md:h-[78%]">
         <path fill="currentColor" opacity=".48" d="M0 165Q200 61 432 176C624 270 707 -45 1050 49Q1260 110 1440 95V240H0Z" />
         <path fill="currentColor" opacity=".66" d="M0 130C233 59 327 253 581 180S954 6 1180 57Q1340 89 1440 155V240H0Z" />
         <path fill="var(--color-ocean)" d="M0 143C160 16 300 260 537 206S871 -24 1110 24C1270 56 1365 145 1440 160V240H0Z" />

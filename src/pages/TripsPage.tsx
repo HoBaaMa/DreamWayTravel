@@ -1,4 +1,3 @@
-import { Link } from 'react-router'
 import Select from '../components/Select'
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import CompareTray, { trapFocus } from '../components/CompareTray'
@@ -88,7 +87,7 @@ export default function TripsPage() {
                 تصفّح الباقات
                 <Arrow />
               </a>
-              <Link to="/trip-builder" className="press inline-flex min-h-14 items-center rounded-xl border-2 border-ocean px-6 font-kufi font-bold text-ocean hover:bg-ocean/5">صمّم رحلتك</Link>
+              <span className="text-sm text-charcoal/70">{packagesLabel(packages.length)} للعرض</span>
             </div>
             <div className="hero-in mt-8 max-w-xl" style={delay(680)}>
               <DemoNotice />

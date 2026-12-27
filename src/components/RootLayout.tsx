@@ -1,5 +1,6 @@
 import { Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { useParallax, useRevealObserver } from '../motion/motion'
+import DreamyWidget from '../planning/DreamyWidget'
 import SiteFooter from './SiteFooter'
 import SiteHeader from './SiteHeader'
 
@@ -21,6 +22,7 @@ export default function RootLayout() {
         <Outlet />
       </main>
       <SiteFooter />
+      <DreamyWidget />
       <ScrollRestoration />
     </div>
   )

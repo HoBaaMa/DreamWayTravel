@@ -396,7 +396,7 @@ export default function HomePage() {
             const symbol = (step: typeof steps[number]) => (
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="size-7">{step.icon}</svg>
             )
-            const start = <Link to="/trip-builder" className="press inline-flex min-h-14 w-full items-center justify-center gap-4 rounded-xl bg-accent px-7 font-kufi font-bold text-charcoal hover:bg-[#ff8476] sm:w-auto">ابدأ تخطيط رحلتك <Arrow className="text-xl" /></Link>
+            const start = <Link to="/trips" className="press inline-flex min-h-14 w-full items-center justify-center gap-4 rounded-xl bg-accent px-7 font-kufi font-bold text-charcoal hover:bg-[#ff8476] sm:w-auto">استكشف الباقات <Arrow className="text-xl" /></Link>
             // Measure untransformed stops so the animation never changes its own scroll progress.
             const followJourney = (root: HTMLDivElement | null) => {
               if (!root) return

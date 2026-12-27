@@ -1,6 +1,7 @@
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { formatPrice, type TravelPackage } from "../data/packages";
 import { Arrow, CrossIcon } from "../components/ui";
+import { english, egp } from "./english";
 import Select from "../components/Select";
 import Action, { Field, primary } from "./Controls";
 import {
@@ -13,7 +14,12 @@ import {
   type Configuration,
 } from "./pricing";
 
-export default function Booking({ pkg }: { pkg: TravelPackage }) {
+export default function Booking({ pkg, en = false }: { pkg: TravelPackage; en?: boolean }) {
+  const id = useId();
+  const t = (ar: string, enText: string) => (en ? enText : ar);
+  const local = en ? english(pkg) : null;
+  const stay = local?.stay ?? pkg.accommodation;
+  const money = en ? egp : formatPrice;
   const modal = useRef<HTMLDialogElement>(null);
   const [c, set] = useState<Configuration>({
     date: "",
@@ -24,9 +30,9 @@ export default function Booking({ pkg }: { pkg: TravelPackage }) {
   const [review, setReview] = useState<ReturnType<typeof prepareInquiry>>(null);
   const price = review?.price ?? estimate(pkg, c);
   const options = {
-    base: pkg.accommodation,
-    plus: `ترقية مريحة (+${tiers.plus}٪)`,
-    premium: `ترقية فاخرة (+${tiers.premium}٪)`,
+    base: stay,
+    plus: en ? `Comfort upgrade (+${tiers.plus}%)` : `ترقية مريحة (+${tiers.plus}٪)`,
+    premium: en ? `Premium upgrade (+${tiers.premium}%)` : `ترقية فاخرة (+${tiers.premium}٪)`,
   };
   const valid = validDeparture(c.date);
   function changeMode(summary: typeof review) {
@@ -43,11 +49,11 @@ export default function Booking({ pkg }: { pkg: TravelPackage }) {
           changeMode(null);
         }}
       >
-        خصّص رحلتك <Arrow />
+        {t("خصّص رحلتك", "Configure this trip")} <Arrow />
       </Action>
       <dialog
         ref={modal}
-        aria-labelledby="drawer-title"
+        aria-labelledby={id}
         className="fixed inset-y-0 start-auto end-0 m-0 h-dvh max-h-none w-full max-w-lg overflow-y-auto overscroll-contain bg-white text-charcoal shadow-2xl backdrop:bg-ocean-deep/55 backdrop:backdrop-blur-sm open:animate-fade"
       >
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-sand bg-white px-5 py-3">
@@ -55,13 +61,13 @@ export default function Booking({ pkg }: { pkg: TravelPackage }) {
             role="heading"
             aria-level={2}
             aria-live="polite"
-            id="drawer-title"
+            id={id}
             className="font-kufi text-xl font-bold text-ocean"
           >
-            {review ? "ملخّص الاستفسار" : "خصّص رحلتك"}
+            {review ? t("ملخّص الاستفسار", "Inquiry summary") : t("خصّص رحلتك", "Configure this trip")}
           </div>
           <Action
-            aria-label="إغلاق"
+            aria-label={t("إغلاق", "Close")}
             className="grid size-11 place-items-center rounded-full bg-paper"
             onClick={() => modal.current?.close()}
           >
@@ -71,29 +77,42 @@ export default function Booking({ pkg }: { pkg: TravelPackage }) {
         <div className="space-y-5 p-5 sm:p-7">
           <div className="flex items-center gap-4">
             <img alt="" className="size-20 rounded-2xl object-cover" src={pkg.images[0].src} />
-            <strong className="font-kufi text-ocean-deep">{pkg.title}</strong>
+            <strong className="font-kufi text-ocean-deep">{local?.title ?? pkg.title}</strong>
           </div>
           <p className="rounded-xl bg-sky/20 p-3 text-sm">
-            كل الأسعار والترقيات والحماية تقديرات تجريبية. التاريخ ما بيغيّرش السعر ومش تأكيد للتوافر.
+            {t(
+              `كل الأسعار والترقيات والحماية تقديرات تجريبية. التاريخ ما بيغيّرش السعر ومش تأكيد للتوافر.`,
+              `All prices, upgrades and protection are demo estimates. Dates do not affect pricing or confirm availability.`,
+            )}
           </p>
           {review ? (
             <div className="space-y-2">
               <p>
-                المغادرة: <bdi>{review.date}</bdi>
+                {t(`المغادرة:`, `Departure:`)} <bdi>{review.date}</bdi>
               </p>
-              <p>عدد المسافرين: {review.travelers}</p>
               <p>
-                الإقامة: {review.accommodation}{" "}
+                {t(`عدد المسافرين:`, `Travelers:`)} {review.travelers}
+              </p>
+              <p>
+                {t(`الإقامة:`, `Stay:`)} {stay}{" "}
                 {review.tier !== "base" && ` · ${options[review.tier]}`}
               </p>
-              <p>حماية الإلغاء: {review.protection ? "نعم" : "لا"}</p>
-              <strong className="text-ocean">ده ملخّص فقط، ما اتبعتش أي بيانات وما تمّش حجز.</strong>
+              <p>
+                {t(`حماية الإلغاء:`, `Protection:`)}{" "}
+                {review.protection ? t("نعم", "Yes") : t("لا", "No")}
+              </p>
+              <strong className="text-ocean">
+                {t(
+                  `ده ملخّص فقط، ما اتبعتش أي بيانات وما تمّش حجز.`,
+                  `Summary only. Nothing was sent or booked.`,
+                )}
+              </strong>
             </div>
           ) : (
             <>
               <div className="grid gap-3 sm:grid-cols-2">
                 <label className="min-w-0">
-                  تاريخ المغادرة
+                  {t(`تاريخ المغادرة`, `Departure date`)}
                   <Field
                     type="date"
                     required
@@ -103,7 +122,7 @@ export default function Booking({ pkg }: { pkg: TravelPackage }) {
                   />
                 </label>
                 <label>
-                  عدد المسافرين (1–99)
+                  {t(`عدد المسافرين (1–99)`, `Travelers (1–99)`)}
                   <Field
                     type="number"
                     min={1}
@@ -116,16 +135,19 @@ export default function Booking({ pkg }: { pkg: TravelPackage }) {
               </div>
               {!valid && (
                 <p className={c.date ? "text-danger" : "text-sm"}>
-                  اختار تاريخ المغادرة من النهارده أو بعده.
+                  اختار {t(`تاريخ المغادرة`, `Departure date`)} من النهارده أو بعده.
                 </p>
               )}
               {!price && (
                 <p role="alert" className="text-danger">
-                  اكتب عدد صحيح من 1 إلى 99 للتقدير التجريبي.
+                  {t(
+                    `اكتب عدد صحيح من 1 إلى 99 للتقدير التجريبي.`,
+                    `Enter a whole number from 1 to 99.`,
+                  )}
                 </p>
               )}
               <Select
-                label={`الإقامة الأساسية: ${pkg.accommodation}`}
+                label={`${t("الإقامة الأساسية", "Base stay")}: ${stay}`}
                 value={c.tier}
                 onChange={(tier) => set({ ...c, tier: tier as Configuration["tier"] })}
               >
@@ -142,37 +164,47 @@ export default function Booking({ pkg }: { pkg: TravelPackage }) {
                   checked={c.protection}
                   onChange={(e) => set({ ...c, protection: e.target.checked })}
                 />
-                حماية الإلغاء المرن (+{protectionPercent}٪)
+                {t(
+                  `حماية الإلغاء المرن (+${protectionPercent}٪)`,
+                  `Flexible cancellation protection (+${protectionPercent}%)`,
+                )}
               </label>
             </>
           )}
           {price && (
             <div className="space-y-3 rounded-2xl bg-paper p-4 text-sm" aria-live="polite">
-              <strong>تفاصيل التقدير · الإضافات من السعر الأساسي</strong>
+              <strong>
+                {t(
+                  `تفاصيل التقدير · الإضافات من السعر الأساسي`,
+                  `Estimate · extras calculated on the base price`,
+                )}
+              </strong>
               {(
                 [
-                  [`${formatPrice(pkg.samplePrice)} × ${c.travelers}`, price.base],
-                  ["ترقية الإقامة", price.upgrade],
-                  ["حماية الإلغاء", price.protection],
-                  ["التقدير للفرد", price.perPerson],
+                  [`${money(pkg.samplePrice)} × ${c.travelers}`, price.base],
+                  [t("ترقية الإقامة", "Accommodation upgrade"), price.upgrade],
+                  [t("حماية الإلغاء", "Protection"), price.protection],
+                  [t("التقدير للفرد", "Estimated per person"), price.perPerson],
                 ] as const
               ).map(([label, value]) => (
                 <div className="flex flex-wrap justify-between gap-1" key={label}>
                   <span>{label}</span>
-                  <bdi>{formatPrice(value)}</bdi>
+                  <bdi>{money(value)}</bdi>
                 </div>
               ))}
               <div className="flex flex-wrap justify-between gap-2 border-t border-sand pt-3 font-kufi text-base font-bold text-ocean">
-                <span>الإجمالي التقديري</span>
-                <bdi>{formatPrice(price.total)}</bdi>
+                <span>{t(`الإجمالي التقديري`, `Estimated total`)}</span>
+                <bdi>{money(price.total)}</bdi>
               </div>
             </div>
           )}
           {review ? (
             <div className="flex justify-between">
-              <Action onClick={() => changeMode(null)}>تعديل الاختيارات</Action>
+              <Action onClick={() => changeMode(null)}>
+                {t(`تعديل الاختيارات`, `Edit choices`)}
+              </Action>
               <Action className={primary} onClick={() => modal.current?.close()}>
-                إغلاق الملخّص
+                {t(`إغلاق الملخّص`, `Close summary`)}
               </Action>
             </div>
           ) : (
@@ -181,7 +213,7 @@ export default function Booking({ pkg }: { pkg: TravelPackage }) {
               disabled={!price || !valid}
               onClick={() => changeMode(prepareInquiry(pkg, c))}
             >
-              متابعة لمراجعة الملخّص <Arrow />
+              {t(`متابعة لمراجعة الملخّص`, `Continue to review`)} <Arrow />
             </Action>
           )}
         </div>
