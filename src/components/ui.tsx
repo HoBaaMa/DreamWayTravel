@@ -169,6 +169,6 @@ export function FilterIcon({ className = 'h-5 w-5' }: { className?: string }) {
 
 export function useDocumentTitle(title: string) {
   useEffect(() => {
-    document.title = title ? `${title} | DreamWay Travel` : 'DreamWay Travel | اكتشف رحلتك حسب إحساسك'
+    document.title = title ? `${title} | DreamWay Travel` : 'DreamWay Travel | اكتشف رحلتك القادمة'
   }, [title])
 }

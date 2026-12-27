@@ -1,7 +1,31 @@
-# DreamWay Travel — Next-Stage Roadmap
+# DreamWay Travel — Roadmap
 
-Status: Arabic RTL homepage ("Route Lines" direction) ready for approval. All destinations, trips,
-routes and feeling suggestions are illustrative. No inner pages, backend or integrations exist.
+## Phase status
+
+| Phase | Description | Status |
+|---|---|---|
+| Phase 1 | Foundation and initial design | Completed |
+| Phase 1.5 | Landing page audit and refinement | Completed |
+| Phase 2 | Trips, packages and details | Completed |
+| Phase 2.1 | Visual QA and creative motion upgrade | Completed |
+| Phase 2.1.1 | Synchronization, metadata and deployment | In progress (metadata and docs done locally; GitHub push and Vercel deploy not yet verified) |
+| Phase 2.1.2 | Final browser and device QA | Pending |
+| Phase 3 | Destinations | Upcoming |
+| Phase 4 | About Us | Upcoming |
+| Phase 5 | Contact and inquiries | Upcoming |
+| Phase 6 | Backend and production readiness | Upcoming |
+
+### Phase 2.1.2 checklist (not yet performed)
+- Reduced-motion behaviour with the OS preference enabled.
+- Animation smoothness on real phones.
+- Safari and Firefox (Firefox has no View Transitions: normal navigation fallback).
+- Background-tab animation throttling.
+
+## Business and product backlog
+
+Current state: landing page, Trips & Packages and Trip Details are built (Arabic RTL, "Route Lines"
+motion system). All destinations, packages, prices and itineraries are illustrative. No backend or
+integrations exist.
 
 ## P0 — Business confirmation (blocks everything else)
 1. Service scope: inbound (visiting Egypt), outbound (from Egypt), domestic, or a mix. This decides whether the hero path selector stays.

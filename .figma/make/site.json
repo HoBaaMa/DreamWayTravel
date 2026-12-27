@@ -1,5 +1,10 @@
 {
-  "description": "DreamWay Travel: اكتشف وجهات ورحلات حسب الإحساس اللي نفسك فيه، وقارن بينها بوضوح قبل ما تقرّر.",
+  "title": "DreamWay Travel | اكتشف رحلتك القادمة",
+  "description": "اكتشف وجهات سياحية مميزة وباقات سفر متنوعة مع DreamWay Travel. ابدأ التخطيط لرحلتك القادمة واستكشف تجارب جديدة.",
+  "language": "ar",
+  "icons": {
+    "icon": "/favicon.png"
+  },
   "robots": {
     "index": false
   },
