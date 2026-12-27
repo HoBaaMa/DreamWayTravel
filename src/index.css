@@ -10,6 +10,7 @@
   --color-charcoal: #171a2b; /* text and dark contrast */
   --color-sand: #c9d3e3; /* cool mist: sparing highlights, borders */
   --color-accent: #ff6b5a; /* coral: Book Now, offers (dark text) */
+  --color-danger: #b42318; /* form errors only (AA on white and paper) */
 
   --font-plex: 'IBM Plex Sans Arabic', system-ui, sans-serif;
   --font-kufi: 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', sans-serif;

@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { contact, hasPlaceholders } from '../config/contact'
 import { getDestination } from '../data/destinations'
 import { DemoTag, Logo, Ltr } from './ui'
 import { siteNav } from './siteNav'
@@ -49,11 +50,14 @@ export default function SiteFooter() {
           <div className="col-span-2 lg:col-span-1">
             <h2 className="mb-3 font-kufi text-lg font-bold">تواصل معانا</h2>
             <address className="grid justify-items-start leading-10 text-paper/85 not-italic">
-              <span>١٢ شارع النيل، الزمالك، القاهرة</span>
-              <Ltr>hello@dreamway.example</Ltr>
-              <Ltr>+20 2 0000 0000</Ltr>
+              <span>{contact.address.value}</span>
+              <Ltr>{contact.email.value}</Ltr>
+              <Ltr>{contact.phone.value}</Ltr>
             </address>
-            <DemoTag className="mt-2 text-sky">بيانات تجريبية</DemoTag>
+            {hasPlaceholders(contact.address, contact.email, contact.phone) && <DemoTag className="mt-2 text-sky">بيانات تجريبية</DemoTag>}
+            <Link to="/contact" viewTransition className="mt-4 flex min-h-10 w-fit items-center gap-2 font-kufi font-bold text-paper hover:text-sky hover:underline">
+              كل طرق التواصل ونموذج الاستفسار
+            </Link>
           </div>
         </div>
         <p className="mx-auto mt-9 max-w-7xl border-t border-paper/20 pt-5 text-sm text-paper/75">نسخة تجريبية للمراجعة. كل الوجهات والرحلات والباقات المعروضة توضيحية.</p>
