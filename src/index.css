@@ -480,3 +480,18 @@
   to { clip-path: circle(150vmax at var(--ox) var(--oy)); }
 }
 .menu-circle { animation: menu-circle 650ms var(--ease-inout) both; }
+
+.scene-control {
+  @apply grid size-10 cursor-pointer place-items-center rounded-full border border-paper/45 bg-charcoal/25 transition hover:border-sky hover:bg-sky hover:text-ocean-deep active:scale-95;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flight-sketch {
+    animation: paper-flight 4s ease-in-out infinite alternate;
+    transform-origin: 44px 32px;
+  }
+}
+
+@keyframes paper-flight {
+  to { transform: translate(-5px, -6px) rotate(7deg); }
+}

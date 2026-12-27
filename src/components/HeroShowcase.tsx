@@ -1,9 +1,10 @@
+import PaperEdge from './PaperEdge'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { heroSlides } from '../data/heroShowcase'
 import { packageDestinations } from '../data/packages'
 import { prefersReducedMotion } from '../motion/motion'
-import { Arrow, HeroLines, delay } from './ui'
+import { Arrow, Chevron, HeroLines, delay } from './ui'
 
 /**
  * Full-screen cinematic hero (mobile-first). Layout follows the approved reference:
@@ -113,11 +114,7 @@ export default function HeroShowcase() {
       ref={rootRef}
       aria-labelledby="hero-title"
       aria-roledescription="عرض متحرك"
-      onPointerEnter={(e) => e.pointerType === 'mouse' && setHovering(true)}
-      onPointerLeave={() => setHovering(false)}
-      onFocus={(e) => e.target.matches(':focus-visible') && setFocusInside(true)}
-      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setFocusInside(false)}
-      className="relative isolate -mt-[74px] flex min-h-[100svh] flex-col overflow-hidden bg-charcoal pt-[74px] text-paper [--focus:#F8F8F5] md:-mt-[86px] md:pt-[86px]"
+      className="relative isolate -mt-[74px] flex min-h-[100svh] flex-col overflow-hidden bg-charcoal pt-[74px] pb-[clamp(1.75rem,3.5vw,3.75rem)] text-paper [--focus:#F8F8F5] md:-mt-[86px] md:pt-[86px]"
     >
       {/* ── Scene ── */}
       <div className="absolute inset-0 -z-10 scale-[1.06]" data-parallax="0.05" aria-hidden="true">
@@ -154,15 +151,26 @@ export default function HeroShowcase() {
         })}
       </div>
       {/* Deep blue-teal grade like the reference, darker at top and bottom for legibility. */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ocean-deep/70 mix-blend-multiply" />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-charcoal/85 via-charcoal/40 to-charcoal/90" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ocean-deep/40 mix-blend-multiply" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-charcoal/85 via-charcoal/25 to-charcoal/90" />
 
       {/* ── Headline ── */}
       <div className="flex flex-1 flex-col items-center justify-center px-5 py-6 text-center sm:py-10 lg:py-4 max-lg:[@media(max-height:700px)]:py-2">
         <h1
           id="hero-title"
-          className="mx-auto max-w-4xl font-['Amiri',serif] text-[clamp(2.6rem,min(11vw,7.5svh),5.5rem)] leading-[1.25] font-bold [text-shadow:0_4px_36px_rgba(0,0,0,0.4)] max-lg:[@media(max-height:700px)]:text-[2.2rem]"
+          className="relative mx-auto max-w-4xl font-['Amiri',serif] text-[clamp(2.6rem,min(11vw,7.5svh),5.5rem)] leading-[1.25] font-bold [text-shadow:0_4px_36px_rgba(0,0,0,0.4)] max-lg:[@media(max-height:700px)]:text-[2.2rem]"
         >
+          <svg aria-hidden="true" viewBox="0 0 250 124" className="pointer-events-none absolute top-[4%] right-[104%] w-[min(20vw,16rem)] overflow-visible max-sm:hidden" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M245 85C173 144 88 106 114 65C138 27 183 83 125 86Q84 88 49 42" stroke="currentColor" strokeWidth="2" strokeDasharray="5 8" />
+            <g className="flight-sketch" stroke="currentColor" strokeWidth="2">
+              <path d="M3 5 69 19 44 32 37 51Z" fill="var(--color-sky)" />
+              <path d="M3 5 44 32 37 51 33 31Z" fill="var(--color-ocean)" />
+              <path d="M3 5 33 31 37 51Z" fill="currentColor" />
+            </g>
+          </svg>
+          <svg aria-hidden="true" viewBox="0 0 60 56" className="absolute top-[6%] left-[102%] w-[16%] text-sky" stroke="currentColor" strokeWidth="5" strokeLinecap="round" fill="none">
+            <path d="M6 24Q9 12 16 4M18 32l23-18M26 44l26-3" />
+          </svg>
           <HeroLines
             lines={[
               'اكتشف العالم',
@@ -181,7 +189,12 @@ export default function HeroShowcase() {
       <div className="mt-auto grid gap-5 pt-8 pb-6 [@media(max-height:700px)]:gap-3 [@media(max-height:700px)]:pt-4 [@media(max-height:700px)]:pb-4 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,24rem)] lg:items-center lg:gap-14 lg:pe-12 lg:pb-10 xl:pe-20">
         {/* Cards row: bleeds off the start edge; the active card is largest and captioned. */}
         <div className="hero-in min-w-0" style={delay(620)}>
-          <ul role="group" aria-label="اختار وجهة" className="flex items-end justify-end gap-2.5 pe-5 sm:gap-3 lg:pe-0">
+          <ul
+                onPointerEnter={(e) => e.pointerType === 'mouse' && setHovering(true)}
+                onPointerLeave={() => setHovering(false)}
+                onFocus={(e) => e.target.matches(':focus-visible') && setFocusInside(true)}
+                onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setFocusInside(false)}
+                role="group" aria-label="اختار وجهة" className="flex items-end justify-end gap-2.5 pe-5 sm:gap-3 lg:pe-0">
             {heroSlides.map((s, i) => {
               const isActive = i === active
               return (
@@ -197,7 +210,7 @@ export default function HeroShowcase() {
                     onClick={() => select(i)}
                     onPointerEnter={() => preload(i)}
                     onFocus={() => preload(i)}
-                    className={`press group block w-full overflow-hidden rounded-[1.25rem] ring-2 transition-[height,box-shadow] duration-500 ease-[var(--ease-out)] ${
+                    className={`press group relative block w-full overflow-hidden rounded-[1.25rem] ring-2 transition-[height,box-shadow] duration-500 ease-[var(--ease-out)] ${
                       isActive ? 'h-32 ring-paper sm:h-44 lg:h-48 [@media(max-height:700px)]:h-24' : 'h-40 ring-paper/25 hover:ring-paper/60 sm:h-56 lg:h-60 [@media(max-height:700px)]:h-28'
                     }`}
                   >
@@ -208,6 +221,9 @@ export default function HeroShowcase() {
                       decoding="async"
                       className="h-full w-full object-cover transition-[scale] duration-700 ease-[var(--ease-out)] group-hover:scale-[1.08]"
                     />
+                    {!isActive && (
+                      <span aria-hidden="true" className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/90 to-transparent px-2 pt-10 pb-3 text-sm font-bold opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 max-sm:hidden">{s.name}</span>
+                    )}
                   </button>
                   {isActive && (
                     <div key={`cap-${active}`} className="mt-3 pe-1" style={{ animation: 'rise 600ms var(--ease-out) both' }}>
@@ -228,8 +244,19 @@ export default function HeroShowcase() {
             })}
           </ul>
           {/* Slider progress */}
-          <div className="me-5 ms-auto mt-4 flex w-fit items-center gap-3 [@media(max-height:700px)]:mt-2 lg:me-[18%]">
-            <div aria-hidden="true" className="relative h-1 w-32 overflow-hidden rounded-full bg-paper/25 sm:w-40">
+          <div className="me-5 ms-auto flex w-fit items-center gap-2 lg:me-0">
+            <button type="button" className="scene-control" aria-label="الوجهة السابقة" onClick={() => select((active + count - 1) % count)}>
+              <Chevron className="size-5 rotate-180" />
+            </button>
+            <button type="button" className="scene-control" aria-label={playing ? 'إيقاف العرض التلقائي' : 'تشغيل العرض التلقائي'} onClick={() => setPlaying(!playing)}>
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4" fill="currentColor">
+                <path d={playing ? 'M5 3h5v18H5zM14 3h5v18h-5z' : 'M6 2v20l15-10z'} />
+              </svg>
+            </button>
+            <button type="button" className="scene-control" aria-label="الوجهة التالية" onClick={() => select((active + 1) % count)}>
+              <Chevron className="size-5" />
+            </button>
+            <div aria-hidden="true" className="relative ms-2 h-1 w-24 overflow-hidden rounded-full bg-paper/25 sm:w-40">
               <span
                 className="absolute inset-y-0 start-0 w-1/5 overflow-hidden rounded-full bg-paper/45 transition-transform duration-500 ease-[var(--ease-out)]"
                 style={{ transform: `translateX(calc(${active} * var(--fwd) * 100%))` }}
@@ -275,6 +302,7 @@ export default function HeroShowcase() {
           <p className="text-xs text-paper/60 lg:mt-3">صور توضيحية</p>
         </div>
       </div>
+      <PaperEdge hero />
     </section>
   )
 }

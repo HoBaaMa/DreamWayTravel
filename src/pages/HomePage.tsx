@@ -1,3 +1,5 @@
+import MoodIcon from '../components/MoodIcon'
+import PaperEdge from '../components/PaperEdge'
 import TripPreview from '../components/TripPreview'
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link, useViewTransitionState } from 'react-router'
@@ -107,8 +109,9 @@ export default function HomePage() {
                       <span className="block font-kufi text-xl leading-[1.4] font-bold md:text-2xl">{f.word}</span>
                       {active && <span className="animate-fade mt-2 hidden max-w-sm text-sm leading-[1.7] text-paper/85 md:block">{f.line}</span>}
                     </span>
+                    <MoodIcon id={f.id} />
                     {active && (
-                      <span aria-hidden="true" className="absolute start-4 top-4 grid h-8 w-8 place-items-center rounded-full bg-ocean text-paper">
+                      <span aria-hidden="true" className="absolute end-4 top-4 grid h-8 w-8 place-items-center rounded-full bg-ocean text-paper">
                         <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={3}>
                           <path d="M5 12.5l4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
@@ -149,10 +152,10 @@ export default function HomePage() {
                   {activeFeel.dests.map((id) => {
                     const d = byId(id)
                     return (
-                      <li key={id}>
-                        <img src={d.img} alt={d.alt} loading="lazy" decoding="async" className="aspect-[3/4] w-full rounded-2xl object-cover" />
+                      <li key={id} className="group relative">
+                        <img src={d.img} alt={d.alt} loading="lazy" decoding="async" className="aspect-[3/4] w-full rounded-2xl object-cover transition-transform group-hover:-translate-y-1" />
                         <p className="mt-3 font-kufi text-base leading-[1.5] font-bold md:text-lg">
-                          <Link to={`/destinations/${d.id}`} viewTransition className="underline-offset-4 hover:text-ocean hover:underline">
+                          <Link to={`/destinations/${d.id}`} viewTransition className="underline-offset-4 after:absolute after:inset-0 group-hover:text-ocean group-hover:underline">
                             {d.name}
                           </Link>
                         </p>
@@ -168,7 +171,9 @@ export default function HomePage() {
         </section>
 
         {/* ── 02 Destinations ── */}
-        <section id="destinations" className="rounded-t-[2.5rem] bg-charcoal px-4 py-20 text-paper [--focus:#F4F1EA] md:px-8 md:py-24" aria-labelledby="dest-title">
+        <section id="destinations" className="relative bg-charcoal px-4 py-20 text-paper [--focus:#F4F1EA] md:px-8 md:py-24" aria-labelledby="dest-title">
+          <PaperEdge top />
+          <PaperEdge />
           <div className="mx-auto max-w-[88rem]">
             <Eyebrow n="02" light>
               الوجهات
@@ -378,7 +383,9 @@ export default function HomePage() {
         </section>
 
         {/* ── 04 Suggested planning journey ── */}
-        <section id="how" aria-labelledby="how-title" className="relative isolate overflow-hidden bg-ocean px-4 py-12 text-paper [--focus:var(--color-paper)] md:px-8 md:py-20">
+        <section id="how" aria-labelledby="how-title" className="relative isolate overflow-hidden bg-ocean px-4 py-16 text-paper [--focus:var(--color-paper)] md:px-8 md:py-20">
+          <PaperEdge top />
+          <PaperEdge />
           {(() => {
             const steps = [
               { title: 'اختار إحساسك', text: 'نفسك في مغامرة، ولا كام يوم هدوء بعيد عن الزحمة؟', icon: <><circle cx="12" cy="12" r="10" /><path d="m17 7-3 7-7 3 3-7z" /></> },
