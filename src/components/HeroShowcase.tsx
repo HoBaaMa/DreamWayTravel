@@ -96,11 +96,21 @@ export default function HeroShowcase() {
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-charcoal/85 via-charcoal/40 to-charcoal/90" />
 
       {/* ── Headline ── */}
-      <div className="px-5 pt-8 text-center sm:pt-14 lg:pt-12 [@media(max-height:700px)]:pt-4">
-        <h1 id="hero-title" className="mx-auto max-w-3xl font-kufi text-[clamp(2.1rem,7.5vw,3.4rem)] leading-[1.4] font-bold [@media(max-height:700px)]:text-[1.75rem] [text-shadow:0_2px_30px_rgba(0,0,0,0.35)]">
-          <HeroLines lines={['اكتشف العالم', <span className="font-medium text-sky">بلا حدود</span>]} start={200} step={150} />
+      <div className="flex flex-1 flex-col items-center justify-center px-5 py-6 text-center sm:py-10 lg:py-4 max-lg:[@media(max-height:700px)]:py-2">
+        <h1
+          id="hero-title"
+          className="mx-auto max-w-4xl font-['Amiri',serif] text-[clamp(2.6rem,min(11vw,7.5svh),5.5rem)] leading-[1.25] font-bold [text-shadow:0_4px_36px_rgba(0,0,0,0.4)] max-lg:[@media(max-height:700px)]:text-[2.2rem]"
+        >
+          <HeroLines
+            lines={[
+              'اكتشف العالم',
+              <span className="block font-['Amiri',serif] text-[1.12em] leading-[1.3] font-bold text-sky italic">بلا حــدود</span>,
+            ]}
+            start={200}
+            step={150}
+          />
         </h1>
-        <p className="hero-in mx-auto mt-4 max-w-md text-[15px] [@media(max-height:700px)]:mt-2 [@media(max-height:700px)]:text-sm leading-[1.8] text-paper/85 sm:text-base" style={delay(480)}>
+        <p className="hero-in mx-auto mt-5 max-w-lg text-base leading-[1.8] text-paper/85 sm:text-lg [@media(max-height:700px)]:mt-2 [@media(max-height:700px)]:text-sm" style={delay(480)}>
           وجهات مختارة بعناية ورحلات بتفاصيل واضحة، كلها في مكان واحد.
         </p>
       </div>
