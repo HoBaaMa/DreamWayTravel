@@ -256,25 +256,36 @@
   opacity: 1;
   transform: none;
 }
-.reveal .route-dot {
-  transform: scale(0);
-  transition: transform 420ms var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 160ms + 100ms);
+/* Framed postcards scale with the trip card, not the viewport. */
+.route-scene {
+  height: clamp(132px, 44cqw, 330px);
+  border: clamp(4px, .8cqw, 8px) solid white;
+  box-shadow: 0 0 0 1px #171a2b12, 0 8px 20px -14px #171a2b55;
 }
-.reveal .route-link {
-  transform: scaleX(0);
-  transition: transform 520ms var(--ease-inout);
-  transition-delay: calc(var(--i, 0) * 160ms + 180ms);
+.route-photo img {
+  border: clamp(2px, .6cqw, 6px) solid white;
+  border-radius: clamp(6px, 1.4cqw, 14px);
+  rotate: -3deg;
 }
-.reveal.is-visible .route-dot,
-.reveal.is-visible .route-link {
-  transform: none;
+.route-photo:nth-child(even) img { rotate: 3deg; }
+.route-photo:first-child, .route-photo:last-child { top: 8%; }
+.route-photo span {
+  top: 20%;
+  right: -7%;
+  font-size: clamp(10px, 2.9cqw, 16px);
+  padding: .22em .65em;
 }
-.route-link,
+.route-photo:nth-child(odd) span { top: 49%; right: auto; left: -7%; }
+.route-photo:only-child span, .route-photo:last-child:nth-child(odd) span { left: 3%; }
+.route-ink { transition: stroke-dashoffset 2.4s ease-in-out; }
+.route-scene.reveal:not(.is-visible) .route-ink { stroke-dashoffset: 1; }
+.route-symbol { transition: opacity .26s ease .75s; }
+.route-symbol:nth-last-child(2) { transition-delay: 1.15s; }
+.route-symbol:last-child { transition-delay: 1.55s; }
+.route-scene.reveal:not(.is-visible) .route-symbol { opacity: 0; }
 .eyebrow-line {
   transform-origin: right;
 }
-[dir='ltr'] .route-link,
 [dir='ltr'] .eyebrow-line {
   transform-origin: left;
 }
@@ -367,8 +378,6 @@
   .reveal,
   .reveal > *,
   .reveal img,
-  .reveal .route-dot,
-  .reveal .route-link,
   .reveal .eyebrow-line,
   .reveal .eyebrow-dot {
     opacity: 1 !important;

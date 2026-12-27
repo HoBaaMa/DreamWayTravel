@@ -1,3 +1,4 @@
+import RouteLine from '../components/RouteLine'
 import { Link, useParams } from 'react-router'
 import { useCompare } from '../compare/useCompare'
 import CompareTray from '../components/CompareTray'
@@ -5,7 +6,7 @@ import Gallery from '../components/Gallery'
 import InquiryCTA from '../components/InquiryCTA'
 import Itinerary from '../components/Itinerary'
 import PackageCard from '../components/PackageCard'
-import { Arrow, CheckIcon, Chevron, CrossIcon, DemoNotice, Eyebrow, HeroLines, RouteLine, delay, useDocumentTitle } from '../components/ui'
+import { Arrow, CheckIcon, Chevron, CrossIcon, DemoNotice, Eyebrow, HeroLines, delay, useDocumentTitle } from '../components/ui'
 import { daysLabel, formatPrice, getPackage, nightsLabel, relatedPackages, typeLabel } from '../data/packages'
 import NotFoundPage from './NotFoundPage'
 
@@ -144,7 +145,6 @@ export default function TripDetailPage() {
             <h3 id="facts-title" className="font-kufi text-xl font-bold">
               معلومات مهمة
             </h3>
-            <RouteLine stops={pkg.route} className="mt-6 text-charcoal" />
             <dl className="mt-6 divide-y divide-charcoal/10 border-t border-charcoal/10">
               {facts.map(([k, v]) => (
                 <div key={k} className="grid grid-cols-[7rem_1fr] gap-3 py-3 text-sm">
@@ -169,6 +169,7 @@ export default function TripDetailPage() {
           </h2>
           <p className="mt-3 text-charcoal/70">برنامج مقترح لأغراض العرض، قابل للتعديل.</p>
           <div className="mt-6">
+            <RouteLine stops={pkg.route} className="mb-4" />
             <Itinerary days={pkg.itinerary} idPrefix={pkg.slug} />
           </div>
         </div>

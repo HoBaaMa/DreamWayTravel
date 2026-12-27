@@ -63,26 +63,6 @@ export function Eyebrow({ n, children, light = false }: { n?: string; children: 
   )
 }
 
-/** Route diagram. Draws itself stop by stop when it scrolls into view. */
-export function RouteLine({ stops, className = '' }: { stops: string[]; className?: string }) {
-  return (
-    <ol data-reveal="route" className={`flex items-start ${className}`} aria-label={`المسار: ${stops.join('، ثم ')}`}>
-      {stops.map((r, i) => (
-        <li key={r} className="relative flex-1 text-center text-xs font-medium">
-          {i < stops.length - 1 && (
-            <span aria-hidden="true" className="route-link absolute start-1/2 top-[7px] w-full border-t-2 border-dashed border-current/30" />
-          )}
-          <span
-            aria-hidden="true"
-            className={`route-dot relative mx-auto block h-4 w-4 rounded-full border-2 border-current ${i === 0 ? 'bg-sand' : 'bg-white'}`}
-          />
-          <span className="mt-2 block">{r}</span>
-        </li>
-      ))}
-    </ol>
-  )
-}
-
 /** Splits a headline into masked lines that rise in sequence. `lines` are rendered as blocks. */
 export function HeroLines({ lines, start = 120, step = 130 }: { lines: ReactNode[]; start?: number; step?: number }) {
   return (

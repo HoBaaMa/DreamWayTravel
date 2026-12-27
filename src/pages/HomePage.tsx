@@ -1,3 +1,4 @@
+import RouteLine from '../components/RouteLine'
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link, useViewTransitionState } from 'react-router'
 import { useCompare } from '../compare/useCompare'
@@ -5,7 +6,7 @@ import ComparePanel from '../components/ComparePanel'
 import ClosingCard from '../components/ClosingCard'
 import HeroShowcase from '../components/HeroShowcase'
 import { PRIMARY_CTA as CTA } from '../components/siteNav'
-import { Arrow, DemoNotice, DemoTag, Eyebrow, RouteLine, useDocumentTitle } from '../components/ui'
+import { Arrow, DemoNotice, DemoTag, Eyebrow, useDocumentTitle } from '../components/ui'
 import { tiltHandlers } from '../motion/motion'
 import { byId, destinations, feels, type FeelId, type Scope } from '../data/landing'
 import { daysLabel, featuredPackages, formatPrice, typeLabel, type TravelPackage } from '../data/packages'
@@ -476,7 +477,7 @@ function TripCard({
           </p>
         </div>
 
-        <RouteLine stops={t.route} className="mt-5 text-charcoal" />
+        <RouteLine key={String(expanded)} stops={t.route} className="mt-5" />
 
         <dl className="mt-6 space-y-2.5 border-t border-charcoal/10 pt-5 text-sm">
           {[
