@@ -5,7 +5,6 @@ import { useCompare } from '../compare/useCompare'
 import ComparePanel from '../components/ComparePanel'
 import ClosingCard from '../components/ClosingCard'
 import HeroShowcase from '../components/HeroShowcase'
-import { PRIMARY_CTA as CTA } from '../components/siteNav'
 import { Arrow, DemoNotice, DemoTag, Eyebrow, useDocumentTitle } from '../components/ui'
 import { tiltHandlers } from '../motion/motion'
 import { byId, destinations, feels, type FeelId, type Scope } from '../data/landing'
@@ -14,7 +13,6 @@ import { daysLabel, featuredPackages, formatPrice, typeLabel, type TravelPackage
 // DreamWay Travel landing page — "Route Lines" direction with the approved brand palette.
 // Radii: cards rounded-3xl · controls rounded-xl · chips rounded-full.
 
-const PRIMARY_CTA = CTA.label
 const scopeLabel: Record<Scope, string> = { in: 'داخل مصر', out: 'خارج مصر' }
 
 export default function HomePage() {
@@ -423,17 +421,13 @@ export default function HomePage() {
 
         <ClosingCard />
       {/* ── One-hand mobile action ── */}
-      <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-charcoal/10 bg-paper/95 p-3 backdrop-blur md:hidden">
-        <a href="#feel" className="press flex min-h-13 flex-1 items-center justify-center gap-2 rounded-xl bg-ocean font-kufi text-base font-bold text-paper">
-          {PRIMARY_CTA}
-          <Arrow />
-        </a>
-        {compare.length > 0 && (
-          <a href="#compare" className="press animate-fade flex min-h-13 items-center rounded-xl border-2 border-ocean px-4 font-kufi text-sm font-bold text-ocean">
+      {compare.length > 0 && (
+        <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-charcoal/10 bg-paper/95 p-3 backdrop-blur md:hidden">
+          <a href="#compare" className="press animate-fade flex min-h-13 flex-1 items-center justify-center rounded-xl border-2 border-ocean px-4 font-kufi text-sm font-bold text-ocean">
             المقارنة ({compare.length})
           </a>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   )
 }
