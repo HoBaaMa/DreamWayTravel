@@ -13,10 +13,8 @@ export default function SiteHeader() {
   const menuButton = useRef<HTMLButtonElement>(null)
   const isHome = pathname === '/'
   const loading = useNavigation().state === 'loading'
-  // Transparent over the home page's dark hero: switch to light text until the background appears.
-  const onDark = isHome && !scrolled
-  // The About page also opens on a dark hero, so its logo goes white until the header background appears.
-  const logoOnDark = (isHome || pathname === '/about') && !scrolled
+  // Transparent over the dark heroes (home and About): switch to light text until the background appears.
+  const onDark = (isHome || pathname === '/about') && !scrolled
 
   // Close the menu on route change.
   useEffect(() => setMenuOpen(false), [pathname])
@@ -88,7 +86,7 @@ export default function SiteHeader() {
           className="inline-flex min-h-11 shrink-0 items-center rounded-lg"
           aria-label="DreamWay Travel — الرئيسية"
         >
-          <Logo className={`h-11 transition-[filter] duration-300 md:h-14 ${logoOnDark ? 'brightness-0 invert' : ''}`} />
+          <Logo className={`h-11 transition-[filter] duration-300 md:h-14 ${onDark ? 'brightness-0 invert' : ''}`} />
         </Link>
         <nav aria-label="التنقل الرئيسي" className="hidden items-center gap-5 text-sm lg:flex xl:gap-6">
           {siteNav.map((item) => {
