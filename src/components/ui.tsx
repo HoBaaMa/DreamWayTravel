@@ -147,8 +147,22 @@ export function FilterIcon({ className = 'h-5 w-5' }: { className?: string }) {
   )
 }
 
-export function useDocumentTitle(title: string) {
+// Defaults captured from the static document shell (index.html / site.json) the first time a page sets metadata.
+let defaultMeta: { description: string } | null = null
+const metaTag = (selector: string) => document.head.querySelector<HTMLMetaElement>(selector)
+
+/**
+ * Sets the page title and, optionally, a page-specific description (meta description and og tags).
+ * Pages without a description restore the site default, so metadata never leaks between routes.
+ */
+export function useDocumentTitle(title: string, description?: string) {
   useEffect(() => {
-    document.title = title ? `${title} | DreamWay Travel` : 'DreamWay Travel | اكتشف رحلتك القادمة'
-  }, [title])
+    const fullTitle = title ? `${title} | DreamWay Travel` : 'DreamWay Travel | اكتشف رحلتك القادمة'
+    defaultMeta ??= { description: metaTag('meta[name="description"]')?.content ?? '' }
+    const desc = description || defaultMeta.description
+    document.title = fullTitle
+    metaTag('meta[name="description"]')?.setAttribute('content', desc)
+    metaTag('meta[property="og:description"]')?.setAttribute('content', desc)
+    metaTag('meta[property="og:title"]')?.setAttribute('content', fullTitle)
+  }, [title, description])
 }

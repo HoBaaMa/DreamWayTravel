@@ -1,11 +1,11 @@
 import { Link } from 'react-router'
-import { packageDestinations } from '../data/packages'
+import { getDestination } from '../data/destinations'
 import { DemoTag, Logo, Ltr } from './ui'
 import { siteNav } from './siteNav'
 
-const destinations = packageDestinations.slice(0, 4).map(({ id, name }) => ({
-  to: `/trips?dest=${id}`,
-  label: name,
+const destinations = ['siwa', 'dahab', 'sharm-el-sheikh', 'luxor'].map((slug) => ({
+  to: `/destinations/${slug}`,
+  label: getDestination(slug)!.name,
 }))
 
 function FooterLandscape() {

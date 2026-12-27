@@ -41,7 +41,7 @@ export default function SiteHeader() {
       (entries) => entries.forEach((e) => e.isIntersecting && setActiveSection(e.target.id)),
       { rootMargin: '-45% 0px -50% 0px' },
     )
-    ;['feel', 'destinations', 'trips', 'how'].forEach((id) => {
+    ;['feel', 'trips', 'how'].forEach((id) => {
       const el = document.getElementById(id)
       if (el) io.observe(el)
     })

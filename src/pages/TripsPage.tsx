@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { useSearchParams } from 'react-router'
 import CompareTray, { trapFocus } from '../components/CompareTray'
+import { ActiveFilters, ChoiceChip, EmptyResults, SearchField, useFilterParams } from '../components/filters'
 import PackageCard from '../components/PackageCard'
-import { Arrow, CrossIcon, DemoNotice, Eyebrow, FilterIcon, HeroLines, SearchIcon, delay, useDocumentTitle } from '../components/ui'
+import { Arrow, CrossIcon, DemoNotice, Eyebrow, FilterIcon, HeroLines, delay, useDocumentTitle } from '../components/ui'
 import {
   durationBuckets,
   normalizeArabic,
@@ -23,7 +23,8 @@ const sorts = [
   { id: 'days-desc', label: 'المدة: الأطول أولًا' },
 ] as const
 
-type FilterKey = 'q' | 'dest' | 'type' | 'dur' | 'price'
+const filterKeys = ['q', 'dest', 'type', 'dur', 'price'] as const
+type FilterKey = (typeof filterKeys)[number]
 
 const sorters: Record<string, (a: TravelPackage, b: TravelPackage) => number> = {
   recommended: (a, b) => Number(!!b.featured) - Number(!!a.featured) || packages.indexOf(a) - packages.indexOf(b),
@@ -35,39 +36,12 @@ const sorters: Record<string, (a: TravelPackage, b: TravelPackage) => number> = 
 
 export default function TripsPage() {
   useDocumentTitle('الرحلات والباقات')
-  const [params, setParams] = useSearchParams()
+  const { params, values: f, set: setParam, reset: resetFilters } = useFilterParams(filterKeys, ['sort'])
   const [sheetOpen, setSheetOpen] = useState(false)
   const closeSheet = useCallback(() => setSheetOpen(false), [])
 
-  // Filters live in the URL so results are shareable and survive back/forward navigation.
-  const f = {
-    q: params.get('q') ?? '',
-    dest: params.get('dest') ?? '',
-    type: params.get('type') ?? '',
-    dur: params.get('dur') ?? '',
-    price: params.get('price') ?? '',
-  }
   const sort = sorts.some((s) => s.id === params.get('sort')) ? params.get('sort')! : 'recommended'
-
-  const set = (key: FilterKey | 'sort', value: string) =>
-    setParams(
-      (prev) => {
-        const next = new URLSearchParams(prev)
-        if (value && !(key === 'sort' && value === 'recommended')) next.set(key, value)
-        else next.delete(key)
-        return next
-      },
-      { replace: true, preventScrollReset: true },
-    )
-  const resetFilters = () =>
-    setParams(
-      (prev) => {
-        const next = new URLSearchParams()
-        if (prev.get('sort')) next.set('sort', prev.get('sort')!)
-        return next
-      },
-      { replace: true, preventScrollReset: true },
-    )
+  const set = (key: FilterKey | 'sort', value: string) => setParam(key, key === 'sort' && value === 'recommended' ? '' : value)
 
   const results = useMemo(() => {
     const q = normalizeArabic(f.q)
@@ -85,7 +59,7 @@ export default function TripsPage() {
       .sort(sorters[sort])
   }, [f.q, f.dest, f.type, f.dur, f.price, sort])
 
-  const chips: { key: FilterKey; label: string }[] = [
+  const chips = [
     f.q && { key: 'q' as const, label: `بحث: ${f.q}` },
     f.dest && { key: 'dest' as const, label: packageDestinations.find((d) => d.id === f.dest)?.name ?? f.dest },
     f.type && tripTypes.some((t) => t.id === f.type) && { key: 'type' as const, label: typeLabel(f.type as TravelPackage['type']) },
@@ -146,17 +120,7 @@ export default function TripsPage() {
           </h2>
           <div className="rounded-3xl border border-charcoal/8 bg-white p-4 shadow-[0_16px_40px_-32px_rgba(32,41,44,0.5)] md:p-6">
             <div className="flex flex-col gap-3 md:flex-row">
-              <label className="group/search relative flex-1">
-                <span className="sr-only">ابحث باسم الباقة أو الوجهة</span>
-                <SearchIcon className="pointer-events-none absolute start-4 top-1/2 h-5 w-5 -translate-y-1/2 text-charcoal/50 transition-[color,scale] duration-[var(--dur-micro)] group-focus-within/search:scale-110 group-focus-within/search:text-ocean" />
-                <input
-                  type="search"
-                  value={f.q}
-                  onChange={(e) => set('q', e.target.value)}
-                  placeholder="ابحث باسم الباقة أو الوجهة، مثلًا: سيوة"
-                  className="min-h-12 w-full rounded-xl border-2 border-charcoal/12 bg-paper ps-12 pe-4 text-base transition-[border-color,box-shadow] duration-[var(--dur-micro)] placeholder:text-charcoal/50 focus:border-ocean focus:shadow-[0_0_0_4px_rgba(40,118,156,0.15)] focus:outline-none"
-                />
-              </label>
+              <SearchField label="ابحث باسم الباقة أو الوجهة" value={f.q} onChange={(v) => set('q', v)} placeholder="ابحث باسم الباقة أو الوجهة، مثلًا: سيوة" />
               <div className="flex gap-3">
                 <button
                   type="button"
@@ -182,32 +146,7 @@ export default function TripsPage() {
             </div>
           </div>
 
-          {/* Active filters + count */}
-          <div className="mt-6 flex flex-wrap items-center gap-2">
-            <p className="me-2 font-kufi text-base font-bold" aria-live="polite" aria-atomic="true">
-              {packagesLabel(results.length)}
-              {chips.length > 0 && <span className="font-plex text-sm font-normal text-charcoal/65"> مطابقة للتصفية</span>}
-            </p>
-            {chips.map((c) => (
-              <button
-                key={c.key}
-                type="button"
-                onClick={() => set(c.key, '')}
-                className="press animate-pop inline-flex min-h-10 items-center gap-2 rounded-full bg-sky/30 ps-4 pe-2 text-sm font-medium hover:bg-sky/50"
-              >
-                {c.label}
-                <span className="grid h-6 w-6 place-items-center rounded-full bg-paper">
-                  <CrossIcon className="h-3.5 w-3.5" />
-                </span>
-                <span className="sr-only">إزالة الفلتر</span>
-              </button>
-            ))}
-            {chips.length > 0 && (
-              <button type="button" onClick={resetFilters} className="press min-h-10 rounded-xl px-3 font-kufi text-sm font-bold text-ocean underline-offset-4 hover:underline">
-                مسح كل الفلاتر
-              </button>
-            )}
-          </div>
+          <ActiveFilters summary={packagesLabel(results.length)} chips={chips} onRemove={(k) => set(k as FilterKey, '')} onReset={resetFilters} />
 
           {results.length > 0 ? (
             <ul key={`${f.q}|${f.dest}|${f.type}|${f.dur}|${f.price}|${sort}`} className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -218,13 +157,7 @@ export default function TripsPage() {
               ))}
             </ul>
           ) : (
-            <div className="animate-rise mt-6 rounded-3xl border-2 border-dashed border-charcoal/15 px-6 py-16 text-center">
-              <p className="font-kufi text-2xl font-bold">مفيش باقات بالاختيارات دي</p>
-              <p className="mx-auto mt-3 max-w-md leading-[1.8] text-charcoal/70">جرّب تشيل فلتر أو اتنين، أو ابحث باسم وجهة تانية.</p>
-              <button type="button" onClick={resetFilters} className="press mt-6 inline-flex min-h-12 items-center rounded-xl bg-ocean px-6 font-kufi text-sm font-bold text-paper hover:bg-ocean-deep">
-                مسح كل الفلاتر
-              </button>
-            </div>
+            <EmptyResults title="مفيش باقات بالاختيارات دي" text="جرّب تشيل فلتر أو اتنين، أو ابحث باسم وجهة تانية." onReset={resetFilters} />
           )}
         </div>
       </section>
@@ -280,17 +213,9 @@ function FilterFields({ f, set }: { f: Filters; set: Setter }) {
         <legend className="mb-2 text-xs font-medium text-charcoal/70">نوع الرحلة</legend>
         <div className="flex flex-wrap gap-2">
           {[{ id: '', label: 'الكل' }, ...tripTypes].map((t) => (
-            <button
-              key={t.id || 'all'}
-              type="button"
-              aria-pressed={f.type === t.id}
-              onClick={() => set('type', t.id)}
-              className={`press min-h-11 rounded-full border-2 px-4 font-kufi text-sm font-bold ${
-                f.type === t.id ? 'border-ocean bg-ocean text-paper' : 'border-charcoal/12 hover:border-ocean/50'
-              }`}
-            >
+            <ChoiceChip key={t.id || 'all'} pressed={f.type === t.id} onClick={() => set('type', t.id)}>
               {t.label}
-            </button>
+            </ChoiceChip>
           ))}
         </div>
       </fieldset>

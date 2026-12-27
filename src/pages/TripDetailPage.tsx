@@ -6,20 +6,23 @@ import Gallery from '../components/Gallery'
 import InquiryCTA from '../components/InquiryCTA'
 import Itinerary from '../components/Itinerary'
 import PackageCard from '../components/PackageCard'
-import { Arrow, CheckIcon, Chevron, CrossIcon, DemoNotice, Eyebrow, HeroLines, delay, useDocumentTitle } from '../components/ui'
+import Breadcrumbs from '../components/Breadcrumbs'
+import { Arrow, CheckIcon, CrossIcon, DemoNotice, Eyebrow, HeroLines, delay, useDocumentTitle } from '../components/ui'
+import { destinationsForPackage } from '../data/destinations'
 import { daysLabel, formatPrice, getPackage, nightsLabel, relatedPackages, typeLabel } from '../data/packages'
 import NotFoundPage from './NotFoundPage'
 
 export default function TripDetailPage() {
   const { slug } = useParams()
   const pkg = getPackage(slug)
-  useDocumentTitle(pkg ? pkg.title : 'الباقة غير موجودة')
+  useDocumentTitle(pkg ? pkg.title : 'الباقة غير موجودة', pkg?.summary)
   const { has, toggle, isFull } = useCompare()
   if (!pkg) return <NotFoundPage message="الباقة اللي بتدوّر عليها مش موجودة أو اتشالت." />
 
   const picked = has(pkg.slug)
   const hero = pkg.images[0]
   const related = relatedPackages(pkg)
+  const places = destinationsForPackage(pkg)
   const facts = [
     ['الوجهة', `${pkg.destination.name} · ${pkg.destination.country}`],
     ['المدة', `${daysLabel(pkg.days)} · ${nightsLabel(pkg.nights)}`],
@@ -32,32 +35,7 @@ export default function TripDetailPage() {
 
   return (
     <div className="pb-28">
-      {/* ── Breadcrumbs ── */}
-      <nav aria-label="مسار التنقل" className="px-4 pt-3 md:px-8 md:pt-6">
-        <ol className="mx-auto flex max-w-[88rem] flex-wrap items-center gap-1.5 text-sm text-charcoal/70">
-          <li>
-            <Link to="/" viewTransition className="inline-flex min-h-11 items-center hover:text-ocean">
-              الرئيسية
-            </Link>
-          </li>
-          <li aria-hidden="true">
-            <Chevron className="h-3.5 w-3.5" />
-          </li>
-          <li>
-            <Link to="/trips" viewTransition className="inline-flex min-h-11 items-center hover:text-ocean">
-              الرحلات والباقات
-            </Link>
-          </li>
-          <li aria-hidden="true">
-            <Chevron className="h-3.5 w-3.5" />
-          </li>
-          <li>
-            <span aria-current="page" className="font-medium text-charcoal">
-              {pkg.title}
-            </span>
-          </li>
-        </ol>
-      </nav>
+      <Breadcrumbs items={[{ to: '/', label: 'الرئيسية' }, { to: '/trips', label: 'الرحلات والباقات' }, { label: pkg.title }]} />
 
       {/* ── Hero ── */}
       <section className="px-4 pt-4 pb-14 md:px-8" aria-labelledby="trip-title">
@@ -153,6 +131,17 @@ export default function TripDetailPage() {
                 </div>
               ))}
             </dl>
+            {places.length > 0 && (
+              <p className="mt-4 flex flex-wrap items-center gap-x-3 text-sm">
+                <span className="text-charcoal/65">اتعرّف على الوجهة:</span>
+                {places.map((d) => (
+                  <Link key={d.slug} to={`/destinations/${d.slug}`} viewTransition className="inline-flex min-h-11 items-center gap-1.5 font-kufi font-bold text-ocean underline-offset-4 hover:underline">
+                    {d.name}
+                    <Arrow />
+                  </Link>
+                ))}
+              </p>
+            )}
             {pkg.destination.scope === 'out' && (
               <p className="mt-4 rounded-xl bg-paper p-3 text-xs leading-[1.8] text-charcoal/75">متطلبات التأشيرة ووثائق السفر بتختلف حسب الجنسية، ولازم تتراجع قبل أي حجز.</p>
             )}

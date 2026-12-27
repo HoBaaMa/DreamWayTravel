@@ -11,12 +11,14 @@ illustrative and clearly labelled as demo content. There is no backend, booking 
 | `/` | Landing page: feeling-first discovery, destinations carousel, featured sample trips, comparison, suggested planning journey |
 | `/trips` | Trips & Packages: search, filters (destination, type, duration, sample price), sorting, comparison tray |
 | `/trips/:slug` | Trip details: overview, day-by-day itinerary, included/excluded, gallery lightbox, related trips, inquiry placeholder |
+| `/destinations` | Destinations: search, direction/feeling/has-packages filters, editorial grid |
+| `/destinations/:slug` | Destination details: overview, highlights, associated packages (derived from package data), same-area destinations |
 | `*` | 404 page |
 
 ## Stack
 
 - React 19, TypeScript, Vite 8
-- React Router (data mode, `src/routes.ts`), trip pages lazy-loaded
+- React Router (data mode, `src/routes.ts`), trip and destination pages lazy-loaded
 - Tailwind CSS v4 (brand tokens in `src/index.css`)
 - Fonts: Noto Kufi Arabic (headings), IBM Plex Sans Arabic (body) via Google Fonts
 - No animation library: the "Route Lines" motion system is CSS plus small hooks in `src/motion/motion.ts`, using the View Transitions API where supported. All motion respects `prefers-reduced-motion`.
@@ -26,8 +28,8 @@ illustrative and clearly labelled as demo content. There is no backend, booking 
 ```
 src/
   components/   layout, header/footer, package card, comparison, gallery, itinerary, inquiry CTA, shared UI
-  pages/        HomePage, TripsPage, TripDetailPage, NotFoundPage
-  data/         packages.ts (sample packages, single source), landing.ts (landing discovery content)
+  pages/        HomePage, TripsPage, TripDetailPage, DestinationsPage, DestinationDetailPage, NotFoundPage
+  data/         packages.ts (sample packages, single source), destinations.ts (destination records, trips derived), landing.ts (landing discovery content)
   compare/      useCompare.ts (shared comparison store, sessionStorage)
   config/       inquiry.ts (inquiry channels; intentionally empty and disabled)
   motion/       motion.ts (scroll reveal, parallax, tilt)

@@ -4,7 +4,7 @@ import HomePage from './pages/HomePage'
 import NotFoundPage from './pages/NotFoundPage'
 import PageLoading from './components/PageLoading'
 
-// Trip pages load on demand so the landing page bundle stays small.
+// Trip and destination pages load on demand so the landing page bundle stays small.
 export const router = createBrowserRouter(
   [
     {
@@ -15,6 +15,8 @@ export const router = createBrowserRouter(
         { index: true, Component: HomePage },
         { path: 'trips', lazy: async () => ({ Component: (await import('./pages/TripsPage')).default }) },
         { path: 'trips/:slug', lazy: async () => ({ Component: (await import('./pages/TripDetailPage')).default }) },
+        { path: 'destinations', lazy: async () => ({ Component: (await import('./pages/DestinationsPage')).default }) },
+        { path: 'destinations/:slug', lazy: async () => ({ Component: (await import('./pages/DestinationDetailPage')).default }) },
         { path: '*', Component: NotFoundPage },
       ],
     },

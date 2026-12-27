@@ -1,4 +1,7 @@
-// Illustrative homepage discovery content (destinations and feelings). Trip packages live in ./packages. Nothing here is a confirmed DreamWay service, trip or fact.
+// Illustrative homepage discovery content (destinations and feelings). Trip packages live in ./packages,
+// destination records in ./destinations. Nothing here is a confirmed DreamWay service, trip or fact.
+import { destinations as allDestinations, tripsFor, type Destination as DestinationRecord } from './destinations'
+
 export type Scope = 'in' | 'out'
 export type FeelId = 'adventure' | 'relax' | 'culture' | 'nature' | 'city'
 
@@ -12,24 +15,26 @@ export type Destination = {
   alt: string
 }
 
-export const destinations: Destination[] = [
-  { id: 'redsea', name: 'البحر الأحمر', region: 'مصر', scope: 'in', character: 'شعاب وغطس وشواطئ', img: '/images/b-reef.webp', alt: 'غطّاس فوق شعاب مرجانية ملوّنة' },
-  { id: 'dahab', name: 'دهب', region: 'جنوب سيناء', scope: 'in', character: 'بحر هادئ وجبال', img: '/images/b-dahab.webp', alt: 'مسافرة تسترخي فوق مياه فيروزية أمام الجبال' },
-  { id: 'siwa', name: 'سيوة', region: 'الصحراء الغربية', scope: 'in', character: 'كثبان وواحة', img: '/images/b-dunes.webp', alt: 'أصدقاء يتزلجون على كثبان رملية' },
-  { id: 'luxor', name: 'الأقصر', region: 'صعيد مصر', scope: 'in', character: 'معابد ووادي النيل', img: '/images/b-luxor.webp', alt: 'مناطيد ملوّنة فوق وادي النيل والمعابد' },
-  { id: 'aswan', name: 'أسوان', region: 'صعيد مصر', scope: 'in', character: 'قرى نوبية والنيل', img: '/images/b-aswan.webp', alt: 'مسافر يمشي بين بيوت نوبية ملوّنة على النيل' },
-  { id: 'cairo', name: 'القاهرة', region: 'مصر', scope: 'in', character: 'القاهرة التاريخية', img: '/images/b-cairo.webp', alt: 'مسافرة في شارع تاريخي بالقاهرة أمام مئذنة' },
-  { id: 'georgia', name: 'جورجيا', region: 'القوقاز', scope: 'out', character: 'جبال ومشي', img: '/images/b-georgia.webp', alt: 'متنزهان على قمة جبلية خضراء' },
-  { id: 'istanbul', name: 'إسطنبول', region: 'تركيا', scope: 'out', character: 'مدينة بين قارتين', img: '/images/b-istanbul.webp', alt: 'مسافرة على عبّارة في البوسفور' },
-  { id: 'lisbon', name: 'لشبونة', region: 'البرتغال', scope: 'out', character: 'تلال وترام وأحياء قديمة', img: '/images/b-city.webp', alt: 'مسافرة تعبر شارعًا بجانب ترام أصفر' },
-]
+// Homepage carousel order. Ids are destination slugs, so cards link to /destinations/:id.
+const homeOrder = ['red-sea', 'dahab', 'siwa', 'luxor', 'aswan', 'cairo', 'georgia', 'istanbul', 'lisbon']
+
+export const destinations: Destination[] = homeOrder.map((slug) => {
+  const d = allDestinations.find((x) => x.slug === slug)!
+  return { id: d.slug, name: d.name, region: d.region, scope: d.scope, character: d.tagline, img: d.images[0].src, alt: d.images[0].alt }
+})
 
 export const byId = (id: string) => destinations.find((d) => d.id === id)!
 
 export const feels: { id: FeelId; word: string; line: string; img: string; dests: string[] }[] = [
-  { id: 'adventure', word: 'مغامرة', line: 'رمل تنزل عليه بسرعة، وجبال تمشي على قممها، وبحر تغطس تحت سطحه.', img: '/images/b-dunes.webp', dests: ['siwa', 'redsea', 'georgia'] },
-  { id: 'relax', word: 'استرخاء', line: 'أيام أبطأ، والمية قريبة منك، ومفيش جدول بيجري وراك.', img: '/images/b-dahab.webp', dests: ['dahab', 'redsea', 'aswan'] },
+  { id: 'adventure', word: 'مغامرة', line: 'رمل تنزل عليه بسرعة، وجبال تمشي على قممها، وبحر تغطس تحت سطحه.', img: '/images/b-dunes.webp', dests: ['siwa', 'red-sea', 'georgia'] },
+  { id: 'relax', word: 'استرخاء', line: 'أيام أبطأ، والمية قريبة منك، ومفيش جدول بيجري وراك.', img: '/images/b-dahab.webp', dests: ['dahab', 'red-sea', 'aswan'] },
   { id: 'culture', word: 'ثقافة وتاريخ', line: 'حكايات عمرها آلاف السنين، تشوفها بعينك بدل ما تقرا عنها.', img: '/images/b-luxor.webp', dests: ['luxor', 'cairo', 'istanbul'] },
   { id: 'nature', word: 'طبيعة', line: 'مساحات مفتوحة، وهوا نضيف، وطرق تمشيها على رجليك.', img: '/images/b-georgia.webp', dests: ['georgia', 'siwa', 'dahab'] },
   { id: 'city', word: 'استكشاف المدن', line: 'شوارع تتوه فيها بمزاجك، وأحياء لكل واحد فيها شخصيته.', img: '/images/b-istanbul.webp', dests: ['istanbul', 'lisbon', 'cairo'] },
 ]
+
+/** Feelings for a destination: the homepage pairing plus the feelings of its sample trips. */
+export function destinationFeels(d: DestinationRecord): FeelId[] {
+  const ids = new Set<FeelId>([...feels.filter((f) => f.dests.includes(d.slug)).map((f) => f.id), ...tripsFor(d).flatMap((t) => t.feels)])
+  return feels.map((f) => f.id).filter((id) => ids.has(id))
+}

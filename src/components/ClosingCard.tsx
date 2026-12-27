@@ -1,7 +1,25 @@
+import { Link } from 'react-router'
 import { Arrow } from './ui'
 import { PRIMARY_CTA } from './siteNav'
 
-export default function ClosingCard() {
+type Action = { to: string; label: string }
+
+/**
+ * Closing call to action. Defaults to the landing page version (in-page anchor to the feeling picker);
+ * other pages pass route actions, rendered as router links.
+ */
+export default function ClosingCard({
+  title = 'جاهز لمغامرتك الجاية؟',
+  text = 'اختار الإحساس اللي بتدور عليه، وشوف الوجهات والرحلات اللي تناسبك وقارن بينها قبل ما تقرّر.',
+  action,
+  secondary,
+}: {
+  title?: string
+  text?: string
+  action?: Action
+  secondary?: Action
+}) {
+  const primaryClass = 'press mt-7 inline-flex min-h-14 items-center gap-4 rounded-xl bg-accent px-7 font-kufi font-bold text-charcoal hover:bg-accent/85'
   return (
     <section className="relative isolate mt-12 overflow-hidden px-5 pt-24 pb-8 md:mt-20 md:pt-32" aria-labelledby="cta-title">
       <svg aria-hidden="true" viewBox="0 0 420 170" className="absolute top-0 left-0 w-[min(62vw,30rem)] text-sky md:w-[35vw] lg:max-w-lg" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round">
@@ -17,12 +35,26 @@ export default function ClosingCard() {
         </g>
       </svg>
       <div data-reveal="clip" className="relative mx-auto max-w-3xl rounded-3xl border border-sand/75 bg-white px-5 py-9 text-center shadow-[0_8px_30px_#2b2d6e0d] md:px-10 md:py-12">
-        <h2 id="cta-title" className="font-kufi text-[clamp(1.5rem,3.2vw,2.65rem)] leading-[1.55] font-bold text-ocean">جاهز لمغامرتك الجاية؟</h2>
-        <p className="mx-auto mt-3 max-w-md text-base leading-[1.8] text-charcoal/80 md:text-lg">اختار الإحساس اللي بتدور عليه، وشوف الوجهات والرحلات اللي تناسبك وقارن بينها قبل ما تقرّر.</p>
-        <a href="#feel" className="press mt-7 inline-flex min-h-14 items-center gap-4 rounded-xl bg-accent px-7 font-kufi font-bold text-charcoal hover:bg-accent/85">
-          {PRIMARY_CTA.label}
-          <Arrow className="text-xl" />
-        </a>
+        <h2 id="cta-title" className="font-kufi text-[clamp(1.5rem,3.2vw,2.65rem)] leading-[1.55] font-bold text-ocean">{title}</h2>
+        <p className="mx-auto mt-3 max-w-md text-base leading-[1.8] text-charcoal/80 md:text-lg">{text}</p>
+        <div className="flex flex-wrap items-center justify-center gap-x-5">
+          {action ? (
+            <Link to={action.to} viewTransition className={primaryClass}>
+              {action.label}
+              <Arrow className="text-xl" />
+            </Link>
+          ) : (
+            <a href="#feel" className={primaryClass}>
+              {PRIMARY_CTA.label}
+              <Arrow className="text-xl" />
+            </a>
+          )}
+          {secondary && (
+            <Link to={secondary.to} viewTransition className="press mt-7 inline-flex min-h-14 items-center rounded-xl border-2 border-ocean/30 px-6 font-kufi font-bold text-ocean hover:border-ocean">
+              {secondary.label}
+            </Link>
+          )}
+        </div>
       </div>
     </section>
   )

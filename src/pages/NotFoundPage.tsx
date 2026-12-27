@@ -16,6 +16,9 @@ export default function NotFoundPage({ message = 'الصفحة اللي بتدو
         <Link to="/trips" viewTransition className="press inline-flex min-h-12 items-center rounded-xl bg-ocean px-6 font-kufi text-sm font-bold text-paper hover:bg-ocean-deep">
           تصفّح الباقات
         </Link>
+        <Link to="/destinations" viewTransition className="press inline-flex min-h-12 items-center rounded-xl border-2 border-charcoal/15 px-6 font-kufi text-sm font-bold">
+          الوجهات
+        </Link>
         <Link to="/" viewTransition className="press inline-flex min-h-12 items-center rounded-xl border-2 border-charcoal/15 px-6 font-kufi text-sm font-bold">
           الرئيسية
         </Link>

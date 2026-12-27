@@ -154,7 +154,11 @@ export default function HomePage() {
                     return (
                       <li key={id}>
                         <img src={d.img} alt={d.alt} loading="lazy" decoding="async" className="aspect-[3/4] w-full rounded-2xl object-cover" />
-                        <p className="mt-3 font-kufi text-base leading-[1.5] font-bold md:text-lg">{d.name}</p>
+                        <p className="mt-3 font-kufi text-base leading-[1.5] font-bold md:text-lg">
+                          <Link to={`/destinations/${d.id}`} viewTransition className="underline-offset-4 hover:text-ocean hover:underline">
+                            {d.name}
+                          </Link>
+                        </p>
                         <p className="text-xs text-charcoal/65 md:text-sm">{d.region}</p>
                       </li>
                     )
@@ -179,7 +183,15 @@ export default function HomePage() {
                 </h2>
                 <p className="mt-3 max-w-md text-paper/65">قلّب بين الوجهات داخل مصر وخارجها، أو اعرض اللي يناسب إحساسك بس.</p>
               </div>
-              <div className="flex gap-2">
+              <div className="flex items-center gap-2">
+                <Link
+                  to="/destinations"
+                  viewTransition
+                  className="press me-2 inline-flex min-h-12 items-center gap-2 rounded-xl border-2 border-paper/25 px-5 font-kufi text-sm font-bold hover:border-paper/60"
+                >
+                  كل الوجهات
+                  <Arrow />
+                </Link>
                 <button
                   type="button"
                   onClick={() => scrollTrack(-1)}
@@ -256,6 +268,8 @@ export default function HomePage() {
                   const fits = activeFeel.dests.includes(d.id)
                   return (
                     <article key={d.id} className="spot group card-in w-[72%] shrink-0 snap-start sm:w-[44%] lg:w-[23%]" style={{ '--i': i } as CSSProperties}>
+                      {/* The image repeats the name link for pointer users; keyboard and screen readers use the heading link. */}
+                      <Link to={`/destinations/${d.id}`} viewTransition tabIndex={-1} aria-hidden="true" className="block rounded-3xl">
                       <div
                         {...tiltHandlers}
                         className={`tilt relative overflow-hidden rounded-3xl ring-offset-4 ring-offset-charcoal ${fits ? 'ring-2 ring-sky' : ''} group-hover:shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]`}
@@ -270,12 +284,17 @@ export default function HomePage() {
                         <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-charcoal/50 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                         <span className="absolute start-3 top-3 rounded-full bg-paper px-3 py-1 font-kufi text-xs font-bold text-charcoal">{scopeLabel[d.scope]}</span>
                       </div>
+                      </Link>
                       <div className="mt-4 flex items-baseline gap-3">
                         <span className="font-kufi text-sm font-bold text-paper/60" aria-hidden="true">
                           {String(i + 1).padStart(2, '0')}
                         </span>
                         <div className="min-w-0">
-                          <h3 className="font-kufi text-2xl leading-[1.4] font-bold transition-[translate,color] duration-[var(--dur-card)] ease-[var(--ease-out)] group-hover:-translate-y-1 group-hover:text-sky">{d.name}</h3>
+                          <h3 className="font-kufi text-2xl leading-[1.4] font-bold transition-[translate,color] duration-[var(--dur-card)] ease-[var(--ease-out)] group-hover:-translate-y-1 group-hover:text-sky">
+                            <Link to={`/destinations/${d.id}`} viewTransition className="rounded-sm">
+                              {d.name}
+                            </Link>
+                          </h3>
                           <p className="text-sm text-paper/60">{d.region}</p>
                           <p className="mt-2 text-sm text-paper/85">{d.character}</p>
                           {fits && <p className="mt-2 font-kufi text-xs font-bold text-sky">يناسب {activeFeel.word}</p>}
@@ -298,7 +317,7 @@ export default function HomePage() {
                 </span>
               </div>
             )}
-            <p className="mt-4 text-xs text-paper/60">وجهات توضيحية لاختبار طريقة العرض، ولا تعني توفّر رحلات إليها.</p>
+            <p className="mt-4 text-xs text-paper/60">وجهات توضيحية لاختبار طريقة العرض. اضغط على أي وجهة لتفاصيلها والباقات المرتبطة بيها.</p>
           </div>
         </section>
 

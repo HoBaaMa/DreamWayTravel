@@ -407,8 +407,9 @@ export function arCount(n: number, [one, two, few, many]: [string, string, strin
 export const daysLabel = (n: number) => arCount(n, ['يوم واحد', 'يومان', 'أيام', 'يومًا'])
 export const nightsLabel = (n: number) => arCount(n, ['ليلة واحدة', 'ليلتان', 'ليالٍ', 'ليلة'])
 export const packagesLabel = (n: number) => (n === 0 ? 'لا توجد باقات' : arCount(n, ['باقة واحدة', 'باقتان', 'باقات', 'باقة']))
+export const destinationsLabel = (n: number) => (n === 0 ? 'لا توجد وجهات' : arCount(n, ['وجهة واحدة', 'وجهتان', 'وجهات', 'وجهة']))
 
-/** Loose Arabic matching for search: strips diacritics and unifies common letter variants. */
+/** Loose Arabic matching for search: strips diacritics, unifies common letter variants and collapses whitespace. */
 export function normalizeArabic(s: string) {
   return s
     .toLowerCase()
@@ -416,5 +417,6 @@ export function normalizeArabic(s: string) {
     .replace(/[أإآٱ]/g, 'ا')
     .replace(/ى/g, 'ي')
     .replace(/ة/g, 'ه')
+    .replace(/\s+/g, ' ')
     .trim()
 }
