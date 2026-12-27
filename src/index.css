@@ -474,34 +474,9 @@
   .about-route .about-pin { transform: none !important; }
 }
 
-/* ── Mobile menu variants (preview: four styles side by side) ── */
+/* ── Mobile menu: full-screen circle reveal from the menu button ── */
 @keyframes menu-circle {
   from { clip-path: circle(0 at var(--ox) var(--oy)); }
   to { clip-path: circle(150vmax at var(--ox) var(--oy)); }
 }
-@keyframes menu-sheet {
-  from { translate: 0 100%; }
-  to { translate: 0 0; }
-}
-@keyframes menu-drawer {
-  from { translate: calc(var(--fwd) * -100%) 0; }
-  to { translate: 0 0; }
-}
-@keyframes menu-route {
-  from { scale: 1 0; }
-  to { scale: 1 1; }
-}
-@keyframes menu-fan {
-  from { opacity: 0; transform: translate(-24px, -40px) scale(0.5); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes menu-spin {
-  from { rotate: -135deg; }
-  to { rotate: 0deg; }
-}
 .menu-circle { animation: menu-circle 650ms var(--ease-inout) both; }
-.menu-sheet { animation: menu-sheet 480ms var(--ease-out) both; }
-.menu-drawer { animation: menu-drawer 520ms var(--ease-out) both; }
-.menu-route { transform-origin: top; animation: menu-route 900ms 150ms var(--ease-out) both; }
-.menu-fan { animation: menu-fan 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-.menu-spin { animation: menu-spin 420ms var(--ease-out) both; }

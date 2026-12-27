@@ -1,21 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigation } from 'react-router'
-import { Ltr, Logo } from './ui'
+import { Ltr, Logo, MenuIcon } from './ui'
 import { PRIMARY_CTA, siteNav } from './siteNav'
-import MobileMenu, { MENU_VARIANTS, VariantIcon, type MenuVariant } from './MobileMenus'
+import MobileMenu from './MobileMenus'
 
 export default function SiteHeader() {
   const { pathname } = useLocation()
-  // Preview mode: each mobile menu style has its own trigger so they can be compared.
-  const [menu, setMenu] = useState<MenuVariant | null>(null)
+  const [menuOpen, setMenuOpen] = useState(false)
   const [origin, setOrigin] = useState({ x: 0, y: 0 })
-  const menuOpen = menu !== null
-  const setMenuOpen = (open: boolean) => {
-    if (!open) setMenu(null)
-  }
   const [activeSection, setActiveSection] = useState('')
   const [scrolled, setScrolled] = useState(false)
-  const menuButton = useRef<HTMLButtonElement | null>(null)
+  const menuButton = useRef<HTMLButtonElement>(null)
   const isHome = pathname === '/'
   const loading = useNavigation().state === 'loading'
   // Transparent over the home page's dark hero: switch to light text until the background appears.
@@ -91,7 +86,7 @@ export default function SiteHeader() {
           className="inline-flex min-h-11 shrink-0 items-center rounded-lg"
           aria-label="DreamWay Travel — الرئيسية"
         >
-          <Logo className={`h-9 transition-[filter] duration-300 min-[400px]:h-11 md:h-14 ${onDark ? 'brightness-0 invert' : ''}`} />
+          <Logo className={`h-11 transition-[filter] duration-300 md:h-14 ${onDark ? 'brightness-0 invert' : ''}`} />
         </Link>
         <nav aria-label="التنقل الرئيسي" className="hidden items-center gap-5 text-sm lg:flex xl:gap-6">
           {siteNav.map((item) => {
@@ -124,43 +119,30 @@ export default function SiteHeader() {
           >
             {PRIMARY_CTA.label}
           </Link>
-        </div>
-        <div className="-ms-2 flex items-center gap-0.5 lg:hidden">
-          {MENU_VARIANTS.map((v, i) => (
-            <button
-              key={v.id}
-              type="button"
-              title={v.name}
-              className={`relative grid h-10 w-10 place-items-center rounded-xl ${onDark ? 'hover:bg-paper/10' : 'hover:bg-charcoal/5'} ${menu === v.id ? (onDark ? 'bg-paper/15' : 'bg-charcoal/8') : ''}`}
-              aria-expanded={menu === v.id}
-              aria-haspopup="dialog"
-              onClick={(e) => {
-                const r = e.currentTarget.getBoundingClientRect()
-                menuButton.current = e.currentTarget
-                setOrigin({ x: r.left + r.width / 2, y: r.top + r.height / 2 })
-                setMenu(v.id)
-              }}
-            >
-              <span className="sr-only">فتح القائمة — الخيار {i + 1}: {v.name}</span>
-              <VariantIcon variant={v.id} />
-              <span
-                aria-hidden="true"
-                className="absolute -top-0.5 -end-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 text-[10px] leading-none font-bold text-charcoal"
-              >
-                {i + 1}
-              </span>
-            </button>
-          ))}
+          <button
+            ref={menuButton}
+            type="button"
+            className={`grid h-11 w-11 place-items-center rounded-xl lg:hidden ${onDark ? 'hover:bg-paper/10' : 'hover:bg-charcoal/5'}`}
+            aria-expanded={menuOpen}
+            aria-haspopup="dialog"
+            onClick={(e) => {
+              const r = e.currentTarget.getBoundingClientRect()
+              setOrigin({ x: r.left + r.width / 2, y: r.top + r.height / 2 })
+              setMenuOpen(true)
+            }}
+          >
+            <span className="sr-only">فتح القائمة</span>
+            <MenuIcon open={menuOpen} />
+          </button>
         </div>
       </div>
-      {menu && (
+      {menuOpen && (
         <MobileMenu
-          variant={menu}
           origin={origin}
           isHome={isHome}
           isActive={isActive}
           onClose={() => {
-            setMenu(null)
+            setMenuOpen(false)
             menuButton.current?.focus()
           }}
         />
