@@ -1,3 +1,4 @@
+import DetailMap from '../components/DetailMap'
 import { Link, useParams } from 'react-router'
 import Breadcrumbs from '../components/Breadcrumbs'
 import ClosingCard from '../components/ClosingCard'
@@ -147,6 +148,7 @@ export default function DestinationDetailPage() {
       )}
 
       {/* ── Associated trips (derived from package data) ── */}
+      <DetailMap slug={d.slug} />
       <section id="destination-trips" className="scroll-mt-28 px-4 py-14 md:px-8" aria-labelledby="trips-title">
         <div className="mx-auto max-w-[88rem]">
           <Eyebrow n={num()}>الرحلات والباقات</Eyebrow>

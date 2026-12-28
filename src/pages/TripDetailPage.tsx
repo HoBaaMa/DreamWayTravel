@@ -1,11 +1,10 @@
 import Booking from '../planning/Booking'
-import RouteLine from '../components/RouteLine'
 import { Link, useParams } from 'react-router'
 import { useCompare } from '../compare/useCompare'
 import CompareTray from '../components/CompareTray'
 import Gallery from '../components/Gallery'
 import InquiryCTA from '../components/InquiryCTA'
-import Itinerary from '../components/Itinerary'
+import { TripMap } from '../components/DetailMap'
 import PackageCard from '../components/PackageCard'
 import Breadcrumbs from '../components/Breadcrumbs'
 import { Arrow, CheckIcon, CrossIcon, DemoNotice, Eyebrow, HeroLines, delay, useDocumentTitle } from '../components/ui'
@@ -160,8 +159,7 @@ export default function TripDetailPage() {
           </h2>
           <p className="mt-3 text-charcoal/70">برنامج مقترح لأغراض العرض، قابل للتعديل.</p>
           <div className="mt-6">
-            <RouteLine stops={pkg.route} className="mb-4" />
-            <Itinerary days={pkg.itinerary} idPrefix={pkg.slug} />
+            <TripMap key={pkg.slug} pkg={pkg} />
           </div>
         </div>
       </section>

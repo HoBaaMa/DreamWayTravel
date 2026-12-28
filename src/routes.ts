@@ -13,6 +13,7 @@ export const router = createBrowserRouter(
       HydrateFallback: PageLoading,
       children: [
         { index: true, Component: HomePage },
+        { path: 'map-explorer', lazy: async () => ({ Component: (await import('./pages/MapExplorer')).default }) },
         { path: 'trips', lazy: async () => ({ Component: (await import('./pages/TripsPage')).default }) },
         { path: 'trips/:slug', lazy: async () => ({ Component: (await import('./pages/TripDetailPage')).default }) },
         { path: 'destinations', lazy: async () => ({ Component: (await import('./pages/DestinationsPage')).default }) },

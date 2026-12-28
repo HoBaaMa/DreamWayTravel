@@ -1,0 +1,183 @@
+.leaflet-container {
+  background: #a7daf2;
+  font-family: var(--font-plex);
+}
+.map-tools > *,
+.dw-pin span {
+  background: white;
+  border-radius: 13px;
+  box-shadow:
+    0 3px 14px #20295424,
+    0 1px 3px #20295414;
+}
+.map-tools button {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  font: 24px Arial;
+  cursor: pointer;
+  border-radius: 13px;
+}
+.map-tools button:hover {
+  background: var(--color-paper);
+}
+.geo-label {
+  text-align: center;
+  color: #797569;
+  font-size: 13px;
+  text-shadow: 0 1px 2px white;
+  font-weight: 500;
+}
+.kind-1 {
+  font-size: 20px;
+  color: #928874;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+.kind-2 {
+  color: #367fa7;
+  font-size: 15px;
+  font-style: italic;
+}
+.dw-pin {
+  display: grid;
+  justify-items: center;
+  color: var(--color-ocean);
+  transition: translate 0.2s;
+  filter: drop-shadow(0 3px 4px #1c255338);
+}
+.dw-pin b {
+  width: 32px;
+  height: 32px;
+  background: currentColor;
+  border: 3px solid white;
+  border-radius: 50% 50% 50% 6px;
+  transform: rotate(-45deg);
+  display: grid;
+  place-items: center;
+}
+.dw-pin:not(.numbered) b:after {
+  content: "";
+  background: white;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.dw-pin.numbered b {
+  transform: none;
+  border-radius: 50%;
+  color: white;
+  background: var(--color-ocean);
+  font-size: 15px;
+}
+.dw-pin span {
+  position: absolute;
+  top: 41px;
+  border-radius: 9px;
+  white-space: nowrap;
+  padding: 2px 10px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.dw-marker:hover .dw-pin,
+.dw-marker:focus .dw-pin {
+  translate: 0 -4px;
+}
+.dw-marker:hover b,
+.dw-pin.chosen b,
+.dw-pin.chosen.numbered b {
+  background: var(--color-accent);
+}
+.chosen span {
+  background: var(--color-ocean);
+  color: white;
+}
+.dw-pin:is(.pin-4, .pin-7):not(.numbered) span {
+  top: 0;
+  left: 36px;
+}
+.dw-pin.pin-5:not(.numbered) span {
+  top: 24px;
+  left: 33px;
+}
+.dw-pin.pin-6:not(.numbered) span,
+.numbered span {
+  top: 0;
+  right: 36px;
+}
+.numbered:nth-child(odd).pin-1 span,
+.numbered.pin-3 span {
+  left: 36px;
+  right: auto;
+}
+.dw-pin.compact:not(.numbered) b {
+  scale: 0.76;
+  transform-origin: bottom;
+}
+.compact span {
+  font-size: 12px;
+  padding: 2px 6px;
+}
+.compact.pin-4:not(.numbered) {
+  translate: 8px -7px;
+}
+.compact.pin-6:not(.numbered) {
+  translate: -8px 6px;
+}
+.compact.pin-7:not(.numbered) span {
+  top: 36px;
+  left: auto;
+}
+.map-line {
+  animation: fade 0.45s ease-out;
+}
+.dw-pin.pin-7:not(.numbered) span {
+  top: 40px;
+  left: auto;
+}
+.dw-pin.compact.pin-1:not(.numbered) span {
+  top: 0;
+  right: 32px;
+}
+.compact.pin-5:not(.numbered) span {
+  left: 26px;
+  top: 22px;
+}
+.dw-pin.english.overview.pin-5 span {
+  left: 28px;
+  max-width: 86px;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.2;
+}
+.dw-pin.compact.english.overview.pin-5 span {
+  top: 18px;
+  left: 27px;
+}
+.dw-pin.compact.english.overview.pin-6 span {
+  top: 14px;
+  right: 29px;
+}
+.compact.numbered.pin-0 span,
+.compact.numbered.pin-2 span {
+  top: 34px;
+  right: auto;
+}
+.compact.numbered.pin-1 span {
+  left: auto;
+  right: 34px;
+}
+@media (max-width: 767px) {
+  .map-tools button {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.numbered.dahab span {
+  top: -26px;
+  right: auto;
+  left: auto;
+}

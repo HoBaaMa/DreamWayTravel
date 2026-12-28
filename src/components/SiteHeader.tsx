@@ -86,9 +86,9 @@ export default function SiteHeader() {
           className="inline-flex min-h-11 shrink-0 items-center rounded-lg"
           aria-label="DreamWay Travel — الرئيسية"
         >
-          <Logo className={`h-11 transition-[filter] duration-300 md:h-14 ${onDark ? 'brightness-0 invert' : ''}`} />
+          <Logo className={`h-11 transition-[filter] duration-300 md:h-14 lg:max-xl:h-12 ${onDark ? 'brightness-0 invert' : ''}`} />
         </Link>
-        <nav aria-label="التنقل الرئيسي" className="hidden items-center gap-5 text-sm lg:flex xl:gap-6">
+        <nav aria-label="التنقل الرئيسي" className="hidden items-center gap-3 text-sm lg:flex xl:gap-5">
           {siteNav.map((item) => {
             const active = isActive(item)
             return (
@@ -109,13 +109,13 @@ export default function SiteHeader() {
           })}
         </nav>
         <div className="flex items-center gap-4">
-          <span className={`hidden text-xs xl:inline ${onDark ? 'text-paper/75' : 'text-charcoal/65'}`}>
+          <span className={`hidden text-xs ${pathname !== '/map-explorer' ? '2xl:inline' : ''} ${onDark ? 'text-paper/75' : 'text-charcoal/65'}`}>
             العربية · <Ltr>English</Ltr> قريبًا
           </span>
           <Link
             to={PRIMARY_CTA.to}
             viewTransition={!isHome}
-            className="press hidden min-h-11 items-center rounded-xl bg-ocean px-5 font-kufi text-sm font-bold text-paper hover:bg-ocean-deep md:inline-flex"
+            className="press hidden min-h-11 items-center rounded-xl bg-ocean px-3 xl:px-5 whitespace-nowrap font-kufi text-sm font-bold text-paper hover:bg-ocean-deep md:inline-flex"
           >
             {PRIMARY_CTA.label}
           </Link>

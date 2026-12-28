@@ -1,9 +1,12 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { ItineraryDay } from '../data/packages'
 
 /** Day-by-day accordion. The first day starts open; visitors can expand or collapse all. */
-export default function Itinerary({ days, idPrefix }: { days: ItineraryDay[]; idPrefix: string }) {
+export default function Itinerary({ days, idPrefix, focus, onDay }: { days: ItineraryDay[]; idPrefix: string; focus?: { day: number }; onDay?: (day: number) => void }) {
   const [open, setOpen] = useState<Set<number>>(() => new Set([0]))
+  useEffect(() => {
+    if (focus) setOpen(new Set([focus.day]))
+  }, [focus])
   const allOpen = open.size === days.length
   const toggle = (i: number) =>
     setOpen((s) => {
@@ -35,7 +38,7 @@ export default function Itinerary({ days, idPrefix }: { days: ItineraryDay[]; id
                   type="button"
                   aria-expanded={expanded}
                   aria-controls={panelId}
-                  onClick={() => toggle(i)}
+                  onClick={() => { if (!expanded) onDay?.(i); toggle(i) }}
                   className="flex min-h-16 w-full items-center gap-4 px-5 py-4 text-start md:px-6"
                 >
                   <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full font-kufi text-sm font-bold transition-colors duration-[var(--dur-card)] ${expanded ? 'bg-ocean text-paper' : 'bg-sand text-charcoal'}`}>
