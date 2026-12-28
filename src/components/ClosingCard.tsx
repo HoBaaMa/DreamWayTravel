@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Link } from 'react-router'
 import { Arrow } from './ui'
 import { PRIMARY_CTA } from './siteNav'
@@ -14,15 +13,15 @@ export default function ClosingCard({
   text = 'اختار الإحساس اللي بتدور عليه، وشوف الوجهات والرحلات اللي تناسبك وقارن بينها قبل ما تقرّر.',
   action,
   secondary,
-  previewDesigns,
+  sunset,
 }: {
-  previewDesigns?: boolean
+  sunset?: boolean
   title?: string
   text?: string
   action?: Action
   secondary?: Action
 }) {
-  if (previewDesigns) return <ClosingPreview />
+  if (sunset) return <SunsetCard />
   const primaryClass = 'press mt-7 inline-flex min-h-14 items-center gap-4 rounded-xl bg-accent px-7 font-kufi font-bold text-charcoal hover:bg-accent/85'
   return (
     <section className="relative isolate mt-12 overflow-hidden px-5 pt-24 pb-8 md:mt-20 md:pt-32" aria-labelledby="cta-title">
@@ -64,64 +63,23 @@ export default function ClosingCard({
   )
 }
 
-const designs = ['الغروب', 'تذكرة سفر', 'بسيط'] as const
-
-function ClosingPreview() {
-  const [design, setDesign] = useState<(typeof designs)[number]>('الغروب')
-  const sunset = design === 'الغروب'
-  const ticket = design === 'تذكرة سفر'
-  const cta = (
-    <a href="#feel" className={`press inline-flex min-h-14 items-center justify-center gap-5 rounded-xl px-7 font-kufi font-bold transition-colors ${
-      sunset ? 'bg-accent text-charcoal hover:bg-[#ff8577] [--focus:white]' : 'bg-ocean text-white hover:bg-ocean-deep'
-    }`}>
-      {PRIMARY_CTA.label}
-      <Arrow className="text-xl" />
-    </a>
-  )
-
+function SunsetCard() {
   return (
     <section aria-labelledby="cta-title" className="mx-auto mt-12 max-w-7xl px-4 pb-10 md:mt-20 md:px-8">
-      <div role="group" aria-label="معاينة تصميم البطاقة" className="mx-auto mb-6 flex w-fit rounded-full border border-sand bg-white p-1 text-sm font-semibold text-ocean">
-        {designs.map((name) => (
-          <button key={name} type="button" aria-pressed={design === name} onClick={() => setDesign(name)}
-            className="min-h-10 cursor-pointer rounded-full px-4 transition-colors hover:bg-paper aria-pressed:bg-ocean aria-pressed:text-white sm:px-6">
-            {name}
-          </button>
-        ))}
-      </div>
-      <div key={design} className={`animate-fade relative isolate overflow-hidden rounded-3xl ${
-        sunset ? 'bg-ocean-deep text-white' : ticket ? 'grid bg-white text-ocean shadow-[0_10px_45px_#2b2d6e12] md:grid-cols-[1fr_32%]' : 'bg-sky/20 text-center text-ocean'
-      }`}>
-        {sunset && <Sunset />}
-        <div className={`relative px-6 py-10 md:px-12 md:py-16 lg:px-16 ${sunset ? 'pb-52 md:w-[58%]' : ''}`}>
-          {ticket && (
-            <div aria-hidden="true" dir="ltr" className="mb-6 flex items-center gap-3 text-xs font-bold tracking-[.18em]">
-              DREAMWAY <span className="grow border-t border-dashed border-sky" /> BOARDING PASS
-            </div>
-          )}
-          {!ticket && !sunset && (
-            <svg aria-hidden="true" viewBox="0 0 180 44" className="mx-auto mb-5 w-44" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              <path d="M1 25h51m76 0h51" strokeDasharray="3 6" />
-              <path d="M73 26a17 17 0 0 1 34 0M90 1v4M69 9l4 4m38-4-4 4" stroke="var(--color-accent)" />
-              <path d="M62 26h56M69 34q5 4 10 0t10 0 10 0 10 0M80 42h20" />
-            </svg>
-          )}
+      <div className="animate-fade relative isolate overflow-hidden rounded-3xl bg-ocean-deep text-white">
+        <Sunset />
+        <div className="relative px-6 pt-10 pb-52 md:w-[58%] md:px-12 md:py-16 lg:px-16">
           <h2 id="cta-title" className="font-kufi text-[clamp(1.55rem,3.2vw,2.8rem)] leading-[1.55] font-bold text-balance">
-            {sunset ? 'جاهز لمغامرتك الجاية؟' : ticket ? 'رحلتك الجاية تبدأ هنا' : 'نفسك تحس بإيه؟'}
+            جاهز لمغامرتك الجاية؟
           </h2>
-          <p className={`mt-3 max-w-md text-lg leading-relaxed text-pretty ${sunset ? 'text-white/85' : 'text-charcoal/80'} ${!sunset && !ticket ? 'mx-auto' : ''}`}>
-            {sunset ? 'بحر هادي ولا مغامرة في الجبل؟ اختار إحساسك وشوف الرحلات اللي تناسبك.' : ticket ? 'اختار الإحساس اللي بتدور عليه، وقارن بين الوجهات قبل ما تقرّر.' : 'ابدأ بإحساسك، وهنرشّح لك وجهات على مزاجك.'}
+          <p className="mt-3 max-w-md text-lg leading-relaxed text-pretty text-white/85">
+            بحر هادي ولا مغامرة في الجبل؟ اختار إحساسك وشوف الرحلات اللي تناسبك.
           </p>
-          {!ticket && <div className="mt-7">{cta}</div>}
+          <a href="#feel" className="press mt-7 inline-flex min-h-14 items-center justify-center gap-5 rounded-xl bg-accent px-7 font-kufi font-bold text-charcoal transition-colors [--focus:white] hover:bg-[#ff8577]">
+            {PRIMARY_CTA.label}
+            <Arrow className="text-xl" />
+          </a>
         </div>
-        {ticket && (
-          <div className="relative flex flex-col items-center justify-center gap-6 border-t-2 border-dashed border-sand bg-sky/15 px-3 py-8 md:border-t-0 md:border-r-2">
-            <span aria-hidden="true" className="absolute -top-4 -right-4 size-8 rounded-full bg-paper" />
-            <span aria-hidden="true" className="absolute -top-4 -left-4 size-8 rounded-full bg-paper md:top-auto md:-right-4 md:-bottom-4" />
-            {cta}
-            <div aria-hidden="true" className="h-9 w-48 opacity-60" style={{ background: 'repeating-linear-gradient(90deg,#2b2d6e 0 2px,transparent 2px 5px,#2b2d6e 5px 6px,transparent 6px 8px,#2b2d6e 8px 12px,transparent 12px 14px,#2b2d6e 14px 15px,transparent 15px 19px)' }} />
-          </div>
-        )}
       </div>
     </section>
   )
