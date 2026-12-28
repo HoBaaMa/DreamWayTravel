@@ -13,15 +13,15 @@ export default function ClosingCard({
   text = 'اختار الإحساس اللي بتدور عليه، وشوف الوجهات والرحلات اللي تناسبك وقارن بينها قبل ما تقرّر.',
   action,
   secondary,
-  sunset,
+  travellers,
 }: {
-  sunset?: boolean
+  travellers?: boolean
   title?: string
   text?: string
   action?: Action
   secondary?: Action
 }) {
-  if (sunset) return <SunsetCard />
+  if (travellers) return <TravellerCard />
   const primaryClass = 'press mt-7 inline-flex min-h-14 items-center gap-4 rounded-xl bg-accent px-7 font-kufi font-bold text-charcoal hover:bg-accent/85'
   return (
     <section className="relative isolate mt-12 overflow-hidden px-5 pt-24 pb-8 md:mt-20 md:pt-32" aria-labelledby="cta-title">
@@ -63,12 +63,15 @@ export default function ClosingCard({
   )
 }
 
-function SunsetCard() {
+function TravellerCard() {
   return (
-    <section aria-labelledby="cta-title" className="mx-auto mt-12 max-w-7xl px-4 pb-10 md:mt-20 md:px-8">
-      <div className="animate-fade relative isolate overflow-hidden rounded-3xl bg-ocean-deep text-white">
-        <Sunset />
-        <div className="relative px-6 pt-10 pb-52 md:w-[58%] md:px-12 md:py-16 lg:px-16">
+    <section aria-labelledby="cta-title" className="mx-auto mt-12 max-w-7xl px-4 pt-[15vw] pb-10 md:mt-20 md:px-8 md:pt-[min(7vw,6rem)]">
+      <div className="animate-fade relative isolate rounded-3xl bg-ocean-deep text-white">
+        <div aria-hidden="true" className="relative -top-[15vw] -mb-[15vw] h-[88vw] max-h-[32rem] overflow-hidden rounded-b-3xl md:absolute md:bottom-0 md:left-0 md:mb-0 md:h-auto md:max-h-none md:w-[45%] md:rounded-br-none md:top-[max(-7vw,-6rem)]">
+          <img src="/images/closing-travellers.webp" alt="" loading="lazy" className="size-full object-cover object-top" />
+        </div>
+        <FlightPath />
+        <div className="relative px-6 py-9 md:w-[55%] md:px-8 md:py-12 lg:px-16 lg:py-16">
           <h2 id="cta-title" className="font-kufi text-[clamp(1.55rem,3.2vw,2.8rem)] leading-[1.55] font-bold text-balance">
             جاهز لمغامرتك الجاية؟
           </h2>
@@ -85,24 +88,10 @@ function SunsetCard() {
   )
 }
 
-function Sunset() {
+function FlightPath() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 620 380" preserveAspectRatio="xMinYMax meet" className="absolute bottom-0 left-0 h-52 w-full md:h-full md:w-[52%]">
-      <defs>
-        <linearGradient id="closing-sun" x2="0" y2="1">
-          <stop stopColor="#ffcf93" /><stop offset="1" stopColor="#ff6b5a" />
-        </linearGradient>
-      </defs>
-      <circle cx="238" cy="232" r="172" fill="#7cc0e6" opacity=".05" />
-      <circle cx="238" cy="232" r="138" fill="#7cc0e6" opacity=".08" />
-      <circle cx="238" cy="232" r="106" fill="url(#closing-sun)" />
-      <path fill="#5869a8" d="M0 200l62-22 87 54 43-11 64 35 121-68 99 76 66 32H0Z" />
-      <path fill="#384988" d="M0 165l82 44 32 5 116 63 99-30 33-25 94 38 102 38H0Z" />
-      <path fill="#7cc0e6" d="M0 277h520v103H0z" />
-      <path stroke="#ffcf93" strokeWidth="5" strokeLinecap="round" d="M165 280h142m-110 10h85m-111 11h86m-45 12h65m-82 13h48m-10 12h26" />
-      <path fill="#161940" d="M0 236l93 52 65 15-52 9 134 41 90 27H0Z" />
-      <path fill="#1f2152" d="M620 211Q487 219 402 281l-74 16 87 8-186 49-72 26h463Z" />
-      <path fill="none" stroke="#fff" strokeWidth="2" strokeDasharray="6 8" strokeLinecap="round" d="M-8 75C121 180 134 10 189 54S89 158 315 89" />
+    <svg aria-hidden="true" viewBox="0 0 390 160" className="absolute top-2 left-0 w-[22%] md:left-[39%] md:w-[16%]">
+      <path fill="none" stroke="#fff" strokeWidth="2" strokeDasharray="6 8" strokeLinecap="round" d="M3 75C121 180 134 10 189 54S89 158 315 89" />
       <path fill="white" transform="translate(310 89) rotate(-20)" d="M0 0l15-2-1-33 8-1 14 32 19-1q17 5 0 10L36 4 22 36l-8-1 1-33L0 0l-8 10h-5l3-14-3-10h5Z" />
     </svg>
   )
