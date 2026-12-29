@@ -113,7 +113,7 @@ export default function SiteHeader() {
           })}
         </nav>
         <div className="flex items-center gap-2 md:gap-3 xl:gap-4">
-          <LanguageSwitch className={onDark ? 'text-paper/90 hover:bg-paper/10' : 'text-charcoal/75 hover:bg-charcoal/5 hover:text-ocean'} />
+          <LanguageSwitch compact className={onDark ? 'text-paper/90 hover:bg-paper/10' : 'text-charcoal/75 hover:bg-charcoal/5 hover:text-ocean'} />
           <Link
             to={PRIMARY_CTA.to}
             viewTransition={!isHome}

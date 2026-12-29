@@ -11,4 +11,4 @@ export const siteNav = [
   { to: '/contact', label: { ar: 'تواصل معنا', en: 'Contact' } },
 ] as const
 
-export const PRIMARY_CTA = { to: '/#feel', label: { ar: 'اختار إحساس رحلتك', en: 'Choose your trip mood' } }
+export const PRIMARY_CTA = { to: '/#feel', label: { ar: 'اختار إحساس رحلتك', en: 'Pick your mood' } }
