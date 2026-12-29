@@ -20,6 +20,7 @@ export default function ContactPage() {
       <Channels />
       <InquirySection />
       <ClosingCard
+        artwork="phone"
         title="لسه بتدوّر على وجهتك؟"
         text="اتفرّج على الوجهات والباقات، ولما تلاقي اللي يشبهك ارجع واسألنا عنه."
         action={{ to: '/destinations', label: 'تصفّح الوجهات' }}

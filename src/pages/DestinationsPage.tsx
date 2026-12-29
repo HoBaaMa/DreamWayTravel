@@ -169,6 +169,7 @@ export default function DestinationsPage() {
       </section>
 
       <ClosingCard
+        artwork="tickets"
         title="لقيت الوجهة؟ شوف الرحلة."
         text="كل الباقات التجريبية في مكان واحد، بمسارها ومدتها ونوعها. صفّي وقارن قبل ما تقرّر."
         action={{ to: '/trips', label: 'تصفّح كل الباقات' }}

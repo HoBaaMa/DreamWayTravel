@@ -513,7 +513,7 @@ export default function HomePage() {
           })()}
         </section>
 
-        <ClosingCard travellers />
+        <ClosingCard artwork="travellers" />
       {/* ── One-hand mobile action ── */}
       {compare.length > 0 && (
         <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-charcoal/10 bg-paper/95 p-3 backdrop-blur md:hidden">

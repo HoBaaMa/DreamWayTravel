@@ -205,6 +205,7 @@ export default function DestinationDetailPage() {
       )}
 
       <ClosingCard
+        artwork="explorer"
         title="لسه بتدوّر على وجهتك؟"
         text="قلّب بين باقي الوجهات، أو روح على كل الباقات التجريبية وقارن بينها."
         action={{ to: '/destinations', label: 'كل الوجهات' }}

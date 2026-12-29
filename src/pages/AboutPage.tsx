@@ -20,7 +20,7 @@ export default function AboutPage() {
       <MissionVision />
       <Values />
       <Experience />
-      <ClosingCard {...about.closing} />
+      <ClosingCard artwork="camera" {...about.closing} />
     </div>
   )
 }
