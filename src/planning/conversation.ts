@@ -81,7 +81,7 @@ export const choices = {
     ...priceBuckets.map((b, i) =>
       choice(
         b.id,
-        b.label,
+        ["أقل من 15,000 ج.م", "15,000 – 30,000 ج.م", "30,000 – 60,000 ج.م", "أكتر من 60,000 ج.م"][i],
         ["Under EGP 15,000", "EGP 15,000–30,000", "EGP 30,001–60,000", "Over EGP 60,000"][i],
       ),
     ),

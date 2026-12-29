@@ -1,22 +1,30 @@
-import { enCount, tr } from '../i18n/locale'
 // Central sample package data. Every record is FICTIONAL demonstration content for frontend
 // development: no real prices, availability, services or guarantees. Replace this module (or
 // back it with an API that returns the same `TravelPackage` shape) once real inventory exists.
 import type { FeelId, Scope } from './landing'
+import { enCount, tr } from '../i18n/locale'
+import { localize } from '../i18n/localize'
+import { durationBucketsEn, packagesEn, priceBucketsEn, tripTypesEn } from './en/packages'
 
 export const DEMO_NOTICE = 'هذه باقات تجريبية لأغراض العرض، وسيتم تحديثها بالرحلات الفعلية قريباً.'
 export const DEMO_NOTICE_EN = 'These are sample packages for demonstration and will be replaced with real trips soon.'
 
 export type TripTypeId = 'adventure' | 'beach' | 'culture' | 'family' | 'city' | 'honeymoon'
 
-export const tripTypes: { id: TripTypeId; label: string }[] = [
-  { id: 'adventure', label: 'مغامرة وطبيعة' },
-  { id: 'beach', label: 'بحر واسترخاء' },
-  { id: 'culture', label: 'ثقافة وتاريخ' },
-  { id: 'family', label: 'عائلي' },
-  { id: 'city', label: 'مدن' },
-  { id: 'honeymoon', label: 'شهر عسل' },
-]
+const tripTypeAr: Record<TripTypeId, string> = {
+  adventure: 'مغامرة وطبيعة',
+  beach: 'بحر واسترخاء',
+  culture: 'ثقافة وتاريخ',
+  family: 'عائلي',
+  city: 'مدن',
+  honeymoon: 'شهر عسل',
+}
+export const tripTypes: { id: TripTypeId; readonly label: string }[] = (Object.keys(tripTypeAr) as TripTypeId[]).map((id) => ({
+  id,
+  get label() {
+    return tr(tripTypeAr[id], tripTypesEn[id])
+  },
+}))
 
 export type PackageImage = { src: string; alt: string }
 
@@ -355,6 +363,9 @@ export const packages: TravelPackage[] = [
   },
 ]
 
+// English copy is layered onto the same records; see ./en/packages.
+packages.forEach((p) => localize(p, packagesEn[p.slug]))
+
 // ── Lookups and derived taxonomies ────────────────────────────────────────────
 
 export const getPackage = (slug: string | undefined) => packages.find((p) => p.slug === slug)
@@ -367,16 +378,16 @@ export const packageDestinations = packages
   .filter((d, i, all) => all.findIndex((x) => x.id === d.id) === i)
 
 export const durationBuckets = [
-  { id: 'short', label: '3–4 أيام', min: 1, max: 4 },
-  { id: 'mid', label: '5–6 أيام', min: 5, max: 6 },
-  { id: 'long', label: '7 أيام أو أكتر', min: 7, max: Infinity },
+  { id: 'short', get label() { return tr('3–4 أيام', durationBucketsEn.short) }, min: 1, max: 4 },
+  { id: 'mid', get label() { return tr('5–6 أيام', durationBucketsEn.mid) }, min: 5, max: 6 },
+  { id: 'long', get label() { return tr('7 أيام أو أكتر', durationBucketsEn.long) }, min: 7, max: Infinity },
 ] as const
 
 export const priceBuckets = [
-  { id: 'under15', label: 'أقل من 15,000 ج.م', min: 0, max: 14_999 },
-  { id: '15to30', label: '15,000 – 30,000 ج.م', min: 15_000, max: 30_000 },
-  { id: '30to60', label: '30,000 – 60,000 ج.م', min: 30_001, max: 60_000 },
-  { id: 'over60', label: 'أكتر من 60,000 ج.م', min: 60_001, max: Infinity },
+  { id: 'under15', get label() { return tr('أقل من 15,000 ج.م', priceBucketsEn.under15) }, min: 0, max: 14_999 },
+  { id: '15to30', get label() { return tr('15,000 – 30,000 ج.م', priceBucketsEn['15to30']) }, min: 15_000, max: 30_000 },
+  { id: '30to60', get label() { return tr('30,000 – 60,000 ج.م', priceBucketsEn['30to60']) }, min: 30_001, max: 60_000 },
+  { id: 'over60', get label() { return tr('أكتر من 60,000 ج.م', priceBucketsEn.over60) }, min: 60_001, max: Infinity },
 ] as const
 
 /** Ranks related packages: same destination, then same trip type, then shared feelings, then same scope. */

@@ -7,6 +7,8 @@
 /** A run of text; `mark` renders it as a highlighted phrase. */
 export type Segment = { text: string; mark?: boolean }
 
+import { localize, type Overlay } from '../i18n/localize'
+
 const img = (name: string) => `/images/${name}.webp`
 
 export const about = {
@@ -86,3 +88,77 @@ export const about = {
     secondary: { to: '/trips', label: 'تصفّح الباقات' },
   },
 }
+
+// ── English ───────────────────────────────────────────────────────────────────
+// Same provisional copy in English, layered onto `about` so the page reads one object.
+const aboutEn: Overlay<typeof about> = {
+  meta: {
+    title: 'About us',
+    description: 'Meet DreamWay Travel: our mission, vision and values, and how we help you discover destinations and travel experiences that feel like you.',
+  },
+  hero: {
+    eyebrow: 'About us',
+    lines: ['Your journey starts here...', 'and the world is waiting'],
+    text: "At DreamWay we believe travel isn't just moving from one place to another. It's an experience full of discovery and memories that last.",
+    image: { alt: 'A traveller standing on a mountain summit at dawn, looking out over ridges and a distant sea' },
+    scrollCue: 'Discover our story',
+  },
+  who: {
+    eyebrow: 'Who we are',
+    title: 'A trip that feels like you, from the first idea to the last memory.',
+    statement: [
+      { text: 'DreamWay is your place to discover ' },
+      { text: 'different travel experiences' },
+      { text: '. We help you explore new places and enjoy trips that combine ' },
+      { text: 'comfort, adventure' },
+      { text: ' and ' },
+      { text: 'beautiful memories' },
+      { text: '.' },
+    ],
+    support: 'We like to start with the most important question: how do you want to feel on your trip? From there we line up the destinations and packages that suit you, clearly and without the hassle.',
+    images: {
+      main: { alt: 'Hands unfolding a paper map on a wooden table by a window overlooking the Nile' },
+      inset: { alt: 'White felucca boats on the Nile in Aswan' },
+    },
+  },
+  mission: {
+    label: 'Point of departure',
+    title: 'Our mission',
+    text: 'We aim to make travel easier and more enjoyable by offering varied choices and experiences that help every traveller discover the world in their own way.',
+  },
+  vision: {
+    label: 'Destination',
+    title: 'Our vision',
+    text: 'To become the first choice for travellers looking for memorable experiences, and to help make discovering the world closer and easier for everyone.',
+  },
+  values: {
+    eyebrow: 'Our values',
+    title: 'Five values that guide our way',
+    intro: 'They are what we come back to in every choice, from how a destination looks on the page to the details of a package.',
+    items: [
+      { title: 'A passion for travel', text: 'We believe in the value of discovering new places and cultures.', image: { alt: 'Two hikers on a green mountain summit' } },
+      { title: 'Trust and transparency', text: 'Clarity and care for the traveller come first.', image: { alt: 'Felucca boats on the Nile' } },
+      { title: 'Quality and attention to detail', text: 'We care about every detail of the experience, from start to finish.', image: { alt: 'A traveller among the columns of Karnak Temple' } },
+      { title: 'Diversity and discovery', text: 'We celebrate the variety of destinations and experiences.', image: { alt: 'A traveller on a Bosphorus ferry' } },
+      { title: 'Traveller comfort', text: 'We work to make every step of the trip easier.', image: { alt: "A traveller relaxing in Dahab's turquoise water" } },
+    ],
+  },
+  experience: {
+    eyebrow: 'The DreamWay experience',
+    title: 'From inspiration to plan, in one place',
+    intro: 'Every step here already exists on the site, and you can try it right now.',
+    steps: [
+      { title: 'Discover destinations', text: 'Destinations in Egypt and abroad, each with its own story, photos and related packages.', cta: 'Browse destinations', image: { alt: 'Colourful balloons over the Nile Valley' } },
+      { title: 'Start with a feeling', text: "Adventure, relaxation or culture and history: pick a feeling and we'll line up the options for you.", cta: 'Choose your mood', image: { alt: 'Friends sandboarding on the dunes' } },
+      { title: 'Find the right package', text: 'Filter packages by destination, length and type, and see the itinerary day by day.', cta: 'Browse packages', image: { alt: 'A tour boat on turquoise water' } },
+      { title: 'Plan at your own pace', text: 'Compare several packages side by side before you decide, with no commitment.', cta: 'Try the comparison', image: { alt: 'Balloons over the valleys of Cappadocia at sunrise' } },
+    ],
+  },
+  closing: {
+    title: 'The world is full of stories... choose your next one',
+    text: 'Start discovering your next destination and let us be part of your journey.',
+    action: { label: 'Explore our destinations' },
+    secondary: { label: 'Browse packages' },
+  },
+}
+localize(about, aboutEn)

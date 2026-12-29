@@ -5,6 +5,8 @@
 // content exists. Trips are never copied here: they are derived from ./packages via `tripMatch`.
 import { packages, type PackageImage, type TravelPackage } from './packages'
 import type { Scope } from './landing'
+import { localize } from '../i18n/localize'
+import { destinationsEn } from './en/destinations'
 
 export type DestinationImage = PackageImage & {
   /** CSS object-position for cropping, e.g. '50% 40%'. */
@@ -327,6 +329,9 @@ export const destinations: Destination[] = [
     tripMatch: {},
   },
 ]
+
+// English copy is layered onto the same records; see ./en/destinations.
+destinations.forEach((d) => localize(d, destinationsEn[d.slug]))
 
 // ── Lookups and relationships ─────────────────────────────────────────────────
 

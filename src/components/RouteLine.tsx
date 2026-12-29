@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import { stopName } from '../data/en/stops'
 import { tr } from '../i18n/locale'
 
 const photos: Record<string, string> = {
@@ -60,7 +61,7 @@ export default function RouteLine({ stops, className = '' }: { stops: string[]; 
                 <svg aria-hidden="true" viewBox="0 0 16 20" className="w-[.85em]" fill="currentColor">
                   <path fillRule="evenodd" d="M8 20S0 11 0 8a8 8 0 1 1 16 0c0 3-8 12-8 12ZM8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6" />
                 </svg>
-                {stop}
+                {stopName(stop)}
               </span>
             </li>
           ))}

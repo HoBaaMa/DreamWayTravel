@@ -1,5 +1,6 @@
 import { getDestination } from "./destinations";
 import type { TravelPackage } from "./packages";
+import { stopsEn } from "./en/stops";
 
 export type Point = [number, number];
 export type Stop = { id: string; name: string; en: string; point: Point };
@@ -189,7 +190,7 @@ export function packageStops(pkg: TravelPackage) {
   if (!schedule || schedule.length !== pkg.route.length) return [];
   return pkg.route.flatMap((name, i) => {
     const point = places.find((p) => p.name === name)?.point ?? custom[name];
-    return point ? [{ id: name, name, en: name, point, day: schedule[i] - 1 }] : [];
+    return point ? [{ id: name, name, en: stopsEn[name] ?? name, point, day: schedule[i] - 1 }] : [];
   });
 }
 // Public domain Natural Earth relief, roads, water and boundaries rendered in Web Mercator.

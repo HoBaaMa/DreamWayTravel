@@ -3,11 +3,12 @@ import { tr } from '../i18n/locale'
 import { COMPARE_MAX, useCompare } from '../compare/useCompare'
 import { daysLabel, formatPrice, nightsLabel, packages, typeLabel, type TravelPackage } from '../data/packages'
 import { DemoNotice } from './ui'
+import { routeLine } from '../data/en/stops'
 
 // Built per render so the labels follow the current language.
 const rows = (): [string, (p: TravelPackage) => string][] => [
   [tr('الوجهة', 'Destination'), (p) => `${p.destination.name} · ${p.destination.country}`],
-  [tr('المسار', 'Route'), (p) => p.route.join(tr(' ← ', ' → '))],
+  [tr('المسار', 'Route'), (p) => routeLine(p.route)],
   [tr('المدة', 'Duration'), (p) => `${daysLabel(p.days)} · ${nightsLabel(p.nights)}`],
   [tr('نوع الرحلة', 'Trip type'), (p) => typeLabel(p.type)],
   [tr('يناسب', 'Best for'), (p) => p.audience],
