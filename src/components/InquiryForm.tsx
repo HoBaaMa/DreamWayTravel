@@ -318,11 +318,7 @@ export default function InquiryForm() {
               </p>
             )}
 
-            <div className="flex flex-col gap-4 border-t border-charcoal/8 pt-6 sm:flex-row sm:items-center sm:justify-between">
-              <p className="flex items-start gap-2 text-xs leading-[1.8] text-charcoal/70 sm:max-w-xs">
-                <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-ocean" />
-                {tr('وضع تجريبي: النموذج بيتحقق من بياناتك بس، ومش بيبعتها أو يحفظها حاليًا.', "Demo mode: the form only checks your details. It doesn't send or store them yet.")}
-              </p>
+            <div className="flex flex-col gap-4 border-t border-charcoal/8 pt-6 sm:flex-row sm:items-center sm:justify-end">
               <button
                 id="inq-submit"
                 type="submit"

@@ -135,7 +135,7 @@ function Channels() {
             <p className="mt-2 max-w-sm leading-[1.9] text-paper/85">{tr('أسهل طريقة تبدأ بيها كلام معانا. هنجهّز لك رسالة البداية، وانت تكمّل.', "The easiest way to start talking to us. We'll prepare the opening message and you take it from there.")}</p>
             <Value item={contact.whatsapp} tone="dark" className="mt-6 text-xl" />
             <div className="mt-auto pt-8">
-              <WhatsAppButton message={whatsappMessage()} tone="light" noteClassName="text-paper/75" className="w-full sm:w-auto" />
+              <WhatsAppButton message={whatsappMessage()} tone="light" className="w-full sm:w-auto" />
             </div>
           </article>
 
@@ -219,13 +219,11 @@ function ChannelCard({ icon, title, text, href, action, children }: { icon: Reac
       <p className="mt-1 text-sm leading-[1.8] text-charcoal/70">{text}</p>
       <div className="mt-4">{children}</div>
       <div className="mt-auto pt-5">
-        {href ? (
+        {href && (
           <a href={href} className="inline-flex min-h-11 items-center gap-2 font-kufi text-sm font-bold text-ocean after:absolute after:inset-0 after:rounded-3xl after:content-['']">
             {action}
             <Arrow />
           </a>
-        ) : (
-          <p className="text-xs text-charcoal/60">{tr('غير مفعّل بعد، لحين اعتماد البيانات', 'Not active yet, until the details are confirmed')}</p>
         )}
       </div>
     </article>
@@ -267,9 +265,6 @@ function InquirySection() {
                 </li>
               ))}
             </ol>
-            <p className="mt-10 rounded-2xl border border-paper/25 px-4 py-3 text-sm leading-[1.8] text-paper/85">
-              {tr('الإرسال الفعلي للطلبات لسه قيد الإعداد. لحد ما يتفعّل، النموذج بيتحقق من بياناتك بس ومش بيبعتها لحد.', "Sending real requests is still being set up. Until then, the form only checks your details and doesn't send them to anyone.")}
-            </p>
           </div>
         </aside>
 

@@ -62,7 +62,7 @@ export default function TripDetailPage() {
                 <dd className="mt-1 font-kufi text-base leading-[1.6] font-bold">{typeLabel(pkg.type)}</dd>
               </div>
               <div className="px-2">
-                <dt className="text-xs text-charcoal/65">{tr('يبدأ من · تجريبي', 'From · sample')}</dt>
+                <dt className="text-xs text-charcoal/65">{tr('يبدأ من', 'From')}</dt>
                 <dd className="mt-1 font-kufi text-lg font-bold text-ocean-deep">{formatPrice(pkg.samplePrice)}</dd>
               </div>
             </dl>

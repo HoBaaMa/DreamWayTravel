@@ -77,7 +77,7 @@ export default function PackageCard({ pkg, headingLevel = 'h3', translation, rec
 
         <div className="mt-auto flex items-end justify-between gap-3 border-t border-charcoal/10 pt-5">
           <p>
-            <span className="block text-xs text-charcoal/65">{translation ? 'Estimated from' : tr('يبدأ من · سعر تجريبي', 'From · sample price')}</span>
+            <span className="block text-xs text-charcoal/65">{translation ? 'Estimated from' : tr('يبدأ من', 'From')}</span>
             <span className="font-kufi text-lg font-bold text-ocean-deep">{translation ? `EGP ${pkg.samplePrice.toLocaleString('en-US')}` : formatPrice(pkg.samplePrice)}</span>
             <span className="text-xs text-charcoal/65">{translation ? ' per person' : tr(' للفرد', ' per person')}</span>
           </p>

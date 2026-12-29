@@ -14,7 +14,7 @@ const rows = (): [string, (p: TravelPackage) => string][] => [
   [tr('يناسب', 'Best for'), (p) => p.audience],
   [tr('الإقامة', 'Stay'), (p) => p.accommodation],
   [tr('مستوى النشاط', 'Activity level'), (p) => p.activityLevel],
-  [tr('يبدأ من (سعر تجريبي)', 'From (sample price)'), (p) => tr(`${formatPrice(p.samplePrice)} للفرد`, `${formatPrice(p.samplePrice)} per person`)],
+  [tr('يبدأ من', 'From'), (p) => tr(`${formatPrice(p.samplePrice)} للفرد`, `${formatPrice(p.samplePrice)} per person`)],
 ]
 
 /** The single comparison view, used inline on the landing page and inside the tray on trip pages. */

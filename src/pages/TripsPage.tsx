@@ -203,7 +203,7 @@ function FilterFields({ f, set }: { f: Filters; set: Setter }) {
             </option>
           ))}
         </Select>
-        <Select label={tr('السعر التجريبي للفرد', 'Sample price per person')} value={f.price} onChange={(v) => set('price', v)}>
+        <Select label={tr('السعر للفرد', 'Price per person')} value={f.price} onChange={(v) => set('price', v)}>
           <option value="">{tr('أي سعر', 'Any price')}</option>
           {priceBuckets.map((b) => (
             <option key={b.id} value={b.id}>

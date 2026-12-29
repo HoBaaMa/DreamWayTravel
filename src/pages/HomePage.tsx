@@ -166,7 +166,6 @@ export default function HomePage() {
                     )
                   })}
                 </ul>
-                <p className="mt-4 text-xs text-charcoal/65">{tr('اقتراحات توضيحية، ولا تعني توفّر رحلات إليها.', "Illustrative suggestions; they don't mean trips are available there.")}</p>
               </div>
             </div>
           </div>
@@ -604,7 +603,7 @@ function TripCard({
           ))}
         </dl>
         <p className="mt-4 rounded-xl bg-paper px-3 py-2.5 text-xs leading-[1.8] text-charcoal/70">
-          {tr('يبدأ من', 'From')} <span className="font-kufi text-sm font-bold text-ocean-deep">{formatPrice(t.samplePrice)}</span> {tr('للفرد · سعر تجريبي', 'per person · sample price')}
+          {tr('يبدأ من', 'From')} <span className="font-kufi text-sm font-bold text-ocean-deep">{formatPrice(t.samplePrice)}</span> {tr('للفرد', 'per person')}
         </p>
         <div className="mt-auto flex gap-2 pt-6">
           <button

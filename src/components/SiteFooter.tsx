@@ -61,7 +61,6 @@ export default function SiteFooter() {
             </Link>
           </div>
         </div>
-        <p className="mx-auto mt-9 max-w-7xl border-t border-paper/20 pt-5 text-sm text-paper/75">{tr('نسخة تجريبية للمراجعة. كل الوجهات والرحلات والباقات المعروضة توضيحية.', 'Preview version for review. All destinations, trips and packages shown are illustrative.')}</p>
       </div>
     </footer>
   )

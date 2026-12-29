@@ -26,7 +26,7 @@ export default function InquiryCTA({ packageTitle, slug }: { packageTitle: strin
           {tr('اسأل عن الباقة دي', 'Ask about this package')}
           <Arrow />
         </Link>
-        <WhatsAppButton message={whatsappMessage({ packageTitle })} tone="ghost" noteClassName="text-paper/80" />
+        <WhatsAppButton message={whatsappMessage({ packageTitle })} tone="ghost" />
       </div>
     </section>
   )
