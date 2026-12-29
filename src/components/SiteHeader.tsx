@@ -23,12 +23,9 @@ export default function SiteHeader() {
   // Close the menu on route change.
   useEffect(() => setMenuOpen(false), [fullPath])
 
-  // Header stays transparent until the page has been scrolled past 5% of its scrollable height.
+  // Header shows its background as soon as the page is scrolled at all.
   useEffect(() => {
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight
-      setScrolled(max > 0 && window.scrollY > max * 0.05)
-    }
+    const onScroll = () => setScrolled(window.scrollY > 0)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
