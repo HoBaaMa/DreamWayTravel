@@ -1,7 +1,7 @@
 import Link from '../i18n/Link'
-import { contact, contactText, hasPlaceholders } from '../config/contact'
+import { contact, contactText } from '../config/contact'
 import { getDestination } from '../data/destinations'
-import { DemoTag, Logo, Ltr } from './ui'
+import { Logo, Ltr } from './ui'
 import { siteNav } from './siteNav'
 import { tr, useLocale } from '../i18n/locale'
 
@@ -56,7 +56,6 @@ export default function SiteFooter() {
               <Ltr>{contact.email.value}</Ltr>
               <Ltr>{contact.phone.value}</Ltr>
             </address>
-            {hasPlaceholders(contact.address, contact.email, contact.phone) && <DemoTag className="mt-2 text-sky">{tr('بيانات تجريبية', 'Sample details')}</DemoTag>}
             <Link to="/contact" viewTransition className="mt-4 flex min-h-10 w-fit items-center gap-2 font-kufi font-bold text-paper hover:text-sky hover:underline">
               {tr('كل طرق التواصل ونموذج الاستفسار', 'All contact options and the inquiry form')}
             </Link>

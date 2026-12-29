@@ -3,7 +3,7 @@ import ClosingCard from '../components/ClosingCard'
 import DestinationCard from '../components/DestinationCard'
 import { ActiveFilters, ChoiceChip, EmptyResults, SearchField, useFilterParams } from '../components/filters'
 import RouteLine from '../components/RouteLine'
-import { Arrow, DemoTag, Eyebrow, HeroLines, delay, useDocumentTitle } from '../components/ui'
+import { Arrow, Eyebrow, HeroLines, delay, useDocumentTitle } from '../components/ui'
 import { destinations, tripsFor } from '../data/destinations'
 import { destinationFeels, feels } from '../data/landing'
 import { destinationsLabel, normalizeArabic } from '../data/packages'
@@ -93,7 +93,6 @@ export default function DestinationsPage() {
               <span className="text-sm text-charcoal/70">{tr(`${destinationsLabel(destinations.length)} للعرض`, `${destinationsLabel(destinations.length)} to explore`)}</span>
             </div>
             <p className="hero-in mt-6 max-w-xl text-sm leading-[1.8] text-charcoal/70" style={delay(680)}>
-              <DemoTag className="me-2 text-ocean-deep">{tr('محتوى توضيحي', 'Illustrative content')}</DemoTag>
               {tr('الأوصاف والصور توضيحية لأغراض العرض، والباقات المرتبطة تجريبية.', 'Descriptions and photos are illustrative, and the related packages are samples.')}
             </p>
           </div>

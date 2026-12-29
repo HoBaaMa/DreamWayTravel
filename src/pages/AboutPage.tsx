@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Link from '../i18n/Link'
 import ClosingCard from '../components/ClosingCard'
-import { Arrow, DemoTag, Eyebrow, HeroLines, delay, useDocumentTitle } from '../components/ui'
+import { Arrow, Eyebrow, HeroLines, delay, useDocumentTitle } from '../components/ui'
 import { about } from '../data/about'
 import { destinations } from '../data/destinations'
 import { destinationsLabel, packages, packagesLabel } from '../data/packages'
@@ -65,7 +65,6 @@ function Hero() {
             <span className="about-scroll-dot absolute inset-x-0 top-0 h-4 bg-sky" />
           </span>
         </a>
-        <span className="absolute start-4 bottom-4 rounded-full bg-paper/90 px-3 py-1 text-xs font-medium text-charcoal md:start-6 md:bottom-6">{tr('صورة توضيحية', 'Illustrative photo')}</span>
       </div>
     </section>
   )
@@ -95,7 +94,6 @@ function WhoWeAre() {
           <p data-reveal className="mt-8 max-w-xl border-s-2 border-sand ps-5 text-lg leading-[1.9] text-charcoal/80">
             {w.support}
           </p>
-          <DemoTag className="mt-6 text-charcoal/70">{tr('نص مبدئي، قيد الاعتماد', 'Provisional copy, pending approval')}</DemoTag>
         </div>
 
         {/* Layered collage: a tall photo with a postcard inset and a short route between them. */}
@@ -132,7 +130,6 @@ function MissionVision() {
               {tr('إحنا ماشيين لفين؟', 'Where are we heading?')}
             </h2>
           </div>
-          <DemoTag className="text-sky">{tr('صياغة مبدئية', 'Provisional wording')}</DemoTag>
         </div>
 
         <div data-reveal="route" className="about-route relative mt-14 grid gap-16 md:mt-20 lg:grid-cols-2 lg:gap-0">
@@ -252,7 +249,6 @@ function Experience() {
           ))}
         </ol>
         <p className="mt-6 text-sm leading-[1.8] text-charcoal/65">
-          <DemoTag className="me-2 text-ocean-deep">{tr('محتوى توضيحي', 'Illustrative content')}</DemoTag>
           {tr('الوجهات والباقات المعروضة على الموقع تجريبية لأغراض العرض.', 'The destinations and packages on this site are samples for demonstration.')}
         </p>
       </div>

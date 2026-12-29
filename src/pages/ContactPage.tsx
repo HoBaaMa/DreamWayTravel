@@ -3,15 +3,14 @@ import ClosingCard from '../components/ClosingCard'
 import InquiryForm from '../components/InquiryForm'
 import WhatsAppButton from '../components/WhatsAppButton'
 import { ClockIcon, MailIcon, PhoneIcon, PinIcon, ShareIcon, SocialIcon, WhatsAppIcon } from '../components/contactIcons'
-import { Arrow, DemoTag, Eyebrow, HeroLines, Ltr, delay, useDocumentTitle } from '../components/ui'
-import { contact, contactText, contactLinks, hasPlaceholders, isLive } from '../config/contact'
+import { Arrow, Eyebrow, HeroLines, Ltr, delay, useDocumentTitle } from '../components/ui'
+import { contact, contactText, contactLinks } from '../config/contact'
 import { whatsappMessage } from '../contact/whatsapp'
 import { tr } from '../i18n/locale'
 
 // Contact & Inquiries: hero → contact channels → inquiry form → closing CTA.
 // Contact details come from src/config/contact.ts; the form submission is a demo (src/contact/submitInquiry.ts).
 
-const placeholderLabel = () => tr('قيمة مؤقتة', 'Placeholder')
 
 export default function ContactPage() {
   useDocumentTitle(
@@ -82,7 +81,6 @@ function Hero() {
               className="hero-settle aspect-[4/3] w-full object-cover object-[60%_50%]"
               style={delay(140)}
             />
-            <figcaption className="absolute start-4 top-4 rounded-full bg-paper/90 px-3 py-1 text-xs font-medium text-charcoal">{tr('صورة توضيحية', 'Illustrative photo')}</figcaption>
           </figure>
           {/* Postcard: the ways to reach us. */}
           <div className="hero-in absolute -bottom-2 start-3 w-[min(17rem,72%)] rotate-[-3deg] rounded-2xl bg-white p-4 shadow-[0_24px_50px_-24px_rgba(23,26,43,0.55)] sm:start-6 lg:-bottom-8 lg:-start-8" style={delay(900)}>
@@ -122,7 +120,6 @@ function Channels() {
               {tr('سؤال سريع؟ واتساب أسهل. تفاصيل أكتر؟ النموذج تحت بيرتّب لك كل حاجة.', 'A quick question? WhatsApp is easiest. More details? The form below organises everything for you.')}
             </p>
           </div>
-          {hasPlaceholders(contact.phone, contact.whatsapp, contact.email) && <DemoTag className="text-charcoal/70">{tr('بيانات التواصل مؤقتة لحين اعتمادها', 'Contact details are placeholders until confirmed')}</DemoTag>}
         </div>
 
         <div data-reveal="stagger" className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[auto_auto]">
@@ -197,7 +194,6 @@ function Channels() {
               <span className="text-ocean">{r.icon}</span>
               <dt className="text-charcoal/65">{r.label}:</dt>
               <dd className="font-medium">{contactText(r.item)}</dd>
-              {!isLive(r.item) && <DemoTag className="text-charcoal/60">{placeholderLabel()}</DemoTag>}
             </div>
           ))}
         </dl>
@@ -210,7 +206,6 @@ function Value({ item, tone = 'light', className = '' }: { item: { value: string
   return (
     <p className={`flex flex-wrap items-center gap-x-3 gap-y-1.5 font-medium ${className}`}>
       <Ltr>{item.value}</Ltr>
-      {!isLive(item) && <DemoTag className={tone === 'dark' ? 'text-sky' : 'text-charcoal/60'}>{placeholderLabel()}</DemoTag>}
     </p>
   )
 }

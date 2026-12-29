@@ -6,7 +6,7 @@ import ClosingCard from '../components/ClosingCard'
 import CompareTray from '../components/CompareTray'
 import DestinationCard from '../components/DestinationCard'
 import PackageCard from '../components/PackageCard'
-import { Arrow, DemoNotice, DemoTag, Eyebrow, HeroLines, delay, useDocumentTitle } from '../components/ui'
+import { Arrow, DemoNotice, Eyebrow, HeroLines, delay, useDocumentTitle } from '../components/ui'
 import { getDestination, relatedDestinations, tripsFor } from '../data/destinations'
 import { destinationFeels, feels } from '../data/landing'
 import { packagesLabel } from '../data/packages'
@@ -57,7 +57,6 @@ export default function DestinationDetailPage() {
             />
             <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-charcoal/90 via-charcoal/45 to-charcoal/5" />
             <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-l from-charcoal/45 to-transparent ltr:bg-gradient-to-r" />
-            <span className="absolute start-4 top-4 rounded-full bg-paper px-3 py-1 text-xs font-medium text-charcoal md:start-6 md:top-6">{tr('صورة توضيحية', 'Illustrative photo')}</span>
 
             <div className="w-full p-6 pt-24 md:p-12 lg:p-14">
               <Eyebrow light>{place}</Eyebrow>
@@ -97,7 +96,6 @@ export default function DestinationDetailPage() {
                 <p key={p}>{p}</p>
               ))}
             </div>
-            <DemoTag className="mt-5 text-charcoal/70">{tr('وصف توضيحي، وليس معلومات سفر مؤكدة', 'Illustrative description, not confirmed travel information')}</DemoTag>
             {more.length > 0 && (
               <div className={`mt-10 grid gap-4 ${more.length > 1 ? 'grid-cols-2' : ''}`}>
                 {more.slice(0, 2).map((im) => (
@@ -136,7 +134,6 @@ export default function DestinationDetailPage() {
               <h2 id="highlights-title" data-reveal="mask" className="font-kufi text-3xl leading-[1.45] font-bold md:text-4xl">
                 {tr(`تجارب تستنّاك في ${d.name}`, `Experiences waiting for you in ${d.name}`)}
               </h2>
-              <DemoTag className="text-charcoal/70">{tr('أمثلة توضيحية من الباقات التجريبية', 'Illustrative examples from the sample packages')}</DemoTag>
             </div>
             <ol data-reveal="stagger" className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {d.highlights.map((h, i) => (

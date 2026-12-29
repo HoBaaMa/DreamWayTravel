@@ -96,7 +96,6 @@ export default function TripDetailPage() {
               style={{ viewTransitionName: `trip-${pkg.slug}` }}
               className="animate-fade aspect-[16/9] w-full rounded-3xl object-cover md:aspect-[2/1] lg:aspect-auto lg:h-full lg:max-h-[620px]"
             />
-            <figcaption className="absolute start-4 top-4 rounded-full bg-paper px-3 py-1 text-xs font-medium">{tr('صورة توضيحية', 'Illustrative photo')}</figcaption>
           </figure>
         </div>
       </section>
@@ -213,7 +212,6 @@ export default function TripDetailPage() {
             {tr('لمحة من الرحلة', 'A glimpse of the trip')}
           </h2>
           <Gallery images={pkg.images} title={pkg.title} />
-          <p className="mt-3 text-xs text-charcoal/65">{tr('صور توضيحية لأغراض العرض.', 'Illustrative photos for demonstration.')}</p>
         </div>
       </section>
 

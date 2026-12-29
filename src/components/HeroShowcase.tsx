@@ -294,7 +294,6 @@ export default function HeroShowcase() {
             {tr('استكشف الوجهات', 'Explore destinations')}
             <Arrow />
           </a>
-          <p className="text-xs text-paper/60 lg:mt-3">{tr('صور توضيحية', 'Illustrative photos')}</p>
         </div>
       </div>
       <PaperEdge hero />

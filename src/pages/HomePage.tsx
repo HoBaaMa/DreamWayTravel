@@ -8,7 +8,7 @@ import { useCompare } from '../compare/useCompare'
 import ComparePanel from '../components/ComparePanel'
 import ClosingCard from '../components/ClosingCard'
 import HeroShowcase from '../components/HeroShowcase'
-import { Arrow, DemoNotice, DemoTag, Eyebrow, useDocumentTitle } from '../components/ui'
+import { Arrow, DemoNotice, Eyebrow, useDocumentTitle } from '../components/ui'
 import { tiltHandlers } from '../motion/motion'
 import { byId, destinations, feels, type FeelId, type Scope } from '../data/landing'
 import { daysLabel, destinationsLabel, featuredPackages, formatPrice, typeLabel, type TravelPackage } from '../data/packages'
@@ -321,7 +321,6 @@ export default function HomePage() {
                 </span>
               </div>
             )}
-            <p className="mt-4 text-xs text-paper/60">{tr('وجهات توضيحية لاختبار طريقة العرض. اضغط على أي وجهة لتفاصيلها والباقات المرتبطة بيها.', 'Illustrative destinations for testing the layout. Select any destination for its details and related packages.')}</p>
           </div>
         </section>
 
@@ -513,7 +512,6 @@ export default function HomePage() {
                   <div data-stop="0" className="mt-7 text-center md:mt-10"><div className="journey-start">{start}</div></div>
                 </div>
 
-                <div className="mt-6 text-center"><DemoTag>{tr('رحلة مقترحة للزائر، قيد التأكيد', 'Suggested visitor journey, to be confirmed')}</DemoTag></div>
               </div>
             )
           })()}

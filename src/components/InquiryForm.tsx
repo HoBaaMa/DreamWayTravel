@@ -28,7 +28,7 @@ import { getDestination } from '../data/destinations'
 import { arCount, daysLabel, getPackage, packages } from '../data/packages'
 import { ChatIcon, CompassIcon, DotsIcon, SparkIcon, Spinner, SuitcaseIcon } from './contactIcons'
 import WhatsAppButton from './WhatsAppButton'
-import { Arrow, CheckIcon, DemoTag, InfoIcon } from './ui'
+import { Arrow, CheckIcon, InfoIcon } from './ui'
 import { currentLocale, enCount, tr } from '../i18n/locale'
 
 const typeIcons: Record<InquiryTypeId, (p: { className?: string }) => ReactNode> = {
@@ -493,9 +493,6 @@ function Confirmation({
       <p role="status" className="mt-3 max-w-xl text-base leading-[1.9] text-charcoal/80 md:text-lg">
         {demo ? tr('إرسال الطلب الفعلي سيكون متاحاً قريباً.', 'Sending real requests will be available soon.') : tr('وصلنا طلبك، وفريقنا هيتواصل معاك.', "We've received your request and our team will be in touch.")}
       </p>
-      {demo && (
-        <DemoTag className="mt-4 text-charcoal/70">{tr('وضع تجريبي · لم يتم إرسال أو حفظ أي بيانات', 'Demo mode · nothing was sent or stored')}</DemoTag>
-      )}
 
       <dl className="mt-7 grid gap-x-6 rounded-2xl border border-sand bg-paper p-5 sm:grid-cols-2">
         {rows.map(([k, v]) => (
