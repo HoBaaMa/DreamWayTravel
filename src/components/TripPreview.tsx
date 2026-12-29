@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { ItineraryDay, TravelPackage } from '../data/packages'
 import { Chevron, CrossIcon } from './ui'
+import { useLocale } from '../i18n/locale'
 
 // Match days without their own photo to the stop on that day.
 const dayPhotos: Record<string, string[]> = {
@@ -68,7 +69,9 @@ function StoryRoute({ days, index, select }: { days: ItineraryDay[]; index: numb
   // Equal-length arcs keep the moving icon and the drawn stroke on the same day.
   const step = width / days.length
   const bend = Math.min(34, step * .45)
-  const path = `M${width} 36` + days.map((_, i) => ` q${-step / 2} ${i % 2 ? bend : -bend} ${-step} 0`).join('')
+  // The journey travels in the reading direction: right → left in RTL, left → right in LTR.
+  const fwd = useLocale().dir === 'rtl' ? -1 : 1
+  const path = `M${fwd < 0 ? width : 0} 36` + days.map((_, i) => ` q${(fwd * step) / 2} ${i % 2 ? bend : -bend} ${fwd * step} 0`).join('')
   const progress = width ? (index + 1) / days.length : 0
   return (
     <div ref={track} className="relative mx-5 h-[72px]">
@@ -76,9 +79,9 @@ function StoryRoute({ days, index, select }: { days: ItineraryDay[]; index: numb
         <path d={path} stroke="currentColor" strokeOpacity=".7" strokeWidth="2" strokeDasharray="4 7" />
         <path d={path} className="journey-progress text-accent" pathLength="1" stroke="currentColor" strokeWidth="3" strokeDasharray="1" strokeDashoffset={1 - progress} />
       </svg>
-      <span className="absolute top-1/2 right-0 size-3 translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-paper bg-ocean" />
+      <span className="absolute top-1/2 start-0 size-3 -translate-y-1/2 rtl:translate-x-1/2 ltr:-translate-x-1/2 rounded-full border-2 border-paper bg-ocean" />
       {days.map((day, i) => (
-        <button key={i} type="button" aria-label={`اليوم ${i + 1}: ${day.title}`} aria-current={index === i ? 'step' : undefined} onClick={() => select(i)} style={{right: `${((i + 1) / days.length) * 100}%`}} className="absolute top-1/2 grid size-10 translate-x-1/2 -translate-y-1/2 place-items-center rounded-full">
+        <button key={i} type="button" aria-label={`اليوم ${i + 1}: ${day.title}`} aria-current={index === i ? 'step' : undefined} onClick={() => select(i)} style={{insetInlineStart: `${((i + 1) / days.length) * 100}%`}} className="absolute top-1/2 grid size-10 -translate-y-1/2 rtl:translate-x-1/2 ltr:-translate-x-1/2 place-items-center rounded-full">
           <span className={`size-3 rounded-full border-2 border-paper ${i < index ? 'bg-accent' : 'bg-ocean'}`} />
         </button>
       ))}
@@ -97,6 +100,7 @@ export default function TripPreview({ trip, close }: { trip: TravelPackage; clos
   const day = trip.itinerary[index]
   const photo = dayPhotos[trip.slug]?.[index]
   const src = day.image?.src ?? (photo ? `/images/${photo}.webp` : trip.images[0].src)
+  const fwd = useLocale().dir === 'rtl' ? -1 : 1
   const move = (delta: number) => setIndex(i => Math.max(0, Math.min(count - 1, i + delta)))
 
   useLayoutEffect(() => {
@@ -120,11 +124,11 @@ export default function TripPreview({ trip, close }: { trip: TravelPackage; clos
       onTouchStart={e => { start.current = e.touches[0].clientX }}
       onTouchEnd={e => {
         const dx = e.changedTouches[0].clientX - start.current
-        if (Math.abs(dx) > 55) move(dx > 0 ? 1 : -1)
+        // Swiping against the reading direction pulls the next day in.
+        if (Math.abs(dx) > 55) move(Math.sign(dx) === fwd ? -1 : 1)
       }}
       onKeyDown={e => {
-        if (e.key === 'ArrowLeft') move(1)
-        if (e.key === 'ArrowRight') move(-1)
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') move(e.key === (fwd > 0 ? 'ArrowRight' : 'ArrowLeft') ? 1 : -1)
       }}
     >
       <div className="absolute inset-0 overflow-clip">

@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import Link from '../i18n/Link'
 import { useDocumentTitle } from '../components/ui'
 
 export default function NotFoundPage({ message = 'الصفحة اللي بتدوّر عليها مش موجودة.' }: { message?: string }) {

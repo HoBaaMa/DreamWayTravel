@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
-import { Link, useViewTransitionState } from 'react-router'
+import { useViewTransitionState } from 'react-router'
+import Link from '../i18n/Link'
+import { useLocalePath } from '../i18n/locale'
 import { useCompare } from '../compare/useCompare'
 import { daysLabel, formatPrice, typeLabel, type TravelPackage } from '../data/packages'
 import { Arrow, CheckIcon } from './ui'
@@ -15,7 +17,7 @@ export default function PackageCard({ pkg, headingLevel = 'h3', translation, rec
   const hero = pkg.images[0]
   const href = `/trips/${pkg.slug}`
   // Dreamy may show the same trip as the underlying page. Only page cards morph.
-  const morphing = useViewTransitionState(href) && !recommendation
+  const morphing = useViewTransitionState(useLocalePath()(href)) && !recommendation
 
   return (
     <article

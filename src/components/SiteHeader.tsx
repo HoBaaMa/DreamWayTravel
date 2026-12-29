@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useLocation, useNavigation } from 'react-router'
-import { Ltr, Logo, MenuIcon } from './ui'
+import { useLocation, useNavigation } from 'react-router'
+import Link from '../i18n/Link'
+import { useLocale } from '../i18n/locale'
+import LanguageSwitch from './LanguageSwitch'
+import { Logo, MenuIcon } from './ui'
 import { PRIMARY_CTA, siteNav } from './siteNav'
 import MobileMenu from './MobileMenus'
 
 export default function SiteHeader() {
-  const { pathname } = useLocation()
+  const { pathname: fullPath } = useLocation()
+  const { path: pathname, locale, en } = useLocale()
   const [menuOpen, setMenuOpen] = useState(false)
   const [origin, setOrigin] = useState({ x: 0, y: 0 })
   const [activeSection, setActiveSection] = useState('')
@@ -17,7 +21,7 @@ export default function SiteHeader() {
   const onDark = (isHome || pathname === '/about') && !scrolled
 
   // Close the menu on route change.
-  useEffect(() => setMenuOpen(false), [pathname])
+  useEffect(() => setMenuOpen(false), [fullPath])
 
   // Header stays transparent until the page has been scrolled past 5% of its scrollable height.
   useEffect(() => {
@@ -32,7 +36,7 @@ export default function SiteHeader() {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }
-  }, [pathname])
+  }, [fullPath])
 
   // Mobile menu: close on Escape (returning focus to the toggle) and when the desktop nav takes over.
   useEffect(() => {
@@ -66,7 +70,7 @@ export default function SiteHeader() {
       if (el) io.observe(el)
     })
     return () => io.disconnect()
-  }, [isHome])
+  }, [isHome, locale])
 
   const isActive = (item: (typeof siteNav)[number]) =>
     'section' in item ? isHome && activeSection === item.section : pathname.startsWith(item.to)
@@ -84,11 +88,11 @@ export default function SiteHeader() {
           viewTransition
           onClick={() => isHome && window.scrollTo({ top: 0 })}
           className="inline-flex min-h-11 shrink-0 items-center rounded-lg"
-          aria-label="DreamWay Travel — الرئيسية"
+          aria-label={en ? 'DreamWay Travel — Home' : 'DreamWay Travel — الرئيسية'}
         >
           <Logo className={`h-11 transition-[filter] duration-300 md:h-14 lg:max-xl:h-12 ${onDark ? 'brightness-0 invert' : ''}`} />
         </Link>
-        <nav aria-label="التنقل الرئيسي" className="hidden items-center gap-3 text-sm lg:flex xl:gap-5">
+        <nav aria-label={en ? 'Main navigation' : 'التنقل الرئيسي'} className="hidden items-center gap-3 text-sm lg:flex xl:gap-5">
           {siteNav.map((item) => {
             const active = isActive(item)
             return (
@@ -99,7 +103,7 @@ export default function SiteHeader() {
                 aria-current={active ? ('section' in item ? 'location' : 'page') : undefined}
                 className={`relative inline-flex min-h-11 items-center px-1 whitespace-nowrap transition-colors ${onDark ? `hover:text-sand ${active ? 'font-bold text-paper' : 'text-paper/85'}` : `hover:text-ocean ${active ? 'font-bold text-ocean' : 'text-charcoal/80'}`}`}
               >
-                {item.label}
+                {item.label[locale]}
                 <span
                   aria-hidden="true"
                   className={`absolute inset-x-1 bottom-1.5 h-0.5 rounded-full bg-sand transition-transform duration-300 ${active ? 'scale-x-100' : 'scale-x-0'}`}
@@ -108,16 +112,14 @@ export default function SiteHeader() {
             )
           })}
         </nav>
-        <div className="flex items-center gap-4">
-          <span className={`hidden text-xs ${pathname !== '/map-explorer' ? '2xl:inline' : ''} ${onDark ? 'text-paper/75' : 'text-charcoal/65'}`}>
-            العربية · <Ltr>English</Ltr> قريبًا
-          </span>
+        <div className="flex items-center gap-2 md:gap-3 xl:gap-4">
+          <LanguageSwitch className={onDark ? 'text-paper/90 hover:bg-paper/10' : 'text-charcoal/75 hover:bg-charcoal/5 hover:text-ocean'} />
           <Link
             to={PRIMARY_CTA.to}
             viewTransition={!isHome}
             className="press hidden min-h-11 items-center rounded-xl bg-ocean px-3 xl:px-5 whitespace-nowrap font-kufi text-sm font-bold text-paper hover:bg-ocean-deep md:inline-flex"
           >
-            {PRIMARY_CTA.label}
+            {PRIMARY_CTA.label[locale]}
           </Link>
           <button
             ref={menuButton}
@@ -131,7 +133,7 @@ export default function SiteHeader() {
               setMenuOpen(true)
             }}
           >
-            <span className="sr-only">فتح القائمة</span>
+            <span className="sr-only">{en ? 'Open menu' : 'فتح القائمة'}</span>
             <MenuIcon open={menuOpen} />
           </button>
         </div>

@@ -1,5 +1,8 @@
 import { useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router";
+import { useSearchParams } from "react-router";
+import Link from "../i18n/Link";
+import { useLocale } from "../i18n/locale";
+import LanguageSwitch from "../components/LanguageSwitch";
 import { places, findPlace, journeys, packageNames } from "../data/maps";
 import { tripsFor } from "../data/destinations";
 import { Arrow, SearchIcon, useDocumentTitle } from "../components/ui";
@@ -41,7 +44,7 @@ function SymbolIcon({ kind }: { kind: "pin" | "route" | "world" }) {
 }
 export default function MapExplorer() {
   const [params, setParams] = useSearchParams();
-  const en = params.get("lang") === "en";
+  const { en } = useLocale();
   const t = (ar: string, english: string) => (en ? english : ar);
   const title = t("استكشف الخريطة", "Explore the map");
   useDocumentTitle(title);
@@ -57,7 +60,6 @@ export default function MapExplorer() {
       : [];
   const show = (id = "", path = "", tab = routes) => {
     const next = new URLSearchParams();
-    if (en) next.set("lang", "en");
     if (id) next.set("place", id);
     if (path) next.set("route", path);
     if (tab) next.set("tab", "routes");
@@ -82,8 +84,6 @@ export default function MapExplorer() {
   );
   return (
     <section
-      dir={en ? "ltr" : "rtl"}
-      lang={en ? "en" : "ar"}
       className="mx-auto max-w-[92rem] px-3 pb-[calc(4rem+env(safe-area-inset-bottom))] pt-5 text-ocean md:px-8 md:pt-9 [&_button]:cursor-pointer"
     >
       <div className="mb-6 flex items-start justify-between gap-2 px-1 md:mb-8 md:items-center">
@@ -119,18 +119,7 @@ export default function MapExplorer() {
             )}
           </p>
         </div>
-        <button
-          className="flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-sand bg-white px-3 text-sm font-semibold hover:border-ocean md:px-5"
-          onClick={() =>
-            setParams(
-              { ...Object.fromEntries(params), lang: en ? "ar" : "en" },
-              { preventScrollReset: true },
-            )
-          }
-        >
-          <SymbolIcon kind="world" />
-          {t("English", "العربية")}
-        </button>
+        <LanguageSwitch className="shrink-0 rounded-full border border-sand bg-white px-3 hover:border-ocean md:px-5" />
       </div>
       <div
         ref={explorer}

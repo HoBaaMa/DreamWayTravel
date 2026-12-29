@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useCompare } from "../compare/useCompare";
 import { start } from "./conversation";
+import { useLocale } from "../i18n/locale";
 import Action from "./Controls";
 import { Mark } from "./DreamyIdentity";
 
@@ -48,7 +49,10 @@ function useDiscovery() {
 export default function DreamyWidget() {
   const visible = useDiscovery();
   const [mode, change] = useState<"initial" | "open" | "collapsed">("initial");
-  const [conversation, setConversation] = useState(start);
+  const { locale } = useLocale();
+  const [conversation, setConversation] = useState(() => ({ ...start, lang: locale }));
+  // Follow the site language when the visitor switches it.
+  useEffect(() => setConversation((c) => (c.lang === locale ? c : { ...c, lang: locale })), [locale]);
   const panel = useRef<HTMLDialogElement>(null);
   const launch = useRef<HTMLButtonElement>(null);
   const { ids } = useCompare();

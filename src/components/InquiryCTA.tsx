@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import Link from '../i18n/Link'
 import { whatsappMessage } from '../contact/whatsapp'
 import WhatsAppButton from './WhatsAppButton'
 import { Arrow } from './ui'

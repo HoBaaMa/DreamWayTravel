@@ -1,6 +1,8 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
-import { Link } from 'react-router'
+import Link from '../i18n/Link'
+import { useLocale, type Locale } from '../i18n/locale'
+import LanguageSwitch from './LanguageSwitch'
 import { Logo } from './ui'
 import { PRIMARY_CTA, siteNav } from './siteNav'
 
@@ -16,12 +18,12 @@ export type MobileMenuProps = {
 
 const stroke = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 
-function CloseButton({ onClose, className = '' }: { onClose: () => void; className?: string }) {
+function CloseButton({ onClose, label, className = '' }: { onClose: () => void; label: string; className?: string }) {
   const ref = useRef<HTMLButtonElement>(null)
   useEffect(() => ref.current?.focus(), [])
   return (
     <button ref={ref} type="button" onClick={onClose} className={`press grid h-11 w-11 place-items-center rounded-full ${className}`}>
-      <span className="sr-only">إغلاق القائمة</span>
+      <span className="sr-only">{label}</span>
       <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" {...stroke}>
         <path d="M6 6l12 12M18 6 6 18" />
       </svg>
@@ -40,6 +42,7 @@ const d = (ms: number) => ({ animationDelay: `${ms}ms` }) as CSSProperties
 
 /** Mobile menu: full-screen takeover that grows in a circle from the menu button. */
 export default function MobileMenu({ onClose, isActive, isHome, origin }: MobileMenuProps) {
+  const { locale, dir, en } = useLocale()
   // Lock page scroll while the menu is open.
   useEffect(() => {
     const prev = document.body.style.overflow
@@ -52,8 +55,9 @@ export default function MobileMenu({ onClose, isActive, isHome, origin }: Mobile
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="القائمة"
-      dir="rtl"
+      aria-label={en ? 'Menu' : 'القائمة'}
+      dir={dir}
+      lang={locale}
       className="menu-circle fixed inset-0 z-50 flex flex-col overflow-y-auto bg-ocean-deep text-paper [--focus:#f4f7fb] lg:hidden"
       style={{ '--ox': `${origin.x}px`, '--oy': `${origin.y}px` } as CSSProperties}
     >
@@ -64,12 +68,12 @@ export default function MobileMenu({ onClose, isActive, isHome, origin }: Mobile
       </svg>
       <div className="relative flex items-center justify-between px-6 pt-5">
         <Logo className="h-10" light />
-        <CloseButton onClose={onClose} className="bg-paper/10 hover:bg-paper/20" />
+        <CloseButton onClose={onClose} label={en ? 'Close menu' : 'إغلاق القائمة'} className="bg-paper/10 hover:bg-paper/20" />
       </div>
       <p className="animate-rise relative px-6 pt-10 text-sm text-sky" style={d(150)}>
-        إلى أين هذه المرة؟
+        {en ? 'Where to this time?' : 'إلى أين هذه المرة؟'}
       </p>
-      <nav aria-label="قائمة الجوال" className="relative flex-1 px-6 pt-3">
+      <nav aria-label={en ? 'Mobile menu' : 'قائمة الجوال'} className="relative flex-1 px-6 pt-3">
         {siteNav.map((item, i) => {
           const active = isActive(item)
           return (
@@ -81,7 +85,7 @@ export default function MobileMenu({ onClose, isActive, isHome, origin }: Mobile
             >
               <span className="w-6 text-xs text-sky/80 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
               <span className={`font-kufi text-[1.7rem] leading-tight font-bold transition-colors group-hover:text-sky ${active ? 'text-sky' : ''}`}>
-                {item.label}
+                {item.label[locale as Locale]}
               </span>
               {active && <span className="ms-auto h-2 w-2 self-center rounded-full bg-accent" aria-hidden="true" />}
             </Link>
@@ -95,9 +99,11 @@ export default function MobileMenu({ onClose, isActive, isHome, origin }: Mobile
           onClick={onClose}
           className="press flex min-h-13 items-center justify-center rounded-2xl bg-accent font-kufi font-bold text-charcoal"
         >
-          {PRIMARY_CTA.label}
+          {PRIMARY_CTA.label[locale]}
         </Link>
-        <p className="text-center text-xs text-paper/60">النسخة الإنجليزية في مرحلة لاحقة</p>
+        <div className="flex justify-center">
+          <LanguageSwitch className="text-paper/80 hover:bg-paper/10 hover:text-paper" />
+        </div>
       </div>
     </div>,
     document.body,

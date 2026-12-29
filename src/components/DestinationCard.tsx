@@ -1,4 +1,6 @@
-import { Link, useViewTransitionState } from 'react-router'
+import { useViewTransitionState } from 'react-router'
+import Link from '../i18n/Link'
+import { useLocalePath } from '../i18n/locale'
 import type { Destination } from '../data/destinations'
 import { packagesLabel } from '../data/packages'
 import { Arrow } from './ui'
@@ -25,7 +27,7 @@ export default function DestinationCard({
   const href = `/destinations/${d.slug}`
   const cover = d.images[0]
   // Only the card being opened carries the shared-image name, so names stay unique.
-  const morphing = useViewTransitionState(href)
+  const morphing = useViewTransitionState(useLocalePath()(href))
 
   return (
     <article className="group relative isolate flex h-full min-h-[22rem] w-full flex-col justify-end overflow-hidden rounded-3xl bg-charcoal text-paper ring-2 ring-transparent transition-[box-shadow,translate,--tw-ring-color] duration-[var(--dur-card)] ease-[var(--ease-out)] [--focus:#F4F1EA] focus-within:ring-ocean hover:shadow-[0_26px_50px_-30px_rgba(32,41,44,0.75)] motion-safe:hover:-translate-y-1 md:min-h-0">

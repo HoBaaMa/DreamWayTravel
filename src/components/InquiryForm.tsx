@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type InputHTMLAttributes, type ReactNode, type RefObject, type SelectHTMLAttributes } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { useSearchParams } from 'react-router'
+import Link from '../i18n/Link'
 import {
   MESSAGE_MAX,
   MESSAGE_MIN,
@@ -263,7 +264,7 @@ export default function InquiryForm() {
                   )}
                   {fields.includes('date') && (
                     <Field f="date" label="تاريخ السفر المفضّل" error={errors.date} hint="تقريبي، مش التزام.">
-                      <input type="date" min={todayISO()} {...props('date')} className={`${inputBase} ${inputState(errors.date)} text-right`} />
+                      <input type="date" min={todayISO()} {...props('date')} className={`${inputBase} ${inputState(errors.date)} text-start`} />
                     </Field>
                   )}
                   {fields.includes('travelers') && (
@@ -281,10 +282,10 @@ export default function InquiryForm() {
                 <input type="text" autoComplete="name" placeholder="مثال: سارة أحمد" {...props('name')} className={`${inputBase} ${inputState(errors.name)}`} />
               </Field>
               <Field f="email" label="البريد الإلكتروني" required error={errors.email}>
-                <input type="email" dir="ltr" autoComplete="email" inputMode="email" placeholder="name@example.com" {...props('email')} className={`${inputBase} ${inputState(errors.email)} text-right`} />
+                <input type="email" dir="ltr" autoComplete="email" inputMode="email" placeholder="name@example.com" {...props('email')} className={`${inputBase} ${inputState(errors.email)} rtl:text-right`} />
               </Field>
               <Field f="phone" label="رقم الموبايل" required error={errors.phone} hint="يفضّل بكود الدولة، مثل +20.">
-                <input type="tel" dir="ltr" autoComplete="tel" inputMode="tel" placeholder="+20 1X XXXX XXXX" {...props('phone')} className={`${inputBase} ${inputState(errors.phone)} text-right`} />
+                <input type="tel" dir="ltr" autoComplete="tel" inputMode="tel" placeholder="+20 1X XXXX XXXX" {...props('phone')} className={`${inputBase} ${inputState(errors.phone)} rtl:text-right`} />
               </Field>
             </div>
 

@@ -25,9 +25,9 @@ export default function Gallery({ images, title }: { images: PackageImage[]; tit
     html.style.overflow = 'hidden'
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setIndex(null)
-      // RTL: the next image sits to the left.
-      if (e.key === 'ArrowLeft') go(1)
-      if (e.key === 'ArrowRight') go(-1)
+      // The next image sits in the reading direction: left in RTL, right in LTR.
+      const forward = document.documentElement.dir === 'ltr' ? 'ArrowRight' : 'ArrowLeft'
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') go(e.key === forward ? 1 : -1)
       if (e.key === 'Tab' && dialogRef.current) trapFocus(e, dialogRef.current)
     }
     window.addEventListener('keydown', onKey)

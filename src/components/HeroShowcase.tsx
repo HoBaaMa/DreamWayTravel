@@ -1,6 +1,6 @@
 import PaperEdge from './PaperEdge'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { Link } from 'react-router'
+import Link from '../i18n/Link'
 import { heroSlides } from '../data/heroShowcase'
 import { packageDestinations } from '../data/packages'
 import { prefersReducedMotion } from '../motion/motion'
@@ -159,7 +159,7 @@ export default function HeroShowcase() {
           id="hero-title"
           className="relative mx-auto max-w-4xl font-['Amiri',serif] text-[clamp(2.6rem,min(11vw,7.5svh),5.5rem)] leading-[1.25] font-bold [text-shadow:0_4px_36px_rgba(0,0,0,0.4)] max-lg:[@media(max-height:700px)]:text-[2.2rem]"
         >
-          <svg aria-hidden="true" viewBox="0 0 250 124" className="pointer-events-none absolute top-[4%] right-[104%] w-[min(20vw,16rem)] overflow-visible max-sm:hidden" fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <svg aria-hidden="true" viewBox="0 0 250 124" className="pointer-events-none absolute top-[4%] start-[104%] w-[min(20vw,16rem)] overflow-visible ltr:-scale-x-100 max-sm:hidden" fill="none" strokeLinecap="round" strokeLinejoin="round">
             <path d="M245 85C173 144 88 106 114 65C138 27 183 83 125 86Q84 88 49 42" stroke="currentColor" strokeWidth="2" strokeDasharray="5 8" />
             <g className="flight-sketch" stroke="currentColor" strokeWidth="2">
               <path d="M3 5 69 19 44 32 37 51Z" fill="var(--color-sky)" />
@@ -167,7 +167,7 @@ export default function HeroShowcase() {
               <path d="M3 5 33 31 37 51Z" fill="currentColor" />
             </g>
           </svg>
-          <svg aria-hidden="true" viewBox="0 0 60 56" className="absolute top-[6%] left-[102%] w-[16%] text-sky" stroke="currentColor" strokeWidth="5" strokeLinecap="round" fill="none">
+          <svg aria-hidden="true" viewBox="0 0 60 56" className="absolute top-[6%] end-[102%] w-[16%] text-sky ltr:-scale-x-100" stroke="currentColor" strokeWidth="5" strokeLinecap="round" fill="none">
             <path d="M6 24Q9 12 16 4M18 32l23-18M26 44l26-3" />
           </svg>
           <HeroLines

@@ -2,7 +2,9 @@ import MoodIcon from '../components/MoodIcon'
 import PaperEdge from '../components/PaperEdge'
 import TripPreview from '../components/TripPreview'
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
-import { Link, useViewTransitionState } from 'react-router'
+import { useViewTransitionState } from 'react-router'
+import Link from '../i18n/Link'
+import { useLocalePath } from '../i18n/locale'
 import { useCompare } from '../compare/useCompare'
 import ComparePanel from '../components/ComparePanel'
 import ClosingCard from '../components/ClosingCard'
@@ -553,7 +555,7 @@ function TripCard({
     requestAnimationFrame(() => trigger.current?.focus({ preventScroll: true }))
   }
   const href = `/trips/${t.slug}`
-  const morphing = useViewTransitionState(href)
+  const morphing = useViewTransitionState(useLocalePath()(href))
   return (
     <article
       className={`group relative flex min-w-0 flex-col overflow-hidden rounded-3xl bg-white ring-2 transition-[box-shadow,transform] duration-300 hover:shadow-[0_22px_44px_-28px_rgba(32,41,44,0.45)] motion-safe:hover:-translate-y-1 ${

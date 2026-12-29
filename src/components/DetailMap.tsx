@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router";
+import Link from "../i18n/Link";
 import { findPlace, journeys, packageStops } from "../data/maps";
 import type { TravelPackage } from "../data/packages";
 import TravelMap from "./TravelMap";

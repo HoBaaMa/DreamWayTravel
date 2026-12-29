@@ -1,5 +1,6 @@
 import Booking from '../planning/Booking'
-import { Link, useParams } from 'react-router'
+import { useParams } from 'react-router'
+import Link from '../i18n/Link'
 import { useCompare } from '../compare/useCompare'
 import CompareTray from '../components/CompareTray'
 import Gallery from '../components/Gallery'

@@ -64,7 +64,7 @@ function Hero() {
 
         <div className="relative mx-auto w-full max-w-2xl pb-10 lg:col-span-6 lg:max-w-none lg:pb-0">
           {/* Dashed route from the headline to the photo, ending at a pin. Decorative. */}
-          <svg aria-hidden="true" viewBox="0 0 220 120" fill="none" className="absolute -top-12 end-[8%] z-10 w-40 text-ocean md:w-52">
+          <svg aria-hidden="true" viewBox="0 0 220 120" fill="none" className="absolute -top-12 end-[8%] z-10 w-40 text-ocean ltr:-scale-x-100 md:w-52">
             <path className="about-hero-path" pathLength="1" d="M215 100C170 20 90 110 40 40" stroke="currentColor" strokeWidth="2" strokeDasharray="0.03 0.04" strokeLinecap="round" />
             <circle cx="40" cy="40" r="6" fill="var(--color-accent)" className="hero-in" style={delay(1200)} />
           </svg>

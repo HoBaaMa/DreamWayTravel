@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import Link from '../i18n/Link'
 import { COMPARE_MAX, useCompare } from '../compare/useCompare'
 import { daysLabel, formatPrice, nightsLabel, packages, typeLabel, type TravelPackage } from '../data/packages'
 import { DemoNotice } from './ui'

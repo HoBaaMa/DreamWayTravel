@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import Link from '../i18n/Link'
 import { Chevron } from './ui'
 
 /** Breadcrumb trail. The last item is the current page and is not linked. */

@@ -1,5 +1,6 @@
 import DetailMap from '../components/DetailMap'
-import { Link, useParams } from 'react-router'
+import { useParams } from 'react-router'
+import Link from '../i18n/Link'
 import Breadcrumbs from '../components/Breadcrumbs'
 import ClosingCard from '../components/ClosingCard'
 import CompareTray from '../components/CompareTray'
@@ -51,7 +52,7 @@ export default function DestinationDetailPage() {
               className="animate-fade absolute inset-0 -z-10 h-full w-full object-cover"
             />
             <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-charcoal/90 via-charcoal/45 to-charcoal/5" />
-            <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-l from-charcoal/45 to-transparent" />
+            <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-l from-charcoal/45 to-transparent ltr:bg-gradient-to-r" />
             <span className="absolute start-4 top-4 rounded-full bg-paper px-3 py-1 text-xs font-medium text-charcoal md:start-6 md:top-6">صورة توضيحية</span>
 
             <div className="w-full p-6 pt-24 md:p-12 lg:p-14">

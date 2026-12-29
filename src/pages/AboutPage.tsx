@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
+import Link from '../i18n/Link'
 import ClosingCard from '../components/ClosingCard'
 import { Arrow, DemoTag, Eyebrow, HeroLines, delay, useDocumentTitle } from '../components/ui'
 import { about } from '../data/about'
@@ -38,11 +38,11 @@ function Hero() {
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-ocean-deep/80 via-ocean-deep/30 to-charcoal/75" />
 
         {/* A flight path across the sky, ending at the horizon. Separate portrait and landscape curves so it never stretches. Decorative. */}
-        <svg aria-hidden="true" viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 -z-10 h-full w-full text-sky md:hidden">
+        <svg aria-hidden="true" viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 -z-10 h-full w-full text-sky ltr:-scale-x-100 md:hidden">
           {/* Hugs the start edge past the headline, then sweeps across the lower sky toward the horizon. */}
           <path className="about-hero-path" pathLength="1" d="M425 100C385 210 405 400 340 480S150 520 -30 610" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="0.008 0.013" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
         </svg>
-        <svg aria-hidden="true" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 -z-10 hidden h-full w-full text-sky md:block">
+        <svg aria-hidden="true" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 -z-10 hidden h-full w-full text-sky ltr:-scale-x-100 md:block">
           <path className="about-hero-path" pathLength="1" d="M1240 120C1010 70 930 260 760 250S520 120 380 230 140 470 -40 430" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="0.006 0.01" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
         </svg>
 
