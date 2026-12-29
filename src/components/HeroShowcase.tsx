@@ -174,7 +174,13 @@ export default function HeroShowcase() {
           <HeroLines
             lines={[
               tr('اكتشف العالم', 'Discover the world'),
-              <span className="block font-display text-[1.12em] leading-[1.3] font-bold text-sky italic">{tr('بلا حــدود', 'without limits')}</span>,
+              <span
+                className="block font-display text-[1.12em] leading-[1.3] font-bold text-sky italic"
+                // English uses an elegant serif italic for this phrase (inline so it overrides the upright Sora display rule).
+                style={tr(undefined, { fontFamily: "'Playfair Display', serif", fontStyle: 'italic', fontWeight: 400, letterSpacing: '-0.01em' })}
+              >
+                {tr('بلا حــدود', 'without limits')}
+              </span>,
             ]}
             start={200}
             step={150}
