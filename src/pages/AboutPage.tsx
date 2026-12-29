@@ -248,9 +248,6 @@ function Experience() {
             </li>
           ))}
         </ol>
-        <p className="mt-6 text-sm leading-[1.8] text-charcoal/65">
-          {tr('الوجهات والباقات المعروضة على الموقع تجريبية لأغراض العرض.', 'The destinations and packages on this site are samples for demonstration.')}
-        </p>
       </div>
     </section>
   )
