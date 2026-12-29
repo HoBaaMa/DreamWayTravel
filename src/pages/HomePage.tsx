@@ -479,6 +479,10 @@ export default function HomePage() {
                         top: 50%; left: calc(100% - 100% * var(--travel, 1));
                         transform: translate(-50%, -50%) rotate(90deg);
                       }
+                      [dir='ltr'] #how .journey-leg svg {
+                        left: calc(100% * var(--travel, 1));
+                        transform: translate(-50%, -50%) rotate(-90deg);
+                      }
                     }
                   }
                 `}</style>
