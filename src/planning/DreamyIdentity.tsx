@@ -49,7 +49,6 @@ export function SymbolIcon({ name }: { name: string }) {
 }
 export default function DreamyIdentity({
   lang,
-  switchLang,
   restart,
   dismiss,
 }: {
@@ -76,13 +75,6 @@ export default function DreamyIdentity({
         </p>
       </div>
       <div className="flex items-center">
-        <Action
-          className="press flex min-h-11 items-center gap-1 rounded-full px-1 text-xs font-semibold text-ocean hover:bg-paper"
-          onClick={switchLang}
-        >
-          <SymbolIcon name="globe" />
-          {en ? "العربية" : "English"}
-        </Action>
         <Action aria-label={reset} title={reset} onClick={restart} className={icon}>
           <SymbolIcon name="reset" />
         </Action>
