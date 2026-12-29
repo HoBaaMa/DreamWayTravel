@@ -5,6 +5,7 @@ import { Arrow, DemoTag, Eyebrow, HeroLines, delay, useDocumentTitle } from '../
 import { about } from '../data/about'
 import { destinations } from '../data/destinations'
 import { destinationsLabel, packages, packagesLabel } from '../data/packages'
+import { tr } from '../i18n/locale'
 
 // About Us — "Route Lines" storytelling: departure (hero) → who we are → mission to vision as one
 // drawn route → values as stops → the site experience → closing CTA. All copy lives in data/about.ts.
@@ -64,7 +65,7 @@ function Hero() {
             <span className="about-scroll-dot absolute inset-x-0 top-0 h-4 bg-sky" />
           </span>
         </a>
-        <span className="absolute start-4 bottom-4 rounded-full bg-paper/90 px-3 py-1 text-xs font-medium text-charcoal md:start-6 md:bottom-6">صورة توضيحية</span>
+        <span className="absolute start-4 bottom-4 rounded-full bg-paper/90 px-3 py-1 text-xs font-medium text-charcoal md:start-6 md:bottom-6">{tr('صورة توضيحية', 'Illustrative photo')}</span>
       </div>
     </section>
   )
@@ -94,7 +95,7 @@ function WhoWeAre() {
           <p data-reveal className="mt-8 max-w-xl border-s-2 border-sand ps-5 text-lg leading-[1.9] text-charcoal/80">
             {w.support}
           </p>
-          <DemoTag className="mt-6 text-charcoal/70">نص مبدئي، قيد الاعتماد</DemoTag>
+          <DemoTag className="mt-6 text-charcoal/70">{tr('نص مبدئي، قيد الاعتماد', 'Provisional copy, pending approval')}</DemoTag>
         </div>
 
         {/* Layered collage: a tall photo with a postcard inset and a short route between them. */}
@@ -125,13 +126,13 @@ function MissionVision() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <Eyebrow n="02" light>
-              من الانطلاق للوجهة
+              {tr('من الانطلاق للوجهة', 'From departure to destination')}
             </Eyebrow>
             <h2 id="mission-title" data-reveal="mask" className="mt-4 font-kufi text-[clamp(2rem,4.2vw,3rem)] leading-[1.4] font-bold">
-              إحنا ماشيين لفين؟
+              {tr('إحنا ماشيين لفين؟', 'Where are we heading?')}
             </h2>
           </div>
-          <DemoTag className="text-sky">صياغة مبدئية</DemoTag>
+          <DemoTag className="text-sky">{tr('صياغة مبدئية', 'Provisional wording')}</DemoTag>
         </div>
 
         <div data-reveal="route" className="about-route relative mt-14 grid gap-16 md:mt-20 lg:grid-cols-2 lg:gap-0">
@@ -238,7 +239,7 @@ function Experience() {
                 <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-charcoal/90 via-charcoal/40 to-charcoal/5" />
                 <span className="absolute start-6 top-6 flex items-center gap-3 font-kufi text-sm font-bold">
                   <span className="grid h-9 w-9 place-items-center rounded-full bg-paper text-ocean">{i + 1}</span>
-                  {s.stat && <span className="rounded-full bg-charcoal/45 px-3 py-1 text-xs backdrop-blur-sm">{stats[s.stat]} للعرض</span>}
+                  {s.stat && <span className="rounded-full bg-charcoal/45 px-3 py-1 text-xs backdrop-blur-sm">{tr(`${stats[s.stat]} للعرض`, `${stats[s.stat]} to explore`)}</span>}
                 </span>
                 <h3 className="font-kufi text-2xl leading-[1.5] font-bold">{s.title}</h3>
                 <p className="about-panel-text mt-2 text-base leading-[1.8] text-paper/90">{s.text}</p>
@@ -251,8 +252,8 @@ function Experience() {
           ))}
         </ol>
         <p className="mt-6 text-sm leading-[1.8] text-charcoal/65">
-          <DemoTag className="me-2 text-ocean-deep">محتوى توضيحي</DemoTag>
-          الوجهات والباقات المعروضة على الموقع تجريبية لأغراض العرض.
+          <DemoTag className="me-2 text-ocean-deep">{tr('محتوى توضيحي', 'Illustrative content')}</DemoTag>
+          {tr('الوجهات والباقات المعروضة على الموقع تجريبية لأغراض العرض.', 'The destinations and packages on this site are samples for demonstration.')}
         </p>
       </div>
     </section>

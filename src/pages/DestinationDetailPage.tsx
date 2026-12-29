@@ -11,14 +11,18 @@ import { getDestination, relatedDestinations, tripsFor } from '../data/destinati
 import { destinationFeels, feels } from '../data/landing'
 import { packagesLabel } from '../data/packages'
 import NotFoundPage from './NotFoundPage'
+import { tr } from '../i18n/locale'
 
-const scopeLabel = { in: 'داخل مصر', out: 'خارج مصر' } as const
+const scopeLabel = (s: 'in' | 'out') => (s === 'in' ? tr('داخل مصر', 'In Egypt') : tr('خارج مصر', 'Abroad'))
 
 export default function DestinationDetailPage() {
   const { slug } = useParams()
   const d = getDestination(slug)
-  useDocumentTitle(d ? `${d.name}: ${d.tagline}` : 'الوجهة غير موجودة', d ? `${d.shortDescription} اكتشف ${d.name} والباقات التجريبية المرتبطة بيها مع DreamWay Travel.` : undefined)
-  if (!d) return <NotFoundPage message="الوجهة اللي بتدوّر عليها مش موجودة أو اتشالت." />
+  useDocumentTitle(
+    d ? `${d.name}: ${d.tagline}` : tr('الوجهة غير موجودة', 'Destination not found'),
+    d ? tr(`${d.shortDescription} اكتشف ${d.name} والباقات التجريبية المرتبطة بيها مع DreamWay Travel.`, `${d.shortDescription} Discover ${d.name} and its sample packages with DreamWay Travel.`) : undefined,
+  )
+  if (!d) return <NotFoundPage message={tr('الوجهة اللي بتدوّر عليها مش موجودة أو اتشالت.', "The destination you're looking for doesn't exist or has been removed.")} />
 
   const trips = tripsFor(d)
   const related = relatedDestinations(d)
@@ -29,16 +33,16 @@ export default function DestinationDetailPage() {
   let n = 0
   const num = () => String(++n).padStart(2, '0')
   const facts: [string, string][] = [
-    ['البلد', d.country],
-    ...(d.region !== d.country ? [['المنطقة', d.region] as [string, string]] : []),
-    ['الاتجاه', scopeLabel[d.scope]],
-    ...(feelWords.length ? [['يناسب إحساس', feelWords.join(' · ')] as [string, string]] : []),
-    ['الباقات التجريبية', trips.length ? packagesLabel(trips.length) : 'لا توجد بعد'],
+    [tr('البلد', 'Country'), d.country],
+    ...(d.region !== d.country ? [[tr('المنطقة', 'Region'), d.region] as [string, string]] : []),
+    [tr('الاتجاه', 'Where'), scopeLabel(d.scope)],
+    ...(feelWords.length ? [[tr('يناسب إحساس', 'Suits the mood'), feelWords.join(' · ')] as [string, string]] : []),
+    [tr('الباقات التجريبية', 'Sample packages'), trips.length ? packagesLabel(trips.length) : tr('لا توجد بعد', 'None yet')],
   ]
 
   return (
     <div>
-      <Breadcrumbs items={[{ to: '/', label: 'الرئيسية' }, { to: '/destinations', label: 'الوجهات' }, { label: d.name }]} />
+      <Breadcrumbs items={[{ to: '/', label: tr('الرئيسية', 'Home') }, { to: '/destinations', label: tr('الوجهات', 'Destinations') }, { label: d.name }]} />
 
       {/* ── Hero ── */}
       <section className="px-4 pt-4 pb-14 md:px-8" aria-labelledby="destination-title">
@@ -53,7 +57,7 @@ export default function DestinationDetailPage() {
             />
             <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-charcoal/90 via-charcoal/45 to-charcoal/5" />
             <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-l from-charcoal/45 to-transparent ltr:bg-gradient-to-r" />
-            <span className="absolute start-4 top-4 rounded-full bg-paper px-3 py-1 text-xs font-medium text-charcoal md:start-6 md:top-6">صورة توضيحية</span>
+            <span className="absolute start-4 top-4 rounded-full bg-paper px-3 py-1 text-xs font-medium text-charcoal md:start-6 md:top-6">{tr('صورة توضيحية', 'Illustrative photo')}</span>
 
             <div className="w-full p-6 pt-24 md:p-12 lg:p-14">
               <Eyebrow light>{place}</Eyebrow>
@@ -68,11 +72,11 @@ export default function DestinationDetailPage() {
               </p>
               <div key={`c-${d.slug}`} className="hero-in mt-7 flex flex-wrap gap-3" style={delay(520)}>
                 <a href="#destination-trips" className="press inline-flex min-h-14 items-center gap-3 rounded-xl bg-accent px-7 font-kufi text-base font-bold text-charcoal hover:bg-accent/85">
-                  {trips.length ? `شوف الباقات (${trips.length})` : 'الباقات المرتبطة'}
+                  {trips.length ? tr(`شوف الباقات (${trips.length})`, `See packages (${trips.length})`) : tr('الباقات المرتبطة', 'Related packages')}
                   <Arrow />
                 </a>
                 <Link to="/destinations" viewTransition className="press inline-flex min-h-14 items-center rounded-xl border-2 border-paper/40 px-6 font-kufi text-base font-bold hover:border-paper">
-                  كل الوجهات
+                  {tr('كل الوجهات', 'All destinations')}
                 </Link>
               </div>
             </div>
@@ -84,16 +88,16 @@ export default function DestinationDetailPage() {
       <section className="px-4 py-14 md:px-8" aria-labelledby="about-title">
         <div className="mx-auto grid max-w-[88rem] gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
           <div>
-            <Eyebrow n={num()}>عن الوجهة</Eyebrow>
+            <Eyebrow n={num()}>{tr('عن الوجهة', 'About the destination')}</Eyebrow>
             <h2 id="about-title" data-reveal="mask" className="mt-4 font-kufi text-3xl leading-[1.45] font-bold md:text-4xl">
-              ليه {d.name}؟
+              {tr(`ليه ${d.name}؟`, `Why ${d.name}?`)}
             </h2>
             <div className="mt-5 max-w-2xl space-y-4 text-lg leading-[1.9] text-charcoal/85">
               {d.description.map((p) => (
                 <p key={p}>{p}</p>
               ))}
             </div>
-            <DemoTag className="mt-5 text-charcoal/70">وصف توضيحي، وليس معلومات سفر مؤكدة</DemoTag>
+            <DemoTag className="mt-5 text-charcoal/70">{tr('وصف توضيحي، وليس معلومات سفر مؤكدة', 'Illustrative description, not confirmed travel information')}</DemoTag>
             {more.length > 0 && (
               <div className={`mt-10 grid gap-4 ${more.length > 1 ? 'grid-cols-2' : ''}`}>
                 {more.slice(0, 2).map((im) => (
@@ -106,7 +110,7 @@ export default function DestinationDetailPage() {
           </div>
           <aside data-reveal aria-labelledby="facts-title" className="h-fit rounded-3xl border border-charcoal/10 bg-white p-6 md:p-8 lg:sticky lg:top-28">
             <h3 id="facts-title" className="font-kufi text-xl font-bold">
-              بطاقة الوجهة
+              {tr('بطاقة الوجهة', 'Destination card')}
             </h3>
             <dl className="mt-6 divide-y divide-charcoal/10 border-t border-charcoal/10">
               {facts.map(([k, v]) => (
@@ -117,7 +121,7 @@ export default function DestinationDetailPage() {
               ))}
             </dl>
             {d.scope === 'out' && (
-              <p className="mt-4 rounded-xl bg-paper p-3 text-xs leading-[1.8] text-charcoal/75">متطلبات التأشيرة ووثائق السفر بتختلف حسب الجنسية، ولازم تتراجع قبل أي حجز.</p>
+              <p className="mt-4 rounded-xl bg-paper p-3 text-xs leading-[1.8] text-charcoal/75">{tr('متطلبات التأشيرة ووثائق السفر بتختلف حسب الجنسية، ولازم تتراجع قبل أي حجز.', 'Visa and travel document requirements vary by nationality and must be checked before any booking.')}</p>
             )}
           </aside>
         </div>
@@ -127,12 +131,12 @@ export default function DestinationDetailPage() {
       {d.highlights && d.highlights.length > 0 && (
         <section className="px-4 py-14 md:px-8" aria-labelledby="highlights-title">
           <div className="mx-auto max-w-[88rem]">
-            <Eyebrow n={num()}>أبرز ما فيها</Eyebrow>
+            <Eyebrow n={num()}>{tr('أبرز ما فيها', 'Highlights')}</Eyebrow>
             <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
               <h2 id="highlights-title" data-reveal="mask" className="font-kufi text-3xl leading-[1.45] font-bold md:text-4xl">
-                تجارب تستنّاك في {d.name}
+                {tr(`تجارب تستنّاك في ${d.name}`, `Experiences waiting for you in ${d.name}`)}
               </h2>
-              <DemoTag className="text-charcoal/70">أمثلة توضيحية من الباقات التجريبية</DemoTag>
+              <DemoTag className="text-charcoal/70">{tr('أمثلة توضيحية من الباقات التجريبية', 'Illustrative examples from the sample packages')}</DemoTag>
             </div>
             <ol data-reveal="stagger" className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {d.highlights.map((h, i) => (
@@ -152,13 +156,13 @@ export default function DestinationDetailPage() {
       <DetailMap slug={d.slug} />
       <section id="destination-trips" className="scroll-mt-28 px-4 py-14 md:px-8" aria-labelledby="trips-title">
         <div className="mx-auto max-w-[88rem]">
-          <Eyebrow n={num()}>الرحلات والباقات</Eyebrow>
+          <Eyebrow n={num()}>{tr('الرحلات والباقات', 'Trips & packages')}</Eyebrow>
           <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
             <h2 id="trips-title" data-reveal="mask" className="font-kufi text-3xl leading-[1.45] font-bold md:text-4xl">
-              باقات إلى {d.name}
+              {tr(`باقات إلى ${d.name}`, `Packages to ${d.name}`)}
             </h2>
             <Link to="/trips" viewTransition className="press inline-flex min-h-11 items-center gap-2 font-kufi text-sm font-bold text-ocean underline-offset-4 hover:underline">
-              كل الباقات
+              {tr('كل الباقات', 'All packages')}
               <Arrow />
             </Link>
           </div>
@@ -175,10 +179,10 @@ export default function DestinationDetailPage() {
             </>
           ) : (
             <div className="mt-8 rounded-3xl border-2 border-dashed border-charcoal/15 px-6 py-14 text-center">
-              <p className="font-kufi text-2xl font-bold">لسه مفيش باقات إلى {d.name}</p>
-              <p className="mx-auto mt-3 max-w-md leading-[1.8] text-charcoal/70">بنجهّز الرحلات الفعلية. لحد ما تتوفر، تقدر تتصفّح الباقات التجريبية لوجهات تانية.</p>
+              <p className="font-kufi text-2xl font-bold">{tr(`لسه مفيش باقات إلى ${d.name}`, `No packages to ${d.name} yet`)}</p>
+              <p className="mx-auto mt-3 max-w-md leading-[1.8] text-charcoal/70">{tr('بنجهّز الرحلات الفعلية. لحد ما تتوفر، تقدر تتصفّح الباقات التجريبية لوجهات تانية.', "We're preparing the real trips. Until then, you can browse the sample packages for other destinations.")}</p>
               <Link to="/trips" viewTransition className="press mt-6 inline-flex min-h-12 items-center gap-2 rounded-xl bg-ocean px-6 font-kufi text-sm font-bold text-paper hover:bg-ocean-deep">
-                تصفّح كل الباقات
+                {tr('تصفّح كل الباقات', 'Browse all packages')}
                 <Arrow />
               </Link>
             </div>
@@ -190,9 +194,9 @@ export default function DestinationDetailPage() {
       {related.length > 0 && (
         <section className="px-4 py-14 md:px-8" aria-labelledby="related-title">
           <div className="mx-auto max-w-[88rem]">
-            <Eyebrow n={num()}>في نفس المنطقة</Eyebrow>
+            <Eyebrow n={num()}>{tr('في نفس المنطقة', 'In the same area')}</Eyebrow>
             <h2 id="related-title" data-reveal="mask" className="mt-4 font-kufi text-3xl leading-[1.45] font-bold md:text-4xl">
-              وجهات قريبة من {d.name}
+              {tr(`وجهات قريبة من ${d.name}`, `Destinations near ${d.name}`)}
             </h2>
             <ul data-reveal="stagger" className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {related.map((r) => (
@@ -207,10 +211,10 @@ export default function DestinationDetailPage() {
 
       <ClosingCard
         artwork="explorer"
-        title="لسه بتدوّر على وجهتك؟"
-        text="قلّب بين باقي الوجهات، أو روح على كل الباقات التجريبية وقارن بينها."
-        action={{ to: '/destinations', label: 'كل الوجهات' }}
-        secondary={{ to: '/trips', label: 'كل الباقات' }}
+        title={tr('لسه بتدوّر على وجهتك؟', 'Still looking for your destination?')}
+        text={tr('قلّب بين باقي الوجهات، أو روح على كل الباقات التجريبية وقارن بينها.', 'Browse the other destinations, or head to all the sample packages and compare them.')}
+        action={{ to: '/destinations', label: tr('كل الوجهات', 'All destinations') }}
+        secondary={{ to: '/trips', label: tr('كل الباقات', 'All packages') }}
       />
       <CompareTray />
     </div>

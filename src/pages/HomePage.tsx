@@ -4,7 +4,6 @@ import TripPreview from '../components/TripPreview'
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useViewTransitionState } from 'react-router'
 import Link from '../i18n/Link'
-import { useLocalePath } from '../i18n/locale'
 import { useCompare } from '../compare/useCompare'
 import ComparePanel from '../components/ComparePanel'
 import ClosingCard from '../components/ClosingCard'
@@ -12,12 +11,13 @@ import HeroShowcase from '../components/HeroShowcase'
 import { Arrow, DemoNotice, DemoTag, Eyebrow, useDocumentTitle } from '../components/ui'
 import { tiltHandlers } from '../motion/motion'
 import { byId, destinations, feels, type FeelId, type Scope } from '../data/landing'
-import { daysLabel, featuredPackages, formatPrice, typeLabel, type TravelPackage } from '../data/packages'
+import { daysLabel, destinationsLabel, featuredPackages, formatPrice, typeLabel, type TravelPackage } from '../data/packages'
+import { tr, useLocalePath } from '../i18n/locale'
 
 // DreamWay Travel landing page — "Route Lines" direction with the approved brand palette.
 // Radii: cards rounded-3xl · controls rounded-xl · chips rounded-full.
 
-const scopeLabel: Record<Scope, string> = { in: 'داخل مصر', out: 'خارج مصر' }
+const scopeLabel = (s: Scope) => (s === 'in' ? tr('داخل مصر', 'In Egypt') : tr('خارج مصر', 'Abroad'))
 
 export default function HomePage() {
   useDocumentTitle('')
@@ -73,17 +73,17 @@ export default function HomePage() {
         {/* ── 01 Emotional discovery ── */}
         <section id="feel" className="px-4 py-20 md:px-8 md:py-24" aria-labelledby="feel-title">
           <div className="mx-auto max-w-[88rem]">
-            <Eyebrow n="01">ابدأ بإحساس</Eyebrow>
+            <Eyebrow n="01">{tr('ابدأ بإحساس', 'Start with a feeling')}</Eyebrow>
             <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
               <h2 id="feel-title" data-reveal="mask" className="font-kufi text-[clamp(2rem,4.2vw,3rem)] leading-[1.4] font-bold">
-                نفسك تحسّ بإيه في رحلتك الجاية؟
+                {tr('نفسك تحسّ بإيه في رحلتك الجاية؟', 'How do you want to feel on your next trip?')}
               </h2>
-              <p className="max-w-sm text-base leading-[1.8] text-charcoal/65">اختيارك هنا بيرتّب الوجهات والرحلات اللي تحت.</p>
+              <p className="max-w-sm text-base leading-[1.8] text-charcoal/65">{tr('اختيارك هنا بيرتّب الوجهات والرحلات اللي تحت.', 'Your choice here reorders the destinations and trips below.')}</p>
             </div>
 
             <div
               role="group"
-              aria-label="اختار إحساسًا"
+              aria-label={tr('اختار إحساسًا', 'Choose a feeling')}
               data-reveal="stagger"
               className="mt-8 grid grid-cols-2 gap-3 md:mt-10 md:flex md:h-[420px]"
             >
@@ -125,11 +125,11 @@ export default function HomePage() {
             </div>
 
             <p className="sr-only" aria-live="polite">
-              اخترت {activeFeel.word}. {activeFeel.dests.length} وجهات مقترحة و{matching.length} رحلات نموذجية مناسبة.
+              {tr(`اخترت ${activeFeel.word}. ${activeFeel.dests.length} وجهات مقترحة و${matching.length} رحلات نموذجية مناسبة.`, `You chose ${activeFeel.word}. ${activeFeel.dests.length} suggested destinations and ${matching.length} matching sample trips.`)}
             </p>
             <div key={feel} className="animate-fade mt-8 grid gap-8 rounded-3xl bg-white p-6 md:mt-10 md:grid-cols-[1fr_1.5fr] md:gap-12 md:p-10">
               <div className="flex flex-col">
-                <p className="text-sm text-charcoal/65">اخترت</p>
+                <p className="text-sm text-charcoal/65">{tr('اخترت', 'You chose')}</p>
                 <p className="mt-1 font-kufi text-3xl leading-[1.4] font-bold text-ocean-deep">{activeFeel.word}</p>
                 <p className="mt-4 text-lg leading-[1.85] text-charcoal/80">{activeFeel.line}</p>
                 <div className="mt-auto flex flex-wrap gap-3 pt-8">
@@ -138,19 +138,19 @@ export default function HomePage() {
                     onClick={() => setFeelOnly(true)}
                     className="press inline-flex min-h-12 items-center gap-2 rounded-xl bg-ocean px-5 font-kufi text-sm font-bold text-paper hover:bg-ocean-deep"
                   >
-                    الوجهات المناسبة
+                    {tr('الوجهات المناسبة', 'Matching destinations')}
                     <Arrow />
                   </a>
                   <a
                     href="#trips"
                     className="press inline-flex min-h-12 items-center gap-2 rounded-xl border-2 border-charcoal/15 px-5 font-kufi text-sm font-bold hover:border-charcoal/40"
                   >
-                    {matching.length === 0 ? 'شوف كل الرحلات' : matching.length === 1 ? 'رحلة نموذجية مناسبة' : matching.length === 2 ? 'رحلتان مناسبتان' : `${matching.length} رحلات مناسبة`}
+                    {matching.length === 0 ? tr('شوف كل الرحلات', 'See all trips') : tr(matching.length === 1 ? 'رحلة نموذجية مناسبة' : matching.length === 2 ? 'رحلتان مناسبتان' : `${matching.length} رحلات مناسبة`, matching.length === 1 ? '1 matching trip' : `${matching.length} matching trips`)}
                   </a>
                 </div>
               </div>
               <div>
-                <ul className="grid grid-cols-3 gap-3 md:gap-4" aria-label={`وجهات تناسب ${activeFeel.word}`}>
+                <ul className="grid grid-cols-3 gap-3 md:gap-4" aria-label={tr(`وجهات تناسب ${activeFeel.word}`, `Destinations for ${activeFeel.word}`)}>
                   {activeFeel.dests.map((id) => {
                     const d = byId(id)
                     return (
@@ -166,7 +166,7 @@ export default function HomePage() {
                     )
                   })}
                 </ul>
-                <p className="mt-4 text-xs text-charcoal/65">اقتراحات توضيحية، ولا تعني توفّر رحلات إليها.</p>
+                <p className="mt-4 text-xs text-charcoal/65">{tr('اقتراحات توضيحية، ولا تعني توفّر رحلات إليها.', "Illustrative suggestions; they don't mean trips are available there.")}</p>
               </div>
             </div>
           </div>
@@ -178,14 +178,14 @@ export default function HomePage() {
           <PaperEdge />
           <div className="mx-auto max-w-[88rem]">
             <Eyebrow n="02" light>
-              الوجهات
+              {tr('الوجهات', 'Destinations')}
             </Eyebrow>
             <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
               <div>
                 <h2 id="dest-title" data-reveal="mask" className="font-kufi text-[clamp(2rem,4.2vw,3rem)] leading-[1.4] font-bold">
-                  وجهات تستاهل تتعرّف عليها
+                  {tr('وجهات تستاهل تتعرّف عليها', 'Destinations worth getting to know')}
                 </h2>
-                <p className="mt-3 max-w-md text-paper/65">قلّب بين الوجهات داخل مصر وخارجها، أو اعرض اللي يناسب إحساسك بس.</p>
+                <p className="mt-3 max-w-md text-paper/65">{tr('قلّب بين الوجهات داخل مصر وخارجها، أو اعرض اللي يناسب إحساسك بس.', 'Browse destinations in Egypt and abroad, or show only the ones that match your mood.')}</p>
               </div>
               <div className="flex items-center gap-2">
                 <Link
@@ -193,7 +193,7 @@ export default function HomePage() {
                   viewTransition
                   className="press me-2 inline-flex min-h-12 items-center gap-2 rounded-xl border-2 border-paper/25 px-5 font-kufi text-sm font-bold hover:border-paper/60"
                 >
-                  كل الوجهات
+                  {tr('كل الوجهات', 'All destinations')}
                   <Arrow />
                 </Link>
                 <button
@@ -202,7 +202,7 @@ export default function HomePage() {
                   disabled={edges.start}
                   className="press grid h-12 w-12 place-items-center rounded-full border border-paper/25 hover:bg-white/10 disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent"
                 >
-                  <span className="sr-only">الوجهات السابقة</span>
+                  <span className="sr-only">{tr('الوجهات السابقة', 'Previous destinations')}</span>
                   <Arrow className="rotate-180 text-xl" />
                 </button>
                 <button
@@ -211,14 +211,14 @@ export default function HomePage() {
                   disabled={edges.end}
                   className="press grid h-12 w-12 place-items-center rounded-full bg-sky text-charcoal hover:bg-paper disabled:cursor-default disabled:opacity-35 disabled:hover:bg-sky"
                 >
-                  <span className="sr-only">الوجهات التالية</span>
+                  <span className="sr-only">{tr('الوجهات التالية', 'Next destinations')}</span>
                   <Arrow className="text-xl" />
                 </button>
               </div>
             </div>
 
             <div className="mt-10 flex flex-wrap items-center gap-3">
-              <div role="group" aria-label="تصفية حسب الاتجاه" className="inline-flex rounded-full bg-white/8 p-1">
+              <div role="group" aria-label={tr('تصفية حسب الاتجاه', 'Filter by region')} className="inline-flex rounded-full bg-white/8 p-1">
                 {(['all', 'in', 'out'] as const).map((s) => (
                   <button
                     key={s}
@@ -229,7 +229,7 @@ export default function HomePage() {
                       scope === s ? 'bg-paper text-charcoal' : 'text-paper/70 hover:text-paper'
                     }`}
                   >
-                    {s === 'all' ? 'الكل' : scopeLabel[s]}
+                    {s === 'all' ? tr('الكل', 'All') : scopeLabel(s)}
                   </button>
                 ))}
               </div>
@@ -242,21 +242,21 @@ export default function HomePage() {
                 }`}
               >
                 <span aria-hidden="true" className={`h-2 w-2 rounded-full ${feelOnly ? 'bg-charcoal' : 'bg-sky'}`} />
-                يناسب {activeFeel.word}
+                {tr(`يناسب ${activeFeel.word}`, `Fits ${activeFeel.word}`)}
               </button>
               <p className="ms-auto text-sm text-paper/60" aria-live="polite">
-                {shown.length === 1 ? 'وجهة واحدة' : shown.length === 2 ? 'وجهتان' : `${shown.length} وجهات`}
+                {destinationsLabel(shown.length)}
               </p>
             </div>
 
             {shown.length === 0 ? (
               <div className="mt-8 rounded-3xl border-2 border-dashed border-paper/20 p-10 text-center">
-                <p className="text-paper/75">مفيش وجهات توضيحية بالاختيار ده.</p>
+                <p className="text-paper/75">{tr('مفيش وجهات توضيحية بالاختيار ده.', 'No illustrative destinations match this choice.')}</p>
                 <button type="button" onClick={() => {
                     setScope('all')
                     setFeelOnly(false)
                   }} className="press mt-4 min-h-11 rounded-xl px-4 font-kufi text-sm font-bold text-sky underline-offset-4 hover:underline">
-                  اعرض كل الوجهات
+                  {tr('اعرض كل الوجهات', 'Show all destinations')}
                 </button>
               </div>
             ) : (
@@ -264,7 +264,7 @@ export default function HomePage() {
                 ref={track}
                 onScroll={updateEdges}
                 role="region"
-                aria-label="قائمة الوجهات، مرّر أفقيًا"
+                aria-label={tr('قائمة الوجهات، مرّر أفقيًا', 'Destinations list, scroll sideways')}
                 tabIndex={0}
                 className="spotlight -mx-4 mt-8 flex snap-x snap-mandatory scroll-px-4 gap-5 overflow-x-auto scroll-smooth px-4 pt-2 pb-3 [scrollbar-width:none] focus-visible:outline-offset-[-2px] md:-mx-8 md:scroll-px-8 md:px-8"
               >
@@ -286,7 +286,7 @@ export default function HomePage() {
                           className="tilt-depth aspect-[3/4] w-full scale-[1.08] object-cover group-hover:scale-[1.14]"
                         />
                         <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-charcoal/50 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                        <span className="absolute start-3 top-3 rounded-full bg-paper px-3 py-1 font-kufi text-xs font-bold text-charcoal">{scopeLabel[d.scope]}</span>
+                        <span className="absolute start-3 top-3 rounded-full bg-paper px-3 py-1 font-kufi text-xs font-bold text-charcoal">{scopeLabel(d.scope)}</span>
                       </div>
                       </Link>
                       <div className="mt-4 flex items-baseline gap-3">
@@ -301,7 +301,7 @@ export default function HomePage() {
                           </h3>
                           <p className="text-sm text-paper/60">{d.region}</p>
                           <p className="mt-2 text-sm text-paper/85">{d.character}</p>
-                          {fits && <p className="mt-2 font-kufi text-xs font-bold text-sky">يناسب {activeFeel.word}</p>}
+                          {fits && <p className="mt-2 font-kufi text-xs font-bold text-sky">{tr(`يناسب ${activeFeel.word}`, `Fits ${activeFeel.word}`)}</p>}
                         </div>
                       </div>
                     </article>
@@ -321,27 +321,27 @@ export default function HomePage() {
                 </span>
               </div>
             )}
-            <p className="mt-4 text-xs text-paper/60">وجهات توضيحية لاختبار طريقة العرض. اضغط على أي وجهة لتفاصيلها والباقات المرتبطة بيها.</p>
+            <p className="mt-4 text-xs text-paper/60">{tr('وجهات توضيحية لاختبار طريقة العرض. اضغط على أي وجهة لتفاصيلها والباقات المرتبطة بيها.', 'Illustrative destinations for testing the layout. Select any destination for its details and related packages.')}</p>
           </div>
         </section>
 
         {/* ── 03 Trips ── */}
         <section id="trips" className="px-4 py-20 md:px-8 md:py-24" aria-labelledby="trips-title">
           <div className="mx-auto max-w-[88rem]">
-            <Eyebrow n="03">الرحلات</Eyebrow>
+            <Eyebrow n="03">{tr('الرحلات', 'Trips')}</Eyebrow>
             <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
               <div>
                 <h2 id="trips-title" data-reveal="mask" className="max-w-2xl font-kufi text-[clamp(2rem,4.2vw,3rem)] leading-[1.4] font-bold">
-                  كل اللي محتاج تعرفه، في كارت واحد
+                  {tr('كل اللي محتاج تعرفه، في كارت واحد', 'Everything you need to know, on one card')}
                 </h2>
                 <p className="mt-3 text-charcoal/65" aria-live="polite">
                   {matching.length > 0 ? (
                     <>
-                      مرتّبة حسب إحساسك: <span className="font-bold text-ocean-deep">{activeFeel.word}</span>
+                      {tr('مرتّبة حسب إحساسك:', 'Sorted by your mood:')} <span className="font-bold text-ocean-deep">{activeFeel.word}</span>
                     </>
                   ) : (
                     <>
-                      مفيش رحلة نموذجية لإحساس <span className="font-bold text-ocean-deep">{activeFeel.word}</span> لسه، وده كل المعروض.
+                      {tr('مفيش رحلة نموذجية لإحساس', 'No sample trip for')} <span className="font-bold text-ocean-deep">{activeFeel.word}</span>{tr(' لسه، وده كل المعروض.', ' yet, so here is everything.')}
                     </>
                   )}
                 </p>
@@ -351,7 +351,7 @@ export default function HomePage() {
                 viewTransition
                 className="press inline-flex min-h-12 items-center gap-2 rounded-xl border-2 border-ocean/40 px-5 font-kufi text-sm font-bold text-ocean-deep hover:border-ocean"
               >
-                تصفّح كل الباقات
+                {tr('تصفّح كل الباقات', 'Browse all packages')}
                 <Arrow />
               </Link>
             </div>
@@ -376,7 +376,7 @@ export default function HomePage() {
 
             {/* Comparison */}
             <p className="sr-only" aria-live="polite">
-              {compare.length === 0 ? 'لا توجد باقات في المقارنة.' : `في المقارنة: ${compare.length} من 4 باقات كحد أقصى.`}
+              {compare.length === 0 ? tr('لا توجد باقات في المقارنة.', 'No packages in the comparison.') : tr(`في المقارنة: ${compare.length} من 4 باقات كحد أقصى.`, `In the comparison: ${compare.length} of 4 packages maximum.`)}
             </p>
             <div id="compare" className="mt-10 scroll-mt-28 rounded-3xl border-2 border-dashed border-charcoal/15 p-5 md:p-8">
               <ComparePanel />
@@ -390,15 +390,15 @@ export default function HomePage() {
           <PaperEdge />
           {(() => {
             const steps = [
-              { title: 'اختار إحساسك', text: 'نفسك في مغامرة، ولا كام يوم هدوء بعيد عن الزحمة؟', icon: <><circle cx="12" cy="12" r="10" /><path d="m17 7-3 7-7 3 3-7z" /></> },
-              { title: 'اكتشف وجهتك', text: 'شوف الوجهات اللي تناسبك، جوّه مصر أو برّه.', icon: <><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="3" /></>, href: '#destinations', action: 'استكشف الوجهات' },
-              { title: 'قارن واختار', text: 'قارن الأسعار والمدة وبرنامج كل رحلة على مهلك.', icon: <path d="M3 7h17l-4-4m5 14H4l4 4M3 7v5m18 5v-5" />, href: '#trips', action: 'شوف الرحلات' },
-              { title: 'ظبّط خطتك معانا', text: 'نتكلم سوا ونرتّب تفاصيل رحلتك قبل ما تقرّر.', icon: <path d="M4 16a9 9 0 1 1 4 4l-6 2zM8 10h8m-8 4h5" /> },
+              { title: tr('اختار إحساسك', 'Choose your mood'), text: tr('نفسك في مغامرة، ولا كام يوم هدوء بعيد عن الزحمة؟', 'Up for an adventure, or a few quiet days away from the crowds?'), icon: <><circle cx="12" cy="12" r="10" /><path d="m17 7-3 7-7 3 3-7z" /></> },
+              { title: tr('اكتشف وجهتك', 'Discover your destination'), text: tr('شوف الوجهات اللي تناسبك، جوّه مصر أو برّه.', 'See the destinations that suit you, in Egypt or abroad.'), icon: <><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="3" /></>, href: '#destinations', action: tr('استكشف الوجهات', 'Explore destinations') },
+              { title: tr('قارن واختار', 'Compare and choose'), text: tr('قارن الأسعار والمدة وبرنامج كل رحلة على مهلك.', "Compare each trip's price, length and itinerary at your own pace."), icon: <path d="M3 7h17l-4-4m5 14H4l4 4M3 7v5m18 5v-5" />, href: '#trips', action: tr('شوف الرحلات', 'See the trips') },
+              { title: tr('ظبّط خطتك معانا', 'Fine-tune your plan with us'), text: tr('نتكلم سوا ونرتّب تفاصيل رحلتك قبل ما تقرّر.', 'We talk it through and sort out the details before you decide.'), icon: <path d="M4 16a9 9 0 1 1 4 4l-6 2zM8 10h8m-8 4h5" /> },
             ]
             const symbol = (step: typeof steps[number]) => (
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="size-7">{step.icon}</svg>
             )
-            const start = <Link to="/trips" className="press inline-flex min-h-14 w-full items-center justify-center gap-4 rounded-xl bg-accent px-7 font-kufi font-bold text-charcoal hover:bg-[#ff8476] sm:w-auto">استكشف الباقات <Arrow className="text-xl" /></Link>
+            const start = <Link to="/trips" className="press inline-flex min-h-14 w-full items-center justify-center gap-4 rounded-xl bg-accent px-7 font-kufi font-bold text-charcoal hover:bg-[#ff8476] sm:w-auto">{tr('استكشف الباقات', 'Explore packages')} <Arrow className="text-xl" /></Link>
             // Measure untransformed stops so the animation never changes its own scroll progress.
             const followJourney = (root: HTMLDivElement | null) => {
               if (!root) return
@@ -482,9 +482,9 @@ export default function HomePage() {
                     }
                   }
                 `}</style>
-                <Eyebrow n="04" light>إزاي بنخطّط</Eyebrow>
+                <Eyebrow n="04" light>{tr('إزاي بنخطّط', 'How we plan')}</Eyebrow>
                 <h2 id="how-title" className="mt-4 font-kufi text-[clamp(1.65rem,4vw,3rem)] leading-relaxed font-bold">
-                  رحلتك بتبدأ من هنا
+                  {tr('رحلتك بتبدأ من هنا', 'Your trip starts here')}
                 </h2>
                 <div className="mt-8 md:mt-12">
                   <ol className="grid gap-7 lg:grid-cols-4 lg:gap-6">
@@ -501,7 +501,7 @@ export default function HomePage() {
                           </div>
                           <p className="mt-2 leading-7 text-paper/90">{step.text}</p>
                           {step.href && <a href={step.href} className="mt-2 inline-flex min-h-12 items-center gap-2 font-kufi text-sm font-bold text-sky hover:underline">{step.action}<Arrow /></a>}
-                          {i === 3 && <Link to="/contact" viewTransition className="mt-2 inline-flex min-h-12 items-center gap-2 font-kufi text-sm font-bold text-sky hover:underline">تواصل معانا <Arrow /></Link>}
+                          {i === 3 && <Link to="/contact" viewTransition className="mt-2 inline-flex min-h-12 items-center gap-2 font-kufi text-sm font-bold text-sky hover:underline">{tr('تواصل معانا', 'Get in touch')} <Arrow /></Link>}
                         </div>
                       </li>
                     ))}
@@ -509,7 +509,7 @@ export default function HomePage() {
                   <div data-stop="0" className="mt-7 text-center md:mt-10"><div className="journey-start">{start}</div></div>
                 </div>
 
-                <div className="mt-6 text-center"><DemoTag>رحلة مقترحة للزائر، قيد التأكيد</DemoTag></div>
+                <div className="mt-6 text-center"><DemoTag>{tr('رحلة مقترحة للزائر، قيد التأكيد', 'Suggested visitor journey, to be confirmed')}</DemoTag></div>
               </div>
             )
           })()}
@@ -520,7 +520,7 @@ export default function HomePage() {
       {compare.length > 0 && (
         <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-charcoal/10 bg-paper/95 p-3 backdrop-blur md:hidden">
           <a href="#compare" className="press animate-fade flex min-h-13 flex-1 items-center justify-center rounded-xl border-2 border-ocean px-4 font-kufi text-sm font-bold text-ocean">
-            المقارنة ({compare.length})
+            {tr('المقارنة', 'Compare')} ({compare.length})
           </a>
         </div>
       )}
@@ -572,8 +572,8 @@ function TripCard({
           className="h-full w-full object-cover transition-[scale] duration-700 ease-[var(--ease-out)] group-hover:scale-[1.07]"
         />
         <span className="absolute start-3 top-3 flex flex-wrap gap-1.5">
-          <span className="rounded-full bg-white px-3 py-1 text-xs font-medium">باقة تجريبية</span>
-          {match && <span className="animate-fade rounded-full bg-ocean px-3 py-1 font-kufi text-xs font-bold text-paper">يناسب {matchWord}</span>}
+          <span className="rounded-full bg-white px-3 py-1 text-xs font-medium">{tr('باقة تجريبية', 'Sample package')}</span>
+          {match && <span className="animate-fade rounded-full bg-ocean px-3 py-1 font-kufi text-xs font-bold text-paper">{tr(`يناسب ${matchWord}`, `Fits ${matchWord}`)}</span>}
         </span>
       </div>
       <div className="flex flex-1 flex-col p-6">
@@ -585,15 +585,15 @@ function TripCard({
           </h3>
           <p className="shrink-0 rounded-2xl bg-paper px-3 py-2 text-center">
             <span className="block font-kufi text-2xl leading-none font-bold">{t.days}</span>
-            <span className="mt-1 block text-xs">أيام</span>
-            <span className="sr-only">المدة {daysLabel(t.days)}</span>
+            <span className="mt-1 block text-xs">{tr('أيام', t.days === 1 ? 'day' : 'days')}</span>
+            <span className="sr-only">{tr('المدة', 'Duration:')} {daysLabel(t.days)}</span>
           </p>
         </div>
         <dl className="mt-6 space-y-2.5 border-t border-charcoal/10 pt-5 text-sm">
           {[
-            ['النوع', typeLabel(t.type)],
-            ['يناسب', t.audience],
-            ['الإحساس', feelWords.join(' · ')],
+            [tr('النوع', 'Type'), typeLabel(t.type)],
+            [tr('يناسب', 'Best for'), t.audience],
+            [tr('الإحساس', 'Mood'), feelWords.join(' · ')],
           ].map(([k, v]) => (
             <div key={k} className="grid grid-cols-[4.5rem_1fr] gap-2">
               <dt className="text-charcoal/65">{k}</dt>
@@ -602,7 +602,7 @@ function TripCard({
           ))}
         </dl>
         <p className="mt-4 rounded-xl bg-paper px-3 py-2.5 text-xs leading-[1.8] text-charcoal/70">
-          يبدأ من <span className="font-kufi text-sm font-bold text-ocean-deep">{formatPrice(t.samplePrice)}</span> للفرد · سعر تجريبي
+          {tr('يبدأ من', 'From')} <span className="font-kufi text-sm font-bold text-ocean-deep">{formatPrice(t.samplePrice)}</span> {tr('للفرد · سعر تجريبي', 'per person · sample price')}
         </p>
         <div className="mt-auto flex gap-2 pt-6">
           <button
@@ -613,7 +613,7 @@ function TripCard({
             onClick={onToggleDetails}
             className="press min-h-12 flex-1 rounded-xl bg-ocean px-4 font-kufi text-sm font-bold text-paper hover:bg-ocean-deep"
           >
-            خط السير
+            {tr('خط السير', 'Itinerary')}
           </button>
           <button
             type="button"
@@ -624,7 +624,7 @@ function TripCard({
               picked ? 'border-ocean bg-ocean/10' : 'border-charcoal/15 hover:border-charcoal/40'
             }`}
           >
-            {picked ? 'في المقارنة' : 'قارن'}
+            {picked ? tr('في المقارنة', 'In comparison') : tr('قارن', 'Compare')}
           </button>
         </div>
         <Link
@@ -632,7 +632,7 @@ function TripCard({
           viewTransition
           className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 font-kufi text-sm font-bold text-ocean underline-offset-4 hover:underline"
         >
-          تفاصيل الباقة كاملة
+          {tr('تفاصيل الباقة كاملة', 'Full package details')}
           <Arrow />
         </Link>
       </div>

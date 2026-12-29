@@ -12,31 +12,32 @@ import { Arrow, CheckIcon, CrossIcon, DemoNotice, Eyebrow, HeroLines, delay, use
 import { destinationsForPackage } from '../data/destinations'
 import { daysLabel, formatPrice, getPackage, nightsLabel, relatedPackages, typeLabel } from '../data/packages'
 import NotFoundPage from './NotFoundPage'
+import { tr } from '../i18n/locale'
 
 export default function TripDetailPage() {
   const { slug } = useParams()
   const pkg = getPackage(slug)
-  useDocumentTitle(pkg ? pkg.title : 'الباقة غير موجودة', pkg?.summary)
+  useDocumentTitle(pkg ? pkg.title : tr('الباقة غير موجودة', 'Package not found'), pkg?.summary)
   const { has, toggle, isFull } = useCompare()
-  if (!pkg) return <NotFoundPage message="الباقة اللي بتدوّر عليها مش موجودة أو اتشالت." />
+  if (!pkg) return <NotFoundPage message={tr('الباقة اللي بتدوّر عليها مش موجودة أو اتشالت.', "The package you're looking for doesn't exist or has been removed.")} />
 
   const picked = has(pkg.slug)
   const hero = pkg.images[0]
   const related = relatedPackages(pkg)
   const places = destinationsForPackage(pkg)
   const facts = [
-    ['الوجهة', `${pkg.destination.name} · ${pkg.destination.country}`],
-    ['المدة', `${daysLabel(pkg.days)} · ${nightsLabel(pkg.nights)}`],
-    ['نوع الرحلة', typeLabel(pkg.type)],
-    ['يناسب', pkg.audience],
-    ['الإقامة', pkg.accommodation],
-    ['مستوى النشاط', pkg.activityLevel],
-    ['نقطة الانطلاق', pkg.startPoint],
+    [tr('الوجهة', 'Destination'), `${pkg.destination.name} · ${pkg.destination.country}`],
+    [tr('المدة', 'Duration'), `${daysLabel(pkg.days)} · ${nightsLabel(pkg.nights)}`],
+    [tr('نوع الرحلة', 'Trip type'), typeLabel(pkg.type)],
+    [tr('يناسب', 'Best for'), pkg.audience],
+    [tr('الإقامة', 'Stay'), pkg.accommodation],
+    [tr('مستوى النشاط', 'Activity level'), pkg.activityLevel],
+    [tr('نقطة الانطلاق', 'Starting point'), pkg.startPoint],
   ]
 
   return (
     <div className="pb-28">
-      <Breadcrumbs items={[{ to: '/', label: 'الرئيسية' }, { to: '/trips', label: 'الرحلات والباقات' }, { label: pkg.title }]} />
+      <Breadcrumbs items={[{ to: '/', label: tr('الرئيسية', 'Home') }, { to: '/trips', label: tr('الرحلات والباقات', 'Trips & packages') }, { label: pkg.title }]} />
 
       {/* ── Hero ── */}
       <section className="px-4 pt-4 pb-14 md:px-8" aria-labelledby="trip-title">
@@ -53,15 +54,15 @@ export default function TripDetailPage() {
 
             <dl key={`f-${pkg.slug}`} className="hero-in mt-5 grid grid-cols-3 divide-x divide-charcoal/10 rounded-2xl border border-charcoal/10 bg-white py-4 text-center md:mt-7" style={delay(440)}>
               <div className="px-2">
-                <dt className="text-xs text-charcoal/65">المدة</dt>
+                <dt className="text-xs text-charcoal/65">{tr('المدة', 'Duration')}</dt>
                 <dd className="mt-1 font-kufi text-lg font-bold">{daysLabel(pkg.days)}</dd>
               </div>
               <div className="px-2">
-                <dt className="text-xs text-charcoal/65">النوع</dt>
+                <dt className="text-xs text-charcoal/65">{tr('النوع', 'Type')}</dt>
                 <dd className="mt-1 font-kufi text-base leading-[1.6] font-bold">{typeLabel(pkg.type)}</dd>
               </div>
               <div className="px-2">
-                <dt className="text-xs text-charcoal/65">يبدأ من · تجريبي</dt>
+                <dt className="text-xs text-charcoal/65">{tr('يبدأ من · تجريبي', 'From · sample')}</dt>
                 <dd className="mt-1 font-kufi text-lg font-bold text-ocean-deep">{formatPrice(pkg.samplePrice)}</dd>
               </div>
             </dl>
@@ -69,7 +70,7 @@ export default function TripDetailPage() {
             <div key={`c-${pkg.slug}`} className="hero-in mt-5 flex flex-wrap gap-3 md:mt-7" style={delay(560)}>
               <Booking key={pkg.slug} pkg={pkg} />
               <a href="#inquiry" className="press inline-flex min-h-14 items-center gap-3 px-2 font-kufi font-bold text-ocean hover:underline">
-                استفسر عن الباقة
+                {tr('استفسر عن الباقة', 'Ask about this package')}
                 <Arrow />
               </a>
               <button
@@ -82,7 +83,7 @@ export default function TripDetailPage() {
                 }`}
               >
                 {picked && <CheckIcon className="h-5 w-5" />}
-                {picked ? 'في المقارنة' : isFull ? 'المقارنة ممتلئة (4)' : 'أضف للمقارنة'}
+                {picked ? tr('في المقارنة', 'In comparison') : isFull ? tr('المقارنة ممتلئة (4)', 'Comparison full (4)') : tr('أضف للمقارنة', 'Add to compare')}
               </button>
             </div>
             <DemoNotice className="mt-7" />
@@ -95,7 +96,7 @@ export default function TripDetailPage() {
               style={{ viewTransitionName: `trip-${pkg.slug}` }}
               className="animate-fade aspect-[16/9] w-full rounded-3xl object-cover md:aspect-[2/1] lg:aspect-auto lg:h-full lg:max-h-[620px]"
             />
-            <figcaption className="absolute start-4 top-4 rounded-full bg-paper px-3 py-1 text-xs font-medium">صورة توضيحية</figcaption>
+            <figcaption className="absolute start-4 top-4 rounded-full bg-paper px-3 py-1 text-xs font-medium">{tr('صورة توضيحية', 'Illustrative photo')}</figcaption>
           </figure>
         </div>
       </section>
@@ -104,12 +105,12 @@ export default function TripDetailPage() {
       <section className="px-4 py-14 md:px-8" aria-labelledby="overview-title">
         <div className="mx-auto grid max-w-[88rem] gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
           <div>
-            <Eyebrow n="01">نظرة عامة</Eyebrow>
+            <Eyebrow n="01">{tr('نظرة عامة', 'Overview')}</Eyebrow>
             <h2 id="overview-title" data-reveal="mask" className="mt-4 font-kufi text-3xl leading-[1.45] font-bold md:text-4xl">
-              عن الرحلة
+              {tr('عن الرحلة', 'About the trip')}
             </h2>
             <p className="mt-5 max-w-2xl text-lg leading-[1.9] text-charcoal/85">{pkg.overview}</p>
-            <h3 className="mt-10 font-kufi text-xl font-bold">أبرز ما في الرحلة</h3>
+            <h3 className="mt-10 font-kufi text-xl font-bold">{tr('أبرز ما في الرحلة', 'Trip highlights')}</h3>
             <ul data-reveal="stagger" className="mt-4 grid gap-3 sm:grid-cols-2">
               {pkg.highlights.map((h) => (
                 <li key={h} className="flex items-start gap-3 rounded-2xl bg-white p-4">
@@ -123,7 +124,7 @@ export default function TripDetailPage() {
           </div>
           <aside data-reveal aria-labelledby="facts-title" className="h-fit rounded-3xl border border-charcoal/10 bg-white p-6 md:p-8">
             <h3 id="facts-title" className="font-kufi text-xl font-bold">
-              معلومات مهمة
+              {tr('معلومات مهمة', 'Good to know')}
             </h3>
             <dl className="mt-6 divide-y divide-charcoal/10 border-t border-charcoal/10">
               {facts.map(([k, v]) => (
@@ -135,7 +136,7 @@ export default function TripDetailPage() {
             </dl>
             {places.length > 0 && (
               <p className="mt-4 flex flex-wrap items-center gap-x-3 text-sm">
-                <span className="text-charcoal/65">اتعرّف على الوجهة:</span>
+                <span className="text-charcoal/65">{tr('اتعرّف على الوجهة:', 'Get to know the destination:')}</span>
                 {places.map((d) => (
                   <Link key={d.slug} to={`/destinations/${d.slug}`} viewTransition className="inline-flex min-h-11 items-center gap-1.5 font-kufi font-bold text-ocean underline-offset-4 hover:underline">
                     {d.name}
@@ -145,7 +146,7 @@ export default function TripDetailPage() {
               </p>
             )}
             {pkg.destination.scope === 'out' && (
-              <p className="mt-4 rounded-xl bg-paper p-3 text-xs leading-[1.8] text-charcoal/75">متطلبات التأشيرة ووثائق السفر بتختلف حسب الجنسية، ولازم تتراجع قبل أي حجز.</p>
+              <p className="mt-4 rounded-xl bg-paper p-3 text-xs leading-[1.8] text-charcoal/75">{tr('متطلبات التأشيرة ووثائق السفر بتختلف حسب الجنسية، ولازم تتراجع قبل أي حجز.', 'Visa and travel document requirements vary by nationality and must be checked before any booking.')}</p>
             )}
           </aside>
         </div>
@@ -154,11 +155,11 @@ export default function TripDetailPage() {
       {/* ── Itinerary ── */}
       <section className="px-4 py-14 md:px-8" aria-labelledby="itinerary-title">
         <div className="mx-auto max-w-4xl">
-          <Eyebrow n="02">خط السير</Eyebrow>
+          <Eyebrow n="02">{tr('خط السير', 'Itinerary')}</Eyebrow>
           <h2 id="itinerary-title" data-reveal="mask" className="mt-4 font-kufi text-3xl leading-[1.45] font-bold md:text-4xl">
-            يوم بيوم
+            {tr('يوم بيوم', 'Day by day')}
           </h2>
-          <p className="mt-3 text-charcoal/70">برنامج مقترح لأغراض العرض، قابل للتعديل.</p>
+          <p className="mt-3 text-charcoal/70">{tr('برنامج مقترح لأغراض العرض، قابل للتعديل.', 'A suggested programme for demonstration, open to changes.')}</p>
           <div className="mt-6">
             <TripMap key={pkg.slug} pkg={pkg} />
           </div>
@@ -168,14 +169,14 @@ export default function TripDetailPage() {
       {/* ── Included / excluded ── */}
       <section className="px-4 py-14 md:px-8" aria-labelledby="included-title">
         <div className="mx-auto max-w-[88rem]">
-          <Eyebrow n="03">ما تشمله الباقة</Eyebrow>
+          <Eyebrow n="03">{tr('ما تشمله الباقة', "What's included")}</Eyebrow>
           <h2 id="included-title" data-reveal="mask" className="mt-4 font-kufi text-3xl leading-[1.45] font-bold md:text-4xl">
-            يشمل ولا يشمل
+            {tr('يشمل ولا يشمل', 'Included and not included')}
           </h2>
-          <p className="mt-3 text-charcoal/70">قائمة توضيحية، ولا تمثل خدمات مؤكدة.</p>
+          <p className="mt-3 text-charcoal/70">{tr('قائمة توضيحية، ولا تمثل خدمات مؤكدة.', 'An illustrative list, not confirmed services.')}</p>
           <div data-reveal="stagger" className="mt-8 grid gap-5 md:grid-cols-2">
             <div className="rounded-3xl bg-white p-6 md:p-8">
-              <h3 className="font-kufi text-xl font-bold text-ocean-deep">يشمل</h3>
+              <h3 className="font-kufi text-xl font-bold text-ocean-deep">{tr('يشمل', 'Included')}</h3>
               <ul className="mt-5 space-y-3">
                 {pkg.included.map((x) => (
                   <li key={x} className="flex items-start gap-3">
@@ -188,7 +189,7 @@ export default function TripDetailPage() {
               </ul>
             </div>
             <div className="rounded-3xl border-2 border-charcoal/8 p-6 md:p-8">
-              <h3 className="font-kufi text-xl font-bold">لا يشمل</h3>
+              <h3 className="font-kufi text-xl font-bold">{tr('لا يشمل', 'Not included')}</h3>
               <ul className="mt-5 space-y-3">
                 {pkg.excluded.map((x) => (
                   <li key={x} className="flex items-start gap-3">
@@ -207,12 +208,12 @@ export default function TripDetailPage() {
       {/* ── Gallery ── */}
       <section className="px-4 py-14 md:px-8" aria-labelledby="gallery-title">
         <div className="mx-auto max-w-[88rem]">
-          <Eyebrow n="04">الصور</Eyebrow>
+          <Eyebrow n="04">{tr('الصور', 'Photos')}</Eyebrow>
           <h2 id="gallery-title" data-reveal="mask" className="mt-4 mb-8 font-kufi text-3xl leading-[1.45] font-bold md:text-4xl">
-            لمحة من الرحلة
+            {tr('لمحة من الرحلة', 'A glimpse of the trip')}
           </h2>
           <Gallery images={pkg.images} title={pkg.title} />
-          <p className="mt-3 text-xs text-charcoal/65">صور توضيحية لأغراض العرض.</p>
+          <p className="mt-3 text-xs text-charcoal/65">{tr('صور توضيحية لأغراض العرض.', 'Illustrative photos for demonstration.')}</p>
         </div>
       </section>
 
@@ -230,10 +231,10 @@ export default function TripDetailPage() {
         <div className="mx-auto max-w-[88rem]">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 id="related-title" data-reveal="mask" className="font-kufi text-3xl leading-[1.45] font-bold md:text-4xl">
-              باقات ممكن تعجبك
+              {tr('باقات ممكن تعجبك', 'Packages you might like')}
             </h2>
             <Link to="/trips" viewTransition className="press inline-flex min-h-11 items-center gap-2 font-kufi text-sm font-bold text-ocean underline-offset-4 hover:underline">
-              كل الباقات
+              {tr('كل الباقات', 'All packages')}
               <Arrow />
             </Link>
           </div>

@@ -1,3 +1,4 @@
+import { currentLocale } from '../i18n/locale'
 import { useId, useRef, useState } from "react";
 import { formatPrice, type TravelPackage } from "../data/packages";
 import { Arrow, CrossIcon } from "../components/ui";
@@ -14,7 +15,7 @@ import {
   type Configuration,
 } from "./pricing";
 
-export default function Booking({ pkg, en = false }: { pkg: TravelPackage; en?: boolean }) {
+export default function Booking({ pkg, en = currentLocale() === 'en' }: { pkg: TravelPackage; en?: boolean }) {
   const id = useId();
   const t = (ar: string, enText: string) => (en ? enText : ar);
   const local = en ? english(pkg) : null;
@@ -135,7 +136,7 @@ export default function Booking({ pkg, en = false }: { pkg: TravelPackage; en?: 
               </div>
               {!valid && (
                 <p className={c.date ? "text-danger" : "text-sm"}>
-                  اختار {t(`تاريخ المغادرة`, `Departure date`)} من النهارده أو بعده.
+                  {t(`اختار تاريخ المغادرة من النهارده أو بعده.`, `Choose a departure date from today onwards.`)}
                 </p>
               )}
               {!price && (

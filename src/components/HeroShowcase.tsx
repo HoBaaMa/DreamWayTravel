@@ -5,6 +5,7 @@ import { heroSlides } from '../data/heroShowcase'
 import { packageDestinations } from '../data/packages'
 import { prefersReducedMotion } from '../motion/motion'
 import { Arrow, HeroLines, delay } from './ui'
+import { tr } from '../i18n/locale'
 
 /**
  * Full-screen cinematic hero (mobile-first). Layout follows the approved reference:
@@ -64,7 +65,7 @@ export default function HeroShowcase() {
     preload(i)
     setActive(i)
     setCycle((c) => c + 1)
-    setAnnouncement(`الوجهة المختارة: ${heroSlides[i].name}. ${heroSlides[i].line}`)
+    setAnnouncement(tr(`الوجهة المختارة: ${heroSlides[i].name}. ${heroSlides[i].line}`, `Selected destination: ${heroSlides[i].name}. ${heroSlides[i].line}`))
   }
   const running = playing && !hovering && !focusInside && inView && pageVisible
 
@@ -112,7 +113,7 @@ export default function HeroShowcase() {
     <section
       ref={rootRef}
       aria-labelledby="hero-title"
-      aria-roledescription="عرض متحرك"
+      aria-roledescription={tr('عرض متحرك', 'carousel')}
       className="relative isolate -mt-[74px] flex min-h-[100svh] flex-col overflow-hidden bg-charcoal pt-[74px] pb-[clamp(1.75rem,3.5vw,3.75rem)] text-paper [--focus:#F8F8F5] md:-mt-[86px] md:pt-[86px]"
     >
       {/* ── Scene ── */}
@@ -172,15 +173,15 @@ export default function HeroShowcase() {
           </svg>
           <HeroLines
             lines={[
-              'اكتشف العالم',
-              <span className="block font-display text-[1.12em] leading-[1.3] font-bold text-sky italic">بلا حــدود</span>,
+              tr('اكتشف العالم', 'Discover the world'),
+              <span className="block font-display text-[1.12em] leading-[1.3] font-bold text-sky italic">{tr('بلا حــدود', 'without limits')}</span>,
             ]}
             start={200}
             step={150}
           />
         </h1>
         <p className="hero-in mx-auto mt-5 max-w-lg text-base leading-[1.8] text-paper/85 sm:text-lg [@media(max-height:700px)]:mt-2 [@media(max-height:700px)]:text-sm" style={delay(480)}>
-          وجهات مختارة بعناية ورحلات بتفاصيل واضحة، كلها في مكان واحد.
+          {tr('وجهات مختارة بعناية ورحلات بتفاصيل واضحة، كلها في مكان واحد.', 'Carefully chosen destinations and clearly detailed trips, all in one place.')}
         </p>
       </div>
 
@@ -193,7 +194,7 @@ export default function HeroShowcase() {
                 onPointerLeave={() => setHovering(false)}
                 onFocus={(e) => e.target.matches(':focus-visible') && setFocusInside(true)}
                 onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setFocusInside(false)}
-                role="group" aria-label="اختار وجهة" className="flex items-end justify-end gap-2.5 pe-5 sm:gap-3 lg:pe-0">
+                role="group" aria-label={tr('اختار وجهة', 'Choose a destination')} className="flex items-end justify-end gap-2.5 pe-5 sm:gap-3 lg:pe-0">
             {heroSlides.map((s, i) => {
               const isActive = i === active
               return (
@@ -233,7 +234,7 @@ export default function HeroShowcase() {
                         viewTransition
                         className="mt-0.5 inline-flex min-h-11 items-center gap-1.5 font-kufi text-[13px] font-bold text-sky hover:text-paper"
                       >
-                        رحلات {s.name}
+                        {tr(`رحلات ${s.name}`, `${s.name} trips`)}
                         <Arrow />
                       </Link>
                     </div>
@@ -268,26 +269,26 @@ export default function HeroShowcase() {
 
         {/* Planning block */}
         <div className="hero-in flex items-center justify-between gap-4 px-5 lg:block lg:px-0" style={delay(760)}>
-          <h2 className="hidden font-kufi text-2xl leading-[1.5] font-bold lg:block">خطّط لرحلتك على مزاجك</h2>
+          <h2 className="hidden font-kufi text-2xl leading-[1.5] font-bold lg:block">{tr('خطّط لرحلتك على مزاجك', 'Plan your trip your way')}</h2>
           <div className="mt-3 hidden items-center gap-3 lg:flex">
             <div className="flex -space-x-2.5 rtl:space-x-reverse" aria-hidden="true">
               {heroSlides.map((s) => (
                 <img key={s.destinationId} src={s.image.src} alt="" loading="lazy" className="h-9 w-9 rounded-full border-2 border-sand object-cover" />
               ))}
             </div>
-            <span className="text-xs text-paper/75">{count} وجهات مختارة</span>
+            <span className="text-xs text-paper/75">{tr(`${count} وجهات مختارة`, `${count} hand-picked destinations`)}</span>
           </div>
           <p className="mt-4 hidden max-w-sm text-[15px] leading-[1.85] text-paper/85 lg:block">
-            من شواطئ هادية لمغامرات في الصحراء ومدن مليانة حكايات. اختار وجهتك، وشوف الرحلات المقترحة بمسارها ومدتها بوضوح.
+            {tr('من شواطئ هادية لمغامرات في الصحراء ومدن مليانة حكايات. اختار وجهتك، وشوف الرحلات المقترحة بمسارها ومدتها بوضوح.', 'From calm beaches to desert adventures and cities full of stories. Pick a destination and see suggested trips with their route and length at a glance.')}
           </p>
           <a
             href="#destinations"
             className="press inline-flex min-h-12 items-center gap-2.5 rounded-xl bg-ocean px-6 lg:mt-6 font-kufi text-sm font-bold text-paper shadow-[0_14px_34px_-14px_rgba(40,118,156,0.9)] hover:bg-ocean-deep"
           >
-            استكشف الوجهات
+            {tr('استكشف الوجهات', 'Explore destinations')}
             <Arrow />
           </a>
-          <p className="text-xs text-paper/60 lg:mt-3">صور توضيحية</p>
+          <p className="text-xs text-paper/60 lg:mt-3">{tr('صور توضيحية', 'Illustrative photos')}</p>
         </div>
       </div>
       <PaperEdge hero />
