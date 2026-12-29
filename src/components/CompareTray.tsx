@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { tr } from '../i18n/locale'
 import { useCompare } from '../compare/useCompare'
 import { packages } from '../data/packages'
 import ComparePanel from './ComparePanel'
@@ -43,14 +44,14 @@ export default function CompareTray() {
             ))}
           </div>
           <p className="min-w-0 flex-1 text-sm font-medium" aria-live="polite">
-            في المقارنة:{' '}
+            {tr('في المقارنة:', 'Comparing:')}{' '}
             <span key={ids.length} className="animate-bump inline-block font-bold text-ocean-deep">
               {ids.length}
             </span>
-            <span className="hidden sm:inline"> {ids.length < 2 ? '· اختار باقة كمان' : ''}</span>
+            <span className="hidden sm:inline"> {ids.length < 2 ? tr('· اختار باقة كمان', '· add one more') : ''}</span>
           </p>
           <button type="button" onClick={clear} className="press hidden min-h-11 rounded-xl px-3 text-sm font-bold underline-offset-4 hover:underline sm:inline-block">
-            مسح
+            {tr('مسح', 'Clear')}
           </button>
           <button
             ref={openerRef}
@@ -59,7 +60,7 @@ export default function CompareTray() {
             aria-haspopup="dialog"
             className="press min-h-11 rounded-xl bg-ocean px-5 font-kufi text-sm font-bold text-paper hover:bg-ocean-deep"
           >
-            {ids.length < 2 ? 'عرض المقارنة' : 'قارن الآن'}
+            {ids.length < 2 ? tr('عرض المقارنة', 'View comparison') : tr('قارن الآن', 'Compare now')}
           </button>
         </div>
       </div>
@@ -76,11 +77,11 @@ export default function CompareTray() {
           >
             <div className="mb-4 flex items-center justify-between gap-3">
               <p id="tray-compare-title" className="font-kufi text-lg font-bold">
-                المقارنة
+                {tr('المقارنة', 'Comparison')}
               </p>
               <button ref={closeRef} type="button" onClick={() => setOpen(false)} className="press grid h-11 w-11 place-items-center rounded-xl hover:bg-charcoal/5">
                 <CrossIcon />
-                <span className="sr-only">إغلاق المقارنة</span>
+                <span className="sr-only">{tr('إغلاق المقارنة', 'Close comparison')}</span>
               </button>
             </div>
             <ComparePanel headingId="tray-compare-heading" />

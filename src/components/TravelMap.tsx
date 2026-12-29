@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { currentLocale } from "../i18n/locale";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "./travel-map.css";
@@ -51,7 +52,7 @@ type Props = {
 export default function TravelMap({
   stops,
   selected,
-  en = false,
+  en = currentLocale() === 'en',
   onPick,
   onRoute,
   reset,

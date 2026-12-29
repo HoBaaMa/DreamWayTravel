@@ -2,16 +2,18 @@
 // Pure functions only, so the same rules can be reused server-side in Phase 6.
 import { destinations, getDestination } from '../data/destinations'
 import { getPackage } from '../data/packages'
+import { tr } from '../i18n/locale'
 
 export type InquiryTypeId = 'general' | 'destination' | 'package' | 'custom' | 'other'
 export type ContextField = 'destination' | 'package' | 'date' | 'travelers'
 
-export const inquiryTypes: { id: InquiryTypeId; label: string; hint: string; fields: ContextField[] }[] = [
-  { id: 'general', label: 'استفسار عام', hint: 'سؤال عن DreamWay أو طريقة الحجز', fields: [] },
-  { id: 'destination', label: 'استفسار عن وجهة', hint: 'عايز تعرف أكتر عن مكان معيّن', fields: ['destination', 'date', 'travelers'] },
-  { id: 'package', label: 'استفسار عن باقة', hint: 'عندك سؤال عن باقة من باقاتنا', fields: ['package', 'date', 'travelers'] },
-  { id: 'custom', label: 'رحلة مخصصة', hint: 'نخطّط لك رحلة على مقاسك', fields: ['destination', 'date', 'travelers'] },
-  { id: 'other', label: 'استفسار آخر', hint: 'أي حاجة تانية حابب تسألنا عنها', fields: [] },
+// Labels are getters so they always read in the current language.
+export const inquiryTypes: { id: InquiryTypeId; readonly label: string; readonly hint: string; fields: ContextField[] }[] = [
+  { id: 'general', get label() { return tr('استفسار عام', 'General question') }, get hint() { return tr('سؤال عن DreamWay أو طريقة الحجز', 'About DreamWay or how booking works') }, fields: [] },
+  { id: 'destination', get label() { return tr('استفسار عن وجهة', 'About a destination') }, get hint() { return tr('عايز تعرف أكتر عن مكان معيّن', 'Learn more about a specific place') }, fields: ['destination', 'date', 'travelers'] },
+  { id: 'package', get label() { return tr('استفسار عن باقة', 'About a package') }, get hint() { return tr('عندك سؤال عن باقة من باقاتنا', 'A question about one of our packages') }, fields: ['package', 'date', 'travelers'] },
+  { id: 'custom', get label() { return tr('رحلة مخصصة', 'Custom trip') }, get hint() { return tr('نخطّط لك رحلة على مقاسك', 'We plan a trip made to measure') }, fields: ['destination', 'date', 'travelers'] },
+  { id: 'other', get label() { return tr('استفسار آخر', 'Something else') }, get hint() { return tr('أي حاجة تانية حابب تسألنا عنها', "Anything else you'd like to ask") }, fields: [] },
 ]
 
 export const getInquiryType = (id: string | null | undefined) => inquiryTypes.find((t) => t.id === id)
@@ -59,35 +61,35 @@ export function validateField(field: InquiryField, v: InquiryValues): string | u
   const shown = contextFields(v.type)
   switch (field) {
     case 'type':
-      return value ? undefined : 'اختار نوع الاستفسار عشان نوجّه طلبك صح.'
+      return value ? undefined : tr('اختار نوع الاستفسار عشان نوجّه طلبك صح.', 'Choose an inquiry type so we can route your request.')
     case 'name':
-      if (!value) return 'اكتب اسمك بالكامل.'
-      if (value.length < 3) return 'الاسم قصير جدًا، اكتب اسمك بالكامل.'
-      if (/\d/.test(toLatinDigits(value))) return 'الاسم لازم يكون من غير أرقام.'
+      if (!value) return tr('اكتب اسمك بالكامل.', 'Enter your full name.')
+      if (value.length < 3) return tr('الاسم قصير جدًا، اكتب اسمك بالكامل.', 'That name is too short. Enter your full name.')
+      if (/\d/.test(toLatinDigits(value))) return tr('الاسم لازم يكون من غير أرقام.', "Your name can't contain numbers.")
       return undefined
     case 'email':
-      if (!value) return 'اكتب بريدك الإلكتروني.'
-      return EMAIL.test(value) ? undefined : 'صيغة البريد غير صحيحة، مثال: name@example.com'
+      if (!value) return tr('اكتب بريدك الإلكتروني.', 'Enter your email address.')
+      return EMAIL.test(value) ? undefined : tr('صيغة البريد غير صحيحة، مثال: name@example.com', "That email doesn't look right, e.g. name@example.com")
     case 'phone': {
-      if (!value) return 'اكتب رقم موبايلك.'
+      if (!value) return tr('اكتب رقم موبايلك.', 'Enter your mobile number.')
       const compact = toLatinDigits(value).replace(/[\s\-().]/g, '')
-      return PHONE.test(compact) ? undefined : 'رقم غير صحيح. اكتب من ٨ لـ ١٥ رقم، ويمكن تبدأ بكود الدولة مثل +20.'
+      return PHONE.test(compact) ? undefined : tr('رقم غير صحيح. اكتب من ٨ لـ ١٥ رقم، ويمكن تبدأ بكود الدولة مثل +20.', 'Invalid number. Use 8 to 15 digits, optionally starting with a country code like +20.')
     }
     case 'message':
-      if (!value) return 'اكتب رسالتك.'
-      if (value.length < MESSAGE_MIN) return `احكيلنا شوية تفاصيل أكتر (${MESSAGE_MIN} حرف على الأقل).`
-      if (value.length > MESSAGE_MAX) return `الرسالة أطول من ${MESSAGE_MAX} حرف.`
+      if (!value) return tr('اكتب رسالتك.', 'Write your message.')
+      if (value.length < MESSAGE_MIN) return tr(`احكيلنا شوية تفاصيل أكتر (${MESSAGE_MIN} حرف على الأقل).`, `Tell us a little more (at least ${MESSAGE_MIN} characters).`)
+      if (value.length > MESSAGE_MAX) return tr(`الرسالة أطول من ${MESSAGE_MAX} حرف.`, `Your message is longer than ${MESSAGE_MAX} characters.`)
       return undefined
     case 'destination':
-      return shown.includes('destination') && value && !getDestination(value) ? 'اختار وجهة من القائمة.' : undefined
+      return shown.includes('destination') && value && !getDestination(value) ? tr('اختار وجهة من القائمة.', 'Choose a destination from the list.') : undefined
     case 'package':
-      return shown.includes('package') && value && !getPackage(value) ? 'اختار باقة من القائمة.' : undefined
+      return shown.includes('package') && value && !getPackage(value) ? tr('اختار باقة من القائمة.', 'Choose a package from the list.') : undefined
     case 'date':
-      return shown.includes('date') && value && value < todayISO() ? 'التاريخ ده عدّى، اختار تاريخ جاي.' : undefined
+      return shown.includes('date') && value && value < todayISO() ? tr('التاريخ ده عدّى، اختار تاريخ جاي.', 'That date has passed. Choose an upcoming date.') : undefined
     case 'travelers': {
       if (!shown.includes('travelers') || !value) return undefined
       const n = Number(toLatinDigits(value))
-      return Number.isInteger(n) && n >= 1 && n <= TRAVELERS_MAX ? undefined : `اكتب عدد من ١ لـ ${TRAVELERS_MAX} مسافر.`
+      return Number.isInteger(n) && n >= 1 && n <= TRAVELERS_MAX ? undefined : tr(`اكتب عدد من ١ لـ ${TRAVELERS_MAX} مسافر.`, `Enter between 1 and ${TRAVELERS_MAX} travelers.`)
     }
   }
 }

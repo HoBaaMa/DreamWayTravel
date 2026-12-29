@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { tr } from '../i18n/locale'
 import { useSearchParams } from 'react-router'
 import { CrossIcon, SearchIcon } from './ui'
 
@@ -69,7 +70,7 @@ export function ActiveFilters({ summary, chips, onRemove, onReset }: { summary: 
     <div className="mt-6 flex flex-wrap items-center gap-2">
       <p className="me-2 font-kufi text-base font-bold" aria-live="polite" aria-atomic="true">
         {summary}
-        {chips.length > 0 && <span className="font-plex text-sm font-normal text-charcoal/65"> مطابقة للتصفية</span>}
+        {chips.length > 0 && <span className="font-plex text-sm font-normal text-charcoal/65"> {tr('مطابقة للتصفية', 'match your filters')}</span>}
       </p>
       {chips.map((c) => (
         <button
@@ -82,12 +83,12 @@ export function ActiveFilters({ summary, chips, onRemove, onReset }: { summary: 
           <span className="grid h-6 w-6 place-items-center rounded-full bg-paper">
             <CrossIcon className="h-3.5 w-3.5" />
           </span>
-          <span className="sr-only">إزالة الفلتر</span>
+          <span className="sr-only">{tr('إزالة الفلتر', 'Remove filter')}</span>
         </button>
       ))}
       {chips.length > 0 && (
         <button type="button" onClick={onReset} className="press min-h-10 rounded-xl px-3 font-kufi text-sm font-bold text-ocean underline-offset-4 hover:underline">
-          مسح كل الفلاتر
+          {tr('مسح كل الفلاتر', 'Clear all filters')}
         </button>
       )}
     </div>
@@ -100,7 +101,7 @@ export function EmptyResults({ title, text, onReset }: { title: string; text: st
       <p className="font-kufi text-2xl font-bold">{title}</p>
       <p className="mx-auto mt-3 max-w-md leading-[1.8] text-charcoal/70">{text}</p>
       <button type="button" onClick={onReset} className="press mt-6 inline-flex min-h-12 items-center rounded-xl bg-ocean px-6 font-kufi text-sm font-bold text-paper hover:bg-ocean-deep">
-        مسح كل الفلاتر
+        {tr('مسح كل الفلاتر', 'Clear all filters')}
       </button>
     </div>
   )

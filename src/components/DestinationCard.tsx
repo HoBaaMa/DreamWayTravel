@@ -1,11 +1,12 @@
 import { useViewTransitionState } from 'react-router'
+import { tr } from '../i18n/locale'
 import Link from '../i18n/Link'
 import { useLocalePath } from '../i18n/locale'
 import type { Destination } from '../data/destinations'
 import { packagesLabel } from '../data/packages'
 import { Arrow } from './ui'
 
-const scopeLabel = { in: 'داخل مصر', out: 'خارج مصر' } as const
+const scopeLabel = { in: { ar: 'داخل مصر', en: 'In Egypt' }, out: { ar: 'خارج مصر', en: 'Abroad' } } as const
 
 /**
  * Editorial destination card: photo with the essentials always visible on a legible scrim (nothing
@@ -41,9 +42,9 @@ export default function DestinationCard({
       />
       <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-charcoal/90 via-charcoal/45 to-charcoal/0" />
       <span className="absolute start-4 top-4 flex flex-wrap gap-1.5">
-        <span className="rounded-full bg-paper px-3 py-1 font-kufi text-xs font-bold text-charcoal">{scopeLabel[d.scope]}</span>
+        <span className="rounded-full bg-paper px-3 py-1 font-kufi text-xs font-bold text-charcoal">{tr(scopeLabel[d.scope].ar, scopeLabel[d.scope].en)}</span>
         <span className={`rounded-full px-3 py-1 text-xs font-medium ${tripCount > 0 ? 'bg-ocean text-paper' : 'border border-paper/60 bg-charcoal/50 text-paper'}`}>
-          {tripCount > 0 ? packagesLabel(tripCount) : 'لا توجد باقات بعد'}
+          {tripCount > 0 ? packagesLabel(tripCount) : tr('لا توجد باقات بعد', 'No packages yet')}
         </span>
       </span>
 
@@ -59,7 +60,7 @@ export default function DestinationCard({
         </H>
         <p className={`mt-2 text-sm leading-[1.8] text-paper/90 ${feature ? 'max-w-lg md:text-base' : 'line-clamp-2'}`}>{d.shortDescription}</p>
         <span aria-hidden="true" className="mt-4 inline-flex items-center gap-2 font-kufi text-sm font-bold text-sky">
-          اكتشف الوجهة
+          {tr('اكتشف الوجهة', 'Explore destination')}
           <Arrow />
         </span>
       </div>

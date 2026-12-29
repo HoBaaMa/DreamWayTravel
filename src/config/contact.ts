@@ -1,3 +1,5 @@
+import { tr } from '../i18n/locale'
+
 // DreamWay Travel contact details: the single source for the contact page, footer and WhatsApp actions.
 //
 // EVERY VALUE BELOW IS A TEMPORARY PLACEHOLDER. DreamWay has not confirmed real contact details yet,
@@ -8,22 +10,26 @@
 //   phone / whatsapp: international format, e.g. '+20 10 1234 5678' (spaces are fine)
 //   email: the real inbox
 //   social: the full profile URL in `value`, e.g. 'https://instagram.com/<handle>'
-export type ContactValue = { value: string; placeholder: boolean }
+/** `en` holds the English wording for free-text details (address, hours); numbers and emails need none. */
+export type ContactValue = { value: string; placeholder: boolean; en?: string }
 export type SocialId = 'instagram' | 'facebook' | 'tiktok'
-export type SocialAccount = ContactValue & { id: SocialId; label: string }
+export type SocialAccount = ContactValue & { id: SocialId; label: string; labelEn: string }
 
 export const contact = {
   phone: { value: '+20 2 0000 0000', placeholder: true },
   whatsapp: { value: '+20 10 0000 0000', placeholder: true },
   email: { value: 'hello@dreamway.example', placeholder: true },
-  address: { value: '١٢ شارع النيل، الزمالك، القاهرة', placeholder: true },
-  hours: { value: 'الأحد – الخميس · ١٠ صباحًا – ٦ مساءً', placeholder: true },
+  address: { value: '١٢ شارع النيل، الزمالك، القاهرة', en: '12 Nile Street, Zamalek, Cairo', placeholder: true },
+  hours: { value: 'الأحد – الخميس · ١٠ صباحًا – ٦ مساءً', en: 'Sunday – Thursday · 10 am – 6 pm', placeholder: true },
   social: [
-    { id: 'instagram', label: 'إنستجرام', value: '', placeholder: true },
-    { id: 'facebook', label: 'فيسبوك', value: '', placeholder: true },
-    { id: 'tiktok', label: 'تيك توك', value: '', placeholder: true },
+    { id: 'instagram', label: 'إنستجرام', labelEn: 'Instagram', value: '', placeholder: true },
+    { id: 'facebook', label: 'فيسبوك', labelEn: 'Facebook', value: '', placeholder: true },
+    { id: 'tiktok', label: 'تيك توك', labelEn: 'TikTok', value: '', placeholder: true },
   ] as SocialAccount[],
 } satisfies Record<string, ContactValue | SocialAccount[]>
+
+/** Display text for the current language. */
+export const contactText = (c: ContactValue) => tr(c.value, c.en ?? c.value)
 
 /** A detail counts as live only once it is filled in and no longer marked as a placeholder. */
 export const isLive = (c: ContactValue) => !c.placeholder && c.value.trim() !== ''

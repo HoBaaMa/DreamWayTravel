@@ -1,9 +1,11 @@
+import { enCount, tr } from '../i18n/locale'
 // Central sample package data. Every record is FICTIONAL demonstration content for frontend
 // development: no real prices, availability, services or guarantees. Replace this module (or
 // back it with an API that returns the same `TravelPackage` shape) once real inventory exists.
 import type { FeelId, Scope } from './landing'
 
 export const DEMO_NOTICE = 'هذه باقات تجريبية لأغراض العرض، وسيتم تحديثها بالرحلات الفعلية قريباً.'
+export const DEMO_NOTICE_EN = 'These are sample packages for demonstration and will be replaced with real trips soon.'
 
 export type TripTypeId = 'adventure' | 'beach' | 'culture' | 'family' | 'city' | 'honeymoon'
 
@@ -396,7 +398,7 @@ export function relatedPackages(pkg: TravelPackage, limit = 3) {
 
 // ── Formatting ────────────────────────────────────────────────────────────────
 
-export const formatPrice = (n: number) => `${n.toLocaleString('en-US')} ج.م`
+export const formatPrice = (n: number) => tr(`${n.toLocaleString('en-US')} ج.م`, `EGP ${n.toLocaleString('en-US')}`)
 
 /** Arabic count phrases: [one, two, few (3–10), many (11+)]. */
 export function arCount(n: number, [one, two, few, many]: [string, string, string, string]) {
@@ -404,10 +406,12 @@ export function arCount(n: number, [one, two, few, many]: [string, string, strin
   if (n === 2) return two
   return `${n} ${n >= 3 && n <= 10 ? few : many}`
 }
-export const daysLabel = (n: number) => arCount(n, ['يوم واحد', 'يومان', 'أيام', 'يومًا'])
-export const nightsLabel = (n: number) => arCount(n, ['ليلة واحدة', 'ليلتان', 'ليالٍ', 'ليلة'])
-export const packagesLabel = (n: number) => (n === 0 ? 'لا توجد باقات' : arCount(n, ['باقة واحدة', 'باقتان', 'باقات', 'باقة']))
-export const destinationsLabel = (n: number) => (n === 0 ? 'لا توجد وجهات' : arCount(n, ['وجهة واحدة', 'وجهتان', 'وجهات', 'وجهة']))
+export const daysLabel = (n: number) => tr(arCount(n, ['يوم واحد', 'يومان', 'أيام', 'يومًا']), enCount(n, 'day'))
+export const nightsLabel = (n: number) => tr(arCount(n, ['ليلة واحدة', 'ليلتان', 'ليالٍ', 'ليلة']), enCount(n, 'night'))
+export const packagesLabel = (n: number) =>
+  n === 0 ? tr('لا توجد باقات', 'No packages yet') : tr(arCount(n, ['باقة واحدة', 'باقتان', 'باقات', 'باقة']), enCount(n, 'package'))
+export const destinationsLabel = (n: number) =>
+  n === 0 ? tr('لا توجد وجهات', 'No destinations') : tr(arCount(n, ['وجهة واحدة', 'وجهتان', 'وجهات', 'وجهة']), enCount(n, 'destination'))
 
 /** Loose Arabic matching for search: strips diacritics, unifies common letter variants and collapses whitespace. */
 export function normalizeArabic(s: string) {

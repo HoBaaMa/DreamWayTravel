@@ -47,3 +47,19 @@ export function useT() {
 
 /** Bilingual label as stored in shared data. */
 export type Localized = { ar: string; en: string }
+
+/**
+ * Locale of the current URL, for plain modules (formatters, validation, message builders) that
+ * can't use hooks. Safe during render: switching language remounts the layout, so nothing goes stale.
+ */
+export function currentLocale(): Locale {
+  if (typeof window === 'undefined') return 'ar'
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+  return localeOf(window.location.pathname.slice(base.length) || '/')
+}
+
+/** Non-hook copy picker: `tr('مرحبا', 'Hello')`. */
+export const tr = <T,>(ar: T, en: T): T => (currentLocale() === 'en' ? en : ar)
+
+/** English count phrase: `enCount(3, 'day')` → "3 days". */
+export const enCount = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`

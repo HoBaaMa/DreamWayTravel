@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import { tr } from '../i18n/locale'
 
 const photos: Record<string, string> = {
   القاهرة: 'b-cairo',
@@ -51,7 +52,7 @@ export default function RouteLine({ stops, className = '' }: { stops: string[]; 
           </g>
           <path className="route-symbol" transform="translate(204 27) rotate(-12) scale(2)" d="M-13 0Q-12-2-8-2H-4L3-11H6L2-2H9L12-5H14L13 0L14 5H12L9 2H2L6 11H3L-4 2H-8Q-12 2-13 0" />
         </svg>
-        <ol aria-label="خط السير" className="absolute inset-x-[4%] top-[36%] bottom-[-12%] flex gap-[3.6%]">
+        <ol aria-label={tr('خط السير', 'Route')} className="absolute inset-x-[4%] top-[36%] bottom-[-12%] flex gap-[3.6%]">
           {stops.map((stop) => (
             <li key={stop} className="route-photo relative min-w-0 flex-1">
               <img src={`/images/${photos[stop]}.webp`} alt="" loading="lazy" className="h-full w-full object-cover" />

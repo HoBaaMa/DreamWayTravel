@@ -1,4 +1,5 @@
 import Link from '../i18n/Link'
+import { tr } from '../i18n/locale'
 import { useLocale } from '../i18n/locale'
 import { Arrow } from './ui'
 import { PRIMARY_CTA } from './siteNav'
@@ -7,8 +8,8 @@ type Action = { to: string; label: string }
 
 export default function ClosingCard({
   artwork,
-  title = 'جاهز لمغامرتك الجاية؟',
-  text = 'بحر هادي ولا مغامرة في الجبل؟ اختار إحساسك وشوف الرحلات اللي تناسبك.',
+  title = tr('جاهز لمغامرتك الجاية؟', 'Ready for your next adventure?'),
+  text = tr('بحر هادي ولا مغامرة في الجبل؟ اختار إحساسك وشوف الرحلات اللي تناسبك.', 'A calm sea or a mountain adventure? Pick your mood and see the trips that suit you.'),
   action,
   secondary,
 }: {
@@ -41,7 +42,7 @@ export default function ClosingCard({
                 <Arrow className="text-xl" />
               </Link>
             ) : (
-              <a href="#feel" className={primaryClass}>
+              <a style={{ fontFamily: "\"Playfair Display\"" }} href="#feel" className={primaryClass}>
                 {PRIMARY_CTA.label[locale]}
                 <Arrow className="text-xl" />
               </a>

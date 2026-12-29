@@ -1,9 +1,9 @@
 import Link from '../i18n/Link'
-import { contact, hasPlaceholders } from '../config/contact'
+import { contact, contactText, hasPlaceholders } from '../config/contact'
 import { getDestination } from '../data/destinations'
 import { DemoTag, Logo, Ltr } from './ui'
 import { siteNav } from './siteNav'
-import { useLocale } from '../i18n/locale'
+import { tr, useLocale } from '../i18n/locale'
 
 const destinations = ['siwa', 'dahab', 'sharm-el-sheikh', 'luxor'].map((slug) => ({
   to: `/destinations/${slug}`,
@@ -36,12 +36,12 @@ export default function SiteFooter() {
       <div className="-mt-px bg-ocean px-6 pt-8 pb-28 text-paper [--focus:var(--color-sky)] md:px-10 md:pb-10">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-5 gap-y-9 lg:grid-cols-[1.45fr_1fr_1fr_1.2fr] lg:gap-12">
           <div className="col-span-2 lg:col-span-1">
-            <Link to="/" viewTransition className="inline-flex rounded-xl" aria-label="DreamWay Travel — الرئيسية">
+            <Link to="/" viewTransition className="inline-flex rounded-xl" aria-label={tr('DreamWay Travel — الرئيسية', 'DreamWay Travel — Home')}>
               <Logo light className="h-14" />
             </Link>
-            <p className="mt-4 max-w-64 leading-7 text-paper/85">من شواطئ دهب لرمال سيوة، بنساعدك تختار الرحلة اللي تشبهك.</p>
+            <p className="mt-4 max-w-64 leading-7 text-paper/85">{tr('من شواطئ دهب لرمال سيوة، بنساعدك تختار الرحلة اللي تشبهك.', 'From the beaches of Dahab to the sands of Siwa, we help you choose the trip that feels like you.')}</p>
           </div>
-          {[{ title: 'روابط سريعة', links: siteNav }, { title: 'اكتشف مصر', links: destinations }].map(({ title, links }) => (
+          {[{ title: tr('روابط سريعة', 'Quick links'), links: siteNav }, { title: tr('اكتشف مصر', 'Discover Egypt'), links: destinations }].map(({ title, links }) => (
             <nav key={title} aria-label={title}>
               <h2 className="mb-3 font-kufi text-lg font-bold">{title}</h2>
               {links.map(({ to, label }) => (
@@ -50,19 +50,19 @@ export default function SiteFooter() {
             </nav>
           ))}
           <div className="col-span-2 lg:col-span-1">
-            <h2 className="mb-3 font-kufi text-lg font-bold">تواصل معانا</h2>
+            <h2 className="mb-3 font-kufi text-lg font-bold">{tr('تواصل معانا', 'Get in touch')}</h2>
             <address className="grid justify-items-start leading-10 text-paper/85 not-italic">
-              <span>{contact.address.value}</span>
+              <span>{contactText(contact.address)}</span>
               <Ltr>{contact.email.value}</Ltr>
               <Ltr>{contact.phone.value}</Ltr>
             </address>
-            {hasPlaceholders(contact.address, contact.email, contact.phone) && <DemoTag className="mt-2 text-sky">بيانات تجريبية</DemoTag>}
+            {hasPlaceholders(contact.address, contact.email, contact.phone) && <DemoTag className="mt-2 text-sky">{tr('بيانات تجريبية', 'Sample details')}</DemoTag>}
             <Link to="/contact" viewTransition className="mt-4 flex min-h-10 w-fit items-center gap-2 font-kufi font-bold text-paper hover:text-sky hover:underline">
-              كل طرق التواصل ونموذج الاستفسار
+              {tr('كل طرق التواصل ونموذج الاستفسار', 'All contact options and the inquiry form')}
             </Link>
           </div>
         </div>
-        <p className="mx-auto mt-9 max-w-7xl border-t border-paper/20 pt-5 text-sm text-paper/75">نسخة تجريبية للمراجعة. كل الوجهات والرحلات والباقات المعروضة توضيحية.</p>
+        <p className="mx-auto mt-9 max-w-7xl border-t border-paper/20 pt-5 text-sm text-paper/75">{tr('نسخة تجريبية للمراجعة. كل الوجهات والرحلات والباقات المعروضة توضيحية.', 'Preview version for review. All destinations, trips and packages shown are illustrative.')}</p>
       </div>
     </footer>
   )

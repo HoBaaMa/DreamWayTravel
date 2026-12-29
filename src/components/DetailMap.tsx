@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { tr } from "../i18n/locale";
 import Link from "../i18n/Link";
 import { findPlace, journeys, packageStops } from "../data/maps";
 import type { TravelPackage } from "../data/packages";
@@ -14,7 +15,7 @@ export default function DetailMap({ slug }: { slug: string }) {
   if (!stops.length) return null;
   return (
     <section className="mx-auto max-w-6xl px-4 py-8 md:px-8">
-      <h2 className="mb-5 font-kufi text-2xl font-bold">{stops[0].name} على الخريطة</h2>
+      <h2 className="mb-5 font-kufi text-2xl font-bold">{tr(`${stops[0].name} على الخريطة`, `${stops[0].en} on the map`)}</h2>
       <div className="h-80 rounded-3xl">
         <TravelMap stops={stops} />
       </div>
@@ -23,7 +24,7 @@ export default function DetailMap({ slug }: { slug: string }) {
           to={`/map-explorer?place=${slug}`}
           className="rounded-xl bg-ocean px-4 py-2 font-bold text-white"
         >
-          استكشف الخريطة
+          {tr('استكشف الخريطة', 'Explore the map')}
         </Link>
         {journeys
           .filter((r) => r.stops.includes(stops[0]))
@@ -33,7 +34,7 @@ export default function DetailMap({ slug }: { slug: string }) {
               to={`/map-explorer?route=${r.id}`}
               className="rounded-xl border border-sand px-4 py-2 hover:bg-white"
             >
-              مسار: {r.name}
+              {tr(`مسار: ${r.name}`, `Route: ${r.en}`)}
             </Link>
           ))}
       </div>
@@ -69,12 +70,12 @@ export function TripMap({ pkg }: { pkg: TravelPackage }) {
                 aria-pressed={selected === s.id}
                 onClick={() => pick(s.id)}
               >
-                {i + 1} · {s.name}
+                {i + 1} · {tr(s.name, s.en)}
               </button>
             ))}
           </div>
           <p className="mt-2 text-sm text-charcoal/70">
-            مسار تقريبي للعرض فقط. اختار محطة لفتح اليوم المرتبط بيها.
+            {tr('مسار تقريبي للعرض فقط. اختار محطة لفتح اليوم المرتبط بيها.', 'Approximate route for illustration only. Choose a stop to open its day.')}
           </p>
         </>
       ) : (

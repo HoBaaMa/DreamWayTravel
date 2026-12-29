@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { tr } from '../i18n/locale'
 import type { ItineraryDay } from '../data/packages'
 
 /** Day-by-day accordion. The first day starts open; visitors can expand or collapse all. */
@@ -24,7 +25,7 @@ export default function Itinerary({ days, idPrefix, focus, onDay }: { days: Itin
           onClick={() => setOpen(allOpen ? new Set() : new Set(days.map((_, i) => i)))}
           className="press min-h-11 rounded-xl px-3 font-kufi text-sm font-bold text-ocean underline-offset-4 hover:underline"
         >
-          {allOpen ? 'إغلاق كل الأيام' : 'فتح كل الأيام'}
+          {allOpen ? tr('إغلاق كل الأيام', 'Collapse all days') : tr('فتح كل الأيام', 'Expand all days')}
         </button>
       </div>
       <ol data-reveal="stagger" className="mt-2 space-y-3">
@@ -45,7 +46,7 @@ export default function Itinerary({ days, idPrefix, focus, onDay }: { days: Itin
                     {i + 1}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-xs text-charcoal/65">اليوم {i + 1}</span>
+                    <span className="block text-xs text-charcoal/65">{tr('اليوم', 'Day')} {i + 1}</span>
                     <span className="block font-kufi text-lg leading-[1.5] font-bold">{d.title}</span>
                   </span>
                   <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={2} className={`h-5 w-5 shrink-0 text-charcoal/60 transition-transform duration-300 ${expanded ? 'rotate-180' : ''}`}>

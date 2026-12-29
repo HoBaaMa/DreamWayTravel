@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import { tr } from '../i18n/locale'
 import { whatsappLink } from '../contact/whatsapp'
 import { WhatsAppIcon } from './contactIcons'
 
@@ -17,7 +18,7 @@ const tones = {
  */
 export default function WhatsAppButton({
   message,
-  label = 'كلّمنا على واتساب',
+  label = tr('كلّمنا على واتساب', 'Chat with us on WhatsApp'),
   tone = 'outline',
   size = 'md',
   className = '',
@@ -39,7 +40,7 @@ export default function WhatsAppButton({
       <a href={href} target="_blank" rel="noopener noreferrer" className={`press ${shape} ${tones[tone]} ${className}`}>
         <WhatsAppIcon className="h-5 w-5" />
         {label}
-        <span className="sr-only">(يفتح واتساب في نافذة جديدة)</span>
+        <span className="sr-only">{tr('(يفتح واتساب في نافذة جديدة)', '(opens WhatsApp in a new window)')}</span>
       </a>
     )
   }
@@ -50,7 +51,7 @@ export default function WhatsAppButton({
         {label}
       </button>
       <span id={noteId} className={`text-xs ${noteClassName}`}>
-        غير متاح بعد: رقم واتساب قيد الإعداد
+        {tr('غير متاح بعد: رقم واتساب قيد الإعداد', 'Not available yet: our WhatsApp number is being set up')}
       </span>
     </span>
   )

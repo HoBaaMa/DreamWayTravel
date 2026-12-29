@@ -43,7 +43,7 @@ function Hero() {
               lines={[
                 'خلينا نبدأ رحلتك',
                 <>
-                  <span className="font-['Amiri',serif] text-[1.15em] text-charcoal italic">مع بعض</span>
+                  <span className="font-display text-[1.15em] text-charcoal italic">مع بعض</span>
                 </>,
               ]}
               start={160}

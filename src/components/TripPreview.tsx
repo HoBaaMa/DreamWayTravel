@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { tr } from '../i18n/locale'
 import type { ItineraryDay, TravelPackage } from '../data/packages'
 import { Chevron, CrossIcon } from './ui'
 import { useLocale } from '../i18n/locale'
@@ -81,7 +82,7 @@ function StoryRoute({ days, index, select }: { days: ItineraryDay[]; index: numb
       </svg>
       <span className="absolute top-1/2 start-0 size-3 -translate-y-1/2 rtl:translate-x-1/2 ltr:-translate-x-1/2 rounded-full border-2 border-paper bg-ocean" />
       {days.map((day, i) => (
-        <button key={i} type="button" aria-label={`اليوم ${i + 1}: ${day.title}`} aria-current={index === i ? 'step' : undefined} onClick={() => select(i)} style={{insetInlineStart: `${((i + 1) / days.length) * 100}%`}} className="absolute top-1/2 grid size-10 -translate-y-1/2 rtl:translate-x-1/2 ltr:-translate-x-1/2 place-items-center rounded-full">
+        <button key={i} type="button" aria-label={tr(`اليوم ${i + 1}: ${day.title}`, `Day ${i + 1}: ${day.title}`)} aria-current={index === i ? 'step' : undefined} onClick={() => select(i)} style={{insetInlineStart: `${((i + 1) / days.length) * 100}%`}} className="absolute top-1/2 grid size-10 -translate-y-1/2 rtl:translate-x-1/2 ltr:-translate-x-1/2 place-items-center rounded-full">
           <span className={`size-3 rounded-full border-2 border-paper ${i < index ? 'bg-accent' : 'bg-ocean'}`} />
         </button>
       ))}
@@ -119,7 +120,7 @@ export default function TripPreview({ trip, close }: { trip: TravelPackage; clos
     <dialog
       ref={dialog}
       onCancel={close}
-      aria-label={`خط السير: ${trip.title}`}
+      aria-label={tr(`خط السير: ${trip.title}`, `Itinerary: ${trip.title}`)}
       className="fixed inset-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-ocean-deep p-0 font-plex text-paper [--focus:var(--color-sky)]"
       onTouchStart={e => { start.current = e.touches[0].clientX }}
       onTouchEnd={e => {
@@ -139,21 +140,21 @@ export default function TripPreview({ trip, close }: { trip: TravelPackage; clos
       <div className="journey-copy relative flex h-full touch-pan-y flex-col overflow-y-auto overscroll-contain">
         <header className="flex items-center justify-between gap-3 p-5 md:px-10 md:py-7">
           <h3 className="font-kufi text-sm font-bold leading-loose md:text-lg">{trip.title}</h3>
-          <button type="button" onClick={close} aria-label="إغلاق خط السير" className="press grid size-11 shrink-0 place-items-center rounded-full bg-paper text-ocean hover:bg-sky"><CrossIcon /></button>
+          <button type="button" onClick={close} aria-label={tr('إغلاق خط السير', 'Close itinerary')} className="press grid size-11 shrink-0 place-items-center rounded-full bg-paper text-ocean hover:bg-sky"><CrossIcon /></button>
         </header>
         <div className="mx-auto mt-auto w-full max-w-4xl px-5 pb-6 md:pb-12">
           <StoryRoute days={trip.itinerary} index={index} select={setIndex} />
           <div aria-live="polite" className="mt-4 min-h-48">
             <div key={index} className="animate-fade">
-              <span className="rounded-full bg-sky px-4 py-1 font-kufi text-xs font-bold text-ocean-deep">اليوم {index + 1} من {count}</span>
+              <span className="rounded-full bg-sky px-4 py-1 font-kufi text-xs font-bold text-ocean-deep">{tr(`اليوم ${index + 1} من ${count}`, `Day ${index + 1} of ${count}`)}</span>
               <h4 className="mt-4 font-kufi text-3xl leading-[1.5] font-bold md:text-5xl">{day.title}</h4>
               <p className="mt-2 text-lg leading-relaxed md:text-xl">{day.description}</p>
               <p className="mt-2 font-medium text-sand">{day.activities.join(' · ')}</p>
             </div>
           </div>
           <div className="mt-5 flex items-center justify-between gap-3 font-kufi text-sm font-bold">
-            <button type="button" disabled={!index} onClick={() => move(-1)} className="press flex min-h-12 items-center gap-2 disabled:opacity-45"><Chevron className="size-5 rotate-180" />السابق</button>
-            <button type="button" onClick={() => index === count - 1 ? close() : move(1)} className="press flex min-h-12 items-center gap-3 rounded-full bg-accent px-7 text-charcoal hover:bg-paper">{index === count - 1 ? 'رجوع' : 'التالي'}<Chevron /></button>
+            <button type="button" disabled={!index} onClick={() => move(-1)} className="press flex min-h-12 items-center gap-2 disabled:opacity-45"><Chevron className="size-5 rotate-180" />{tr('السابق', 'Previous')}</button>
+            <button type="button" onClick={() => index === count - 1 ? close() : move(1)} className="press flex min-h-12 items-center gap-3 rounded-full bg-accent px-7 text-charcoal hover:bg-paper">{index === count - 1 ? tr('رجوع', 'Back') : tr('التالي', 'Next')}<Chevron /></button>
           </div>
         </div>
       </div>

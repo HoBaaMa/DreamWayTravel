@@ -157,7 +157,7 @@ export default function HeroShowcase() {
       <div className="flex flex-1 flex-col items-center justify-center px-5 py-6 text-center sm:py-10 lg:py-4 max-lg:[@media(max-height:700px)]:py-2">
         <h1
           id="hero-title"
-          className="relative mx-auto max-w-4xl font-['Amiri',serif] text-[clamp(2.6rem,min(11vw,7.5svh),5.5rem)] leading-[1.25] font-bold [text-shadow:0_4px_36px_rgba(0,0,0,0.4)] max-lg:[@media(max-height:700px)]:text-[2.2rem]"
+          className="relative mx-auto max-w-4xl font-display text-[clamp(2.6rem,min(11vw,7.5svh),5.5rem)] leading-[1.25] font-bold [text-shadow:0_4px_36px_rgba(0,0,0,0.4)] max-lg:[@media(max-height:700px)]:text-[2.2rem]"
         >
           <svg aria-hidden="true" viewBox="0 0 250 124" className="pointer-events-none absolute top-[4%] start-[104%] w-[min(20vw,16rem)] overflow-visible ltr:-scale-x-100 max-sm:hidden" fill="none" strokeLinecap="round" strokeLinejoin="round">
             <path d="M245 85C173 144 88 106 114 65C138 27 183 83 125 86Q84 88 49 42" stroke="currentColor" strokeWidth="2" strokeDasharray="5 8" />
@@ -173,7 +173,7 @@ export default function HeroShowcase() {
           <HeroLines
             lines={[
               'اكتشف العالم',
-              <span className="block font-['Amiri',serif] text-[1.12em] leading-[1.3] font-bold text-sky italic">بلا حــدود</span>,
+              <span className="block font-display text-[1.12em] leading-[1.3] font-bold text-sky italic">بلا حــدود</span>,
             ]}
             start={200}
             step={150}

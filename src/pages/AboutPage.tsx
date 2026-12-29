@@ -51,7 +51,7 @@ function Hero() {
             <Eyebrow light>{h.eyebrow}</Eyebrow>
           </div>
           <h1 id="about-title" className="mt-6 font-kufi text-[clamp(2.2rem,6.4vw,4.6rem)] leading-[1.45] font-bold [text-shadow:0_4px_30px_rgba(23,26,43,0.45)] [text-wrap:balance] max-md:[@media(max-height:720px)]:mt-4 max-md:[@media(max-height:720px)]:text-[1.9rem]">
-            <HeroLines lines={[h.lines[0], <span className="font-['Amiri',serif] text-[1.15em] text-sky italic">{h.lines[1]}</span>]} start={200} step={180} />
+            <HeroLines lines={[h.lines[0], <span className="font-display text-[1.15em] text-sky italic">{h.lines[1]}</span>]} start={200} step={180} />
           </h1>
           <p className="hero-in mx-auto mt-6 max-w-2xl text-lg leading-[1.9] text-paper/90 [text-shadow:0_2px_16px_rgba(23,26,43,0.6)] max-md:[@media(max-height:720px)]:mt-4 max-md:[@media(max-height:720px)]:text-base max-md:[@media(max-height:720px)]:leading-[1.8] md:text-xl" style={delay(620)}>
             {h.text}
@@ -197,7 +197,7 @@ function Values() {
               onPointerEnter={() => setActive(i)}
               className={`about-value group relative grid grid-cols-[3.25rem_1fr] gap-x-4 border-b border-charcoal/10 py-8 first:pt-2 md:grid-cols-[5rem_1fr] md:gap-x-8 md:py-10 ${i === active ? 'is-active' : ''}`}
             >
-              <span aria-hidden="true" className="font-['Amiri',serif] text-[2.6rem] leading-none font-bold text-sand transition-colors duration-300 group-[.is-active]:text-accent md:text-[3.6rem]">
+              <span aria-hidden="true" className="font-display text-[2.6rem] leading-none font-bold text-sand transition-colors duration-300 group-[.is-active]:text-accent md:text-[3.6rem]">
                 {String(i + 1).padStart(2, '0')}
               </span>
               <div>

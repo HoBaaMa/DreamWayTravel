@@ -1,4 +1,6 @@
 import { useEffect, type CSSProperties, type ReactNode } from 'react'
+import { tr } from '../i18n/locale'
+import { DEMO_NOTICE, DEMO_NOTICE_EN } from '../data/packages'
 
 /** Forward arrow. Drawn pointing right, mirrored in RTL because its meaning is directional. */
 export function Arrow({ className = '' }: { className?: string }) {
@@ -28,7 +30,7 @@ export function MenuIcon({ open }: { open: boolean }) {
 }
 
 /** Marks illustrative content that must not be read as a verified business fact. */
-export function DemoTag({ children = 'محتوى تجريبي', className = '' }: { children?: ReactNode; className?: string }) {
+export function DemoTag({ children = tr('محتوى تجريبي', 'Sample content'), className = '' }: { children?: ReactNode; className?: string }) {
   return (
     <span
       className={`inline-flex items-center gap-1.5 rounded-sm border border-current/35 px-2 py-0.5 font-plex text-[11px] leading-5 font-medium ${className}`}
@@ -97,7 +99,7 @@ export function DemoNotice({ className = '', tone = 'light' }: { className?: str
       } ${className}`}
     >
       <InfoIcon className="mt-1 h-4 w-4 shrink-0" />
-      هذه باقات تجريبية لأغراض العرض، وسيتم تحديثها بالرحلات الفعلية قريباً.
+      {tr(DEMO_NOTICE, DEMO_NOTICE_EN)}
     </p>
   )
 }
@@ -165,7 +167,7 @@ const metaTag = (selector: string) => document.head.querySelector<HTMLMetaElemen
  */
 export function useDocumentTitle(title: string, description?: string) {
   useEffect(() => {
-    const fullTitle = title ? `${title} | DreamWay Travel` : 'DreamWay Travel | اكتشف رحلتك القادمة'
+    const fullTitle = title ? `${title} | DreamWay Travel` : tr('DreamWay Travel | اكتشف رحلتك القادمة', 'DreamWay Travel | Discover your next journey')
     defaultMeta ??= { description: metaTag('meta[name="description"]')?.content ?? '' }
     const desc = description || defaultMeta.description
     document.title = fullTitle

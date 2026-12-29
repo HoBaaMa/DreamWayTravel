@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap');
 @import 'tailwindcss';
 
 /* DreamWay Travel brand tokens (agreed working palette). */
@@ -14,12 +14,19 @@
 
   --font-plex: 'IBM Plex Sans Arabic', system-ui, sans-serif;
   --font-kufi: 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', sans-serif;
+  --font-display: 'Amiri', serif; /* expressive hero accents */
 }
 
 /* English (LTR): Latin faces take over the same two roles, so components need no changes. */
 html:lang(en) {
   --font-plex: 'IBM Plex Sans', system-ui, sans-serif;
-  --font-kufi: 'Plus Jakarta Sans', 'IBM Plex Sans', sans-serif;
+  --font-kufi: 'Sora', 'IBM Plex Sans', sans-serif;
+  --font-display: 'Sora', 'IBM Plex Sans', sans-serif;
+}
+/* Sora has no italic; keep accents upright and tighten the large display sizes. */
+html:lang(en) .font-display {
+  font-style: normal;
+  letter-spacing: -0.025em;
 }
 
 @layer base {
