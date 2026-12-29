@@ -2,7 +2,6 @@ import { useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import Link from "../i18n/Link";
 import { useLocale } from "../i18n/locale";
-import LanguageSwitch from "../components/LanguageSwitch";
 import { places, findPlace, journeys, packageNames } from "../data/maps";
 import { tripsFor } from "../data/destinations";
 import { Arrow, SearchIcon, useDocumentTitle } from "../components/ui";
@@ -119,7 +118,6 @@ export default function MapExplorer() {
             )}
           </p>
         </div>
-        <LanguageSwitch className="shrink-0 rounded-full border border-sand bg-white px-3 hover:border-ocean md:px-5" />
       </div>
       <div
         ref={explorer}
