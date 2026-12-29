@@ -277,7 +277,7 @@ export default function HeroShowcase() {
         <div className="hero-in flex items-center justify-between gap-4 px-5 lg:block lg:px-0" style={delay(760)}>
           <h2 className="hidden font-kufi text-2xl leading-[1.5] font-bold lg:block">{tr('خطّط لرحلتك على مزاجك', 'Plan your trip your way')}</h2>
           <div className="mt-3 hidden items-center gap-3 lg:flex">
-            <div className="flex -space-x-2.5 rtl:space-x-reverse" aria-hidden="true">
+            <div className="flex -space-x-2.5" aria-hidden="true">
               {heroSlides.map((s) => (
                 <img key={s.destinationId} src={s.image.src} alt="" loading="lazy" className="h-9 w-9 rounded-full border-2 border-sand object-cover" />
               ))}

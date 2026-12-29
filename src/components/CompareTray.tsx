@@ -38,7 +38,7 @@ export default function CompareTray() {
     <>
       <div className="animate-rise fixed inset-x-0 bottom-0 z-30 px-3 pb-3 md:px-8 md:pb-5">
         <div className="mx-auto flex max-w-3xl items-center gap-3 rounded-3xl border border-charcoal/10 bg-paper/95 p-2.5 shadow-[0_18px_44px_-22px_rgba(32,41,44,0.6)] backdrop-blur">
-          <div className="flex -space-x-3 ps-1 rtl:space-x-reverse" aria-hidden="true">
+          <div className="flex -space-x-3 ps-1" aria-hidden="true">
             {thumbs.map((p) => (
               <img key={p!.slug} src={p!.images[0].src} alt="" className="animate-pop h-10 w-10 rounded-full border-2 border-paper object-cover" />
             ))}

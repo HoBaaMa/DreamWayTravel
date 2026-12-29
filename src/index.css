@@ -188,6 +188,12 @@ html:lang(en) .font-kufi { letter-spacing: -0.01em; }
 .group:hover .arrow-nudge {
   translate: calc(var(--fwd) * 4px) 0;
 }
+/* Back arrows reuse the forward arrow turned around; `translate` is applied in the parent's
+   space, so they must nudge the other way to keep pointing where they move. */
+:where(a, button):hover > .arrow-nudge.rotate-180,
+.group:hover .arrow-nudge.rotate-180 {
+  translate: calc(var(--fwd) * -4px) 0;
+}
 
 /* ── Hero choreography (home, trips intro, trip details) ─────────────────── */
 .hero-line {

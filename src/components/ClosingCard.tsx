@@ -42,7 +42,7 @@ export default function ClosingCard({
                 <Arrow className="text-xl" />
               </Link>
             ) : (
-              <a style={{ fontFamily: "\"Playfair Display\"" }} href="#feel" className={primaryClass}>
+              <a style={tr(undefined, { fontFamily: "'Playfair Display', serif" })} href="#feel" className={primaryClass}>
                 {PRIMARY_CTA.label[locale]}
                 <Arrow className="text-xl" />
               </a>
