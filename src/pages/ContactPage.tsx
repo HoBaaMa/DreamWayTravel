@@ -41,7 +41,7 @@ function Hero() {
           <div className="hero-in" style={delay(60)}>
             <Eyebrow>{tr('تواصل معنا', 'Contact us')}</Eyebrow>
           </div>
-          <h1 id="contact-title" className="mt-6 font-kufi text-[clamp(2.15rem,5.4vw,4.1rem)] leading-[1.5] font-bold text-ocean">
+          <h1 id="contact-title" className="mt-6 font-kufi text-[clamp(2.1rem,5vw,3.9rem)] leading-[1.5] font-bold text-ocean [text-wrap:balance]">
             <HeroLines
               lines={[
                 tr('خلينا نبدأ رحلتك', "Let's start your journey"),
@@ -56,16 +56,16 @@ function Hero() {
           <p className="hero-in mt-6 max-w-xl text-lg leading-[1.9] text-charcoal/80 md:text-xl" style={delay(520)}>
             {tr('عندك سؤال أو محتاج مساعدة في اختيار رحلتك القادمة؟ فريقنا جاهز يسمعك ويساعدك.', 'Have a question or need help choosing your next trip? Our team is ready to listen and help.')}
           </p>
-          <div className="hero-in mt-8 flex flex-col gap-3 sm:flex-row sm:items-start" style={delay(680)}>
-            <a href="#inquiry" className="press inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-ocean px-7 font-kufi text-base font-bold text-paper hover:bg-ocean-deep">
+          <div className="hero-in mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start" style={delay(680)}>
+            <a href="#inquiry" className="press inline-flex min-h-14 items-center justify-center gap-3 whitespace-nowrap rounded-xl bg-ocean px-7 font-kufi text-base font-bold text-paper hover:bg-ocean-deep">
               {tr('ابدأ استفسارك', 'Start your inquiry')}
               <Arrow className="text-xl" />
             </a>
-            <WhatsAppButton message={whatsappMessage()} size="lg" />
+            <WhatsAppButton message={whatsappMessage()} size="lg" className="whitespace-nowrap" />
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-2xl pb-10 lg:col-span-6 lg:max-w-none lg:pb-0">
+        <div className="relative mx-auto w-full max-w-2xl sm:pb-10 lg:col-span-6 lg:max-w-none lg:pb-0">
           {/* Dashed route from the headline to the photo, ending at a pin. Decorative. */}
           <svg aria-hidden="true" viewBox="0 0 220 120" fill="none" className="absolute -top-12 end-[8%] z-10 w-40 text-ocean ltr:-scale-x-100 md:w-52">
             <path className="about-hero-path" pathLength="1" d="M215 100C170 20 90 110 40 40" stroke="currentColor" strokeWidth="2" strokeDasharray="0.03 0.04" strokeLinecap="round" />
@@ -82,8 +82,8 @@ function Hero() {
               style={delay(140)}
             />
           </figure>
-          {/* Postcard: the ways to reach us. */}
-          <div className="hero-in absolute -bottom-2 start-3 w-[min(17rem,72%)] rotate-[-3deg] rounded-2xl bg-white p-4 shadow-[0_24px_50px_-24px_rgba(23,26,43,0.55)] sm:start-6 lg:-bottom-8 lg:-start-8" style={delay(900)}>
+          {/* Postcard: the ways to reach us. Phones tuck it under the photo so the picture stays visible; larger screens overlap the corner. */}
+          <div className="hero-in relative z-10 -mt-12 ms-4 w-[min(17rem,80%)] rotate-[-3deg] rounded-2xl bg-white p-4 shadow-[0_24px_50px_-24px_rgba(23,26,43,0.55)] sm:absolute sm:-bottom-2 sm:start-6 sm:mt-0 sm:ms-0 lg:-bottom-8 lg:-start-8" style={delay(900)}>
             <p className="font-kufi text-sm font-bold text-ocean">{tr('اختار اللي يريحك', 'Choose what suits you')}</p>
             <ul className="mt-3 grid gap-2 text-sm">
               {[
