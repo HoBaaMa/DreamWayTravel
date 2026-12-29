@@ -8,7 +8,7 @@ import InquiryCTA from '../components/InquiryCTA'
 import { TripMap } from '../components/DetailMap'
 import PackageCard from '../components/PackageCard'
 import Breadcrumbs from '../components/Breadcrumbs'
-import { Arrow, CheckIcon, CrossIcon, DemoNotice, Eyebrow, HeroLines, delay, useDocumentTitle } from '../components/ui'
+import { Arrow, CheckIcon, CrossIcon, Eyebrow, HeroLines, delay, useDocumentTitle } from '../components/ui'
 import { destinationsForPackage } from '../data/destinations'
 import { daysLabel, formatPrice, getPackage, nightsLabel, relatedPackages, typeLabel } from '../data/packages'
 import NotFoundPage from './NotFoundPage'
@@ -86,7 +86,6 @@ export default function TripDetailPage() {
                 {picked ? tr('في المقارنة', 'In comparison') : isFull ? tr('المقارنة ممتلئة (4)', 'Comparison full (4)') : tr('أضف للمقارنة', 'Add to compare')}
               </button>
             </div>
-            <DemoNotice className="mt-7" />
           </div>
           <figure className="relative -order-1 lg:order-none">
             <img
@@ -158,7 +157,7 @@ export default function TripDetailPage() {
           <h2 id="itinerary-title" data-reveal="mask" className="mt-4 font-kufi text-3xl leading-[1.45] font-bold md:text-4xl">
             {tr('يوم بيوم', 'Day by day')}
           </h2>
-          <p className="mt-3 text-charcoal/70">{tr('برنامج مقترح لأغراض العرض، قابل للتعديل.', 'A suggested programme for demonstration, open to changes.')}</p>
+          <p className="mt-3 text-charcoal/70">{tr('برنامج مقترح، قابل للتعديل.', 'A suggested programme, open to changes.')}</p>
           <div className="mt-6">
             <TripMap key={pkg.slug} pkg={pkg} />
           </div>
@@ -172,7 +171,6 @@ export default function TripDetailPage() {
           <h2 id="included-title" data-reveal="mask" className="mt-4 font-kufi text-3xl leading-[1.45] font-bold md:text-4xl">
             {tr('يشمل ولا يشمل', 'Included and not included')}
           </h2>
-          <p className="mt-3 text-charcoal/70">{tr('قائمة توضيحية، ولا تمثل خدمات مؤكدة.', 'An illustrative list, not confirmed services.')}</p>
           <div data-reveal="stagger" className="mt-8 grid gap-5 md:grid-cols-2">
             <div className="rounded-3xl bg-white p-6 md:p-8">
               <h3 className="font-kufi text-xl font-bold text-ocean-deep">{tr('يشمل', 'Included')}</h3>

@@ -260,8 +260,8 @@ export default function DreamyChatPanel({
                   <Message>
                     {recommendations.length
                       ? en
-                        ? "Here are my suggestions based on your preferences. Prices are illustrative, not live quotes."
-                        : "لقيتلك رحلات ممكن تناسبك! شوف ترشيحاتي. الأسعار تجريبية مش عروض حجز."
+                        ? "Here are my suggestions based on your preferences."
+                        : "لقيتلك رحلات ممكن تناسبك! شوف ترشيحاتي."
                       : en
                         ? "No close matches this time. Try a different budget, destination or interest."
                         : "ملقيتش رحلة قريبة من اختياراتك. جرّب تغيّر الميزانية أو الوجهة أو الاهتمامات."}

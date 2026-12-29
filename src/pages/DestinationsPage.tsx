@@ -47,7 +47,7 @@ function span(i: number, n: number) {
 export default function DestinationsPage() {
   useDocumentTitle(
     tr('الوجهات', 'Destinations'),
-    tr('اكتشف وجهات DreamWay Travel داخل مصر وخارجها: من دهب وسيوة والأقصر لإسطنبول وجورجيا، وشوف الباقات التجريبية المرتبطة بكل وجهة.', 'Discover DreamWay Travel destinations in Egypt and abroad, from Dahab, Siwa and Luxor to Istanbul and Georgia, and see the sample packages for each one.'),
+    tr('اكتشف وجهات DreamWay Travel داخل مصر وخارجها: من دهب وسيوة والأقصر لإسطنبول وجورجيا، وشوف الباقات المرتبطة بكل وجهة.', 'Discover DreamWay Travel destinations in Egypt and abroad, from Dahab, Siwa and Luxor to Istanbul and Georgia, and see the packages for each one.'),
   )
   const { values: f, set, reset } = useFilterParams(filterKeys)
   const feel = feels.find((x) => x.id === f.feel)
@@ -92,9 +92,6 @@ export default function DestinationsPage() {
               </a>
               <span className="text-sm text-charcoal/70">{tr(`${destinationsLabel(destinations.length)} للعرض`, `${destinationsLabel(destinations.length)} to explore`)}</span>
             </div>
-            <p className="hero-in mt-6 max-w-xl text-sm leading-[1.8] text-charcoal/70" style={delay(680)}>
-              {tr('الأوصاف والصور توضيحية لأغراض العرض، والباقات المرتبطة تجريبية.', 'Descriptions and photos are illustrative, and the related packages are samples.')}
-            </p>
           </div>
           {/* A postcard route across four destinations, over a lead photo. Decorative. */}
           <div aria-hidden="true" className="relative">
@@ -150,7 +147,7 @@ export default function DestinationsPage() {
               </fieldset>
               <label className="inline-flex min-h-11 cursor-pointer items-center gap-3 self-start rounded-full border-2 border-charcoal/12 ps-3 pe-4 font-kufi text-sm font-bold has-[:checked]:border-ocean md:self-auto">
                 <input type="checkbox" checked={!!f.trips} onChange={(e) => set('trips', e.target.checked ? '1' : '')} className="h-5 w-5 accent-[var(--color-ocean)]" />
-                {tr('فيها باقات متاحة للعرض بس', 'Only destinations with sample packages')}
+                {tr('فيها باقات بس', 'Only destinations with packages')}
               </label>
             </div>
           </div>
@@ -174,7 +171,7 @@ export default function DestinationsPage() {
       <ClosingCard
         artwork="tickets"
         title={tr('لقيت الوجهة؟ شوف الرحلة.', 'Found your destination? See the trip.')}
-        text={tr('كل الباقات التجريبية في مكان واحد، بمسارها ومدتها ونوعها. صفّي وقارن قبل ما تقرّر.', 'All sample packages in one place, with route, length and type. Filter and compare before you decide.')}
+        text={tr('كل الباقات في مكان واحد، بمسارها ومدتها ونوعها. صفّي وقارن قبل ما تقرّر.', 'All packages in one place, with route, length and type. Filter and compare before you decide.')}
         action={{ to: '/trips', label: tr('تصفّح كل الباقات', 'Browse all packages') }}
         secondary={{ to: '/#feel', label: tr('ابدأ بإحساس', 'Start with a feeling') }}
       />

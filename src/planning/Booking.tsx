@@ -82,8 +82,8 @@ export default function Booking({ pkg, en = currentLocale() === 'en' }: { pkg: T
           </div>
           <p className="rounded-xl bg-sky/20 p-3 text-sm">
             {t(
-              `كل الأسعار والترقيات والحماية تقديرات تجريبية. التاريخ ما بيغيّرش السعر ومش تأكيد للتوافر.`,
-              `All prices, upgrades and protection are demo estimates. Dates do not affect pricing or confirm availability.`,
+              `كل الأسعار والترقيات والحماية تقديرية. التاريخ ما بيغيّرش السعر ومش تأكيد للتوافر.`,
+              `All prices, upgrades and protection are estimates. Dates do not affect pricing or confirm availability.`,
             )}
           </p>
           {review ? (
@@ -142,7 +142,7 @@ export default function Booking({ pkg, en = currentLocale() === 'en' }: { pkg: T
               {!price && (
                 <p role="alert" className="text-danger">
                   {t(
-                    `اكتب عدد صحيح من 1 إلى 99 للتقدير التجريبي.`,
+                    `اكتب عدد صحيح من 1 إلى 99.`,
                     `Enter a whole number from 1 to 99.`,
                   )}
                 </p>

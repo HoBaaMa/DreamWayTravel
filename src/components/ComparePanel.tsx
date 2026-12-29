@@ -2,7 +2,6 @@ import Link from '../i18n/Link'
 import { tr } from '../i18n/locale'
 import { COMPARE_MAX, useCompare } from '../compare/useCompare'
 import { daysLabel, formatPrice, nightsLabel, packages, typeLabel, type TravelPackage } from '../data/packages'
-import { DemoNotice } from './ui'
 import { routeLine } from '../data/en/stops'
 
 // Built per render so the labels follow the current language.
@@ -119,7 +118,6 @@ export default function ComparePanel({ headingId = 'compare-title' }: { headingI
           ))}
         </dl>
       </div>
-      <DemoNotice className="mt-6" />
     </div>
   )
 }

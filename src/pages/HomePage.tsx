@@ -8,7 +8,7 @@ import { useCompare } from '../compare/useCompare'
 import ComparePanel from '../components/ComparePanel'
 import ClosingCard from '../components/ClosingCard'
 import HeroShowcase from '../components/HeroShowcase'
-import { Arrow, DemoNotice, Eyebrow, useDocumentTitle } from '../components/ui'
+import { Arrow, Eyebrow, useDocumentTitle } from '../components/ui'
 import { tiltHandlers } from '../motion/motion'
 import { byId, destinations, feels, type FeelId, type Scope } from '../data/landing'
 import { daysLabel, destinationsLabel, featuredPackages, formatPrice, typeLabel, type TravelPackage } from '../data/packages'
@@ -125,7 +125,7 @@ export default function HomePage() {
             </div>
 
             <p className="sr-only" aria-live="polite">
-              {tr(`اخترت ${activeFeel.word}. ${activeFeel.dests.length} وجهات مقترحة و${matching.length} رحلات نموذجية مناسبة.`, `You chose ${activeFeel.word}. ${activeFeel.dests.length} suggested destinations and ${matching.length} matching sample trips.`)}
+              {tr(`اخترت ${activeFeel.word}. ${activeFeel.dests.length} وجهات مقترحة و${matching.length} رحلات مناسبة.`, `You chose ${activeFeel.word}. ${activeFeel.dests.length} suggested destinations and ${matching.length} matching trips.`)}
             </p>
             <div key={feel} className="animate-fade mt-8 grid gap-8 rounded-3xl bg-white p-6 md:mt-10 md:grid-cols-[1fr_1.5fr] md:gap-12 md:p-10">
               <div className="flex flex-col">
@@ -250,7 +250,7 @@ export default function HomePage() {
 
             {shown.length === 0 ? (
               <div className="mt-8 rounded-3xl border-2 border-dashed border-paper/20 p-10 text-center">
-                <p className="text-paper/75">{tr('مفيش وجهات توضيحية بالاختيار ده.', 'No illustrative destinations match this choice.')}</p>
+                <p className="text-paper/75">{tr('مفيش وجهات بالاختيار ده.', 'No destinations match this choice.')}</p>
                 <button type="button" onClick={() => {
                     setScope('all')
                     setFeelOnly(false)
@@ -339,7 +339,7 @@ export default function HomePage() {
                     </>
                   ) : (
                     <>
-                      {tr('مفيش رحلة نموذجية لإحساس', 'No sample trip for')} <span className="font-bold text-ocean-deep">{activeFeel.word}</span>{tr(' لسه، وده كل المعروض.', ' yet, so here is everything.')}
+                      {tr('مفيش رحلة لإحساس', 'No trip for')} <span className="font-bold text-ocean-deep">{activeFeel.word}</span>{tr(' لسه، وده كل المعروض.', ' yet, so here is everything.')}
                     </>
                   )}
                 </p>
@@ -353,7 +353,6 @@ export default function HomePage() {
                 <Arrow />
               </Link>
             </div>
-            <DemoNotice className="mt-6 max-w-3xl" />
 
             <div data-reveal="stagger" className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
               {orderedTrips.map((t) => (
@@ -573,7 +572,6 @@ function TripCard({
           className="h-full w-full object-cover transition-[scale] duration-700 ease-[var(--ease-out)] group-hover:scale-[1.07]"
         />
         <span className="absolute start-3 top-3 flex flex-wrap gap-1.5">
-          <span className="rounded-full bg-white px-3 py-1 text-xs font-medium">{tr('باقة تجريبية', 'Sample package')}</span>
           {match && <span className="animate-fade rounded-full bg-ocean px-3 py-1 font-kufi text-xs font-bold text-paper">{tr(`يناسب ${matchWord}`, `Fits ${matchWord}`)}</span>}
         </span>
       </div>

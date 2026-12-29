@@ -6,7 +6,7 @@ import ClosingCard from '../components/ClosingCard'
 import CompareTray from '../components/CompareTray'
 import DestinationCard from '../components/DestinationCard'
 import PackageCard from '../components/PackageCard'
-import { Arrow, DemoNotice, Eyebrow, HeroLines, delay, useDocumentTitle } from '../components/ui'
+import { Arrow, Eyebrow, HeroLines, delay, useDocumentTitle } from '../components/ui'
 import { getDestination, relatedDestinations, tripsFor } from '../data/destinations'
 import { destinationFeels, feels } from '../data/landing'
 import { packagesLabel } from '../data/packages'
@@ -20,7 +20,7 @@ export default function DestinationDetailPage() {
   const d = getDestination(slug)
   useDocumentTitle(
     d ? `${d.name}: ${d.tagline}` : tr('الوجهة غير موجودة', 'Destination not found'),
-    d ? tr(`${d.shortDescription} اكتشف ${d.name} والباقات التجريبية المرتبطة بيها مع DreamWay Travel.`, `${d.shortDescription} Discover ${d.name} and its sample packages with DreamWay Travel.`) : undefined,
+    d ? tr(`${d.shortDescription} اكتشف ${d.name} والباقات المرتبطة بيها مع DreamWay Travel.`, `${d.shortDescription} Discover ${d.name} and its packages with DreamWay Travel.`) : undefined,
   )
   if (!d) return <NotFoundPage message={tr('الوجهة اللي بتدوّر عليها مش موجودة أو اتشالت.', "The destination you're looking for doesn't exist or has been removed.")} />
 
@@ -37,7 +37,7 @@ export default function DestinationDetailPage() {
     ...(d.region !== d.country ? [[tr('المنطقة', 'Region'), d.region] as [string, string]] : []),
     [tr('الاتجاه', 'Where'), scopeLabel(d.scope)],
     ...(feelWords.length ? [[tr('يناسب إحساس', 'Suits the mood'), feelWords.join(' · ')] as [string, string]] : []),
-    [tr('الباقات التجريبية', 'Sample packages'), trips.length ? packagesLabel(trips.length) : tr('لا توجد بعد', 'None yet')],
+    [tr('الباقات', 'Packages'), trips.length ? packagesLabel(trips.length) : tr('لا توجد بعد', 'None yet')],
   ]
 
   return (
@@ -165,7 +165,6 @@ export default function DestinationDetailPage() {
           </div>
           {trips.length > 0 ? (
             <>
-              <DemoNotice className="mt-6 max-w-3xl" />
               <ul data-reveal="stagger" className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                 {trips.map((p) => (
                   <li key={p.slug} className="flex">
@@ -177,7 +176,7 @@ export default function DestinationDetailPage() {
           ) : (
             <div className="mt-8 rounded-3xl border-2 border-dashed border-charcoal/15 px-6 py-14 text-center">
               <p className="font-kufi text-2xl font-bold">{tr(`لسه مفيش باقات إلى ${d.name}`, `No packages to ${d.name} yet`)}</p>
-              <p className="mx-auto mt-3 max-w-md leading-[1.8] text-charcoal/70">{tr('بنجهّز الرحلات الفعلية. لحد ما تتوفر، تقدر تتصفّح الباقات التجريبية لوجهات تانية.', "We're preparing the real trips. Until then, you can browse the sample packages for other destinations.")}</p>
+              <p className="mx-auto mt-3 max-w-md leading-[1.8] text-charcoal/70">{tr('بنجهّز رحلات لهذه الوجهة. لحد ما تتوفر، تقدر تتصفّح باقات الوجهات التانية.', "We're preparing trips for this destination. Until then, you can browse packages for other destinations.")}</p>
               <Link to="/trips" viewTransition className="press mt-6 inline-flex min-h-12 items-center gap-2 rounded-xl bg-ocean px-6 font-kufi text-sm font-bold text-paper hover:bg-ocean-deep">
                 {tr('تصفّح كل الباقات', 'Browse all packages')}
                 <Arrow />
@@ -209,7 +208,7 @@ export default function DestinationDetailPage() {
       <ClosingCard
         artwork="explorer"
         title={tr('لسه بتدوّر على وجهتك؟', 'Still looking for your destination?')}
-        text={tr('قلّب بين باقي الوجهات، أو روح على كل الباقات التجريبية وقارن بينها.', 'Browse the other destinations, or head to all the sample packages and compare them.')}
+        text={tr('قلّب بين باقي الوجهات، أو روح على كل الباقات وقارن بينها.', 'Browse the other destinations, or head to all the packages and compare them.')}
         action={{ to: '/destinations', label: tr('كل الوجهات', 'All destinations') }}
         secondary={{ to: '/trips', label: tr('كل الباقات', 'All packages') }}
       />

@@ -41,7 +41,6 @@ export default function PackageCard({ pkg, headingLevel = 'h3', translation, rec
           </span>
         )}
         <span className="absolute start-3 top-3 flex flex-wrap gap-1.5">
-          <span className="rounded-full bg-white px-3 py-1 text-xs font-medium">{translation ? 'Demo trip' : tr('باقة تجريبية', 'Sample package')}</span>
           <span className="rounded-full bg-ocean px-3 py-1 font-kufi text-xs font-bold text-paper">{translation?.category ?? typeLabel(pkg.type)}</span>
         </span>
       </div>

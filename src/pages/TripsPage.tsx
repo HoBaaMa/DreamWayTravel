@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import CompareTray, { trapFocus } from '../components/CompareTray'
 import { ActiveFilters, ChoiceChip, EmptyResults, SearchField, useFilterParams } from '../components/filters'
 import PackageCard from '../components/PackageCard'
-import { Arrow, CrossIcon, DemoNotice, Eyebrow, FilterIcon, HeroLines, delay, useDocumentTitle } from '../components/ui'
+import { Arrow, CrossIcon, Eyebrow, FilterIcon, HeroLines, delay, useDocumentTitle } from '../components/ui'
 import {
   durationBuckets,
   normalizeArabic,
@@ -92,7 +92,6 @@ export default function TripsPage() {
               <span className="text-sm text-charcoal/70">{tr(`${packagesLabel(packages.length)} للعرض`, `${packagesLabel(packages.length)} to explore`)}</span>
             </div>
             <div className="hero-in mt-8 max-w-xl" style={delay(680)}>
-              <DemoNotice />
             </div>
           </div>
           <div className="grid h-[320px] grid-cols-5 grid-rows-2 gap-3 sm:h-[420px] lg:h-[500px]" aria-hidden="true">

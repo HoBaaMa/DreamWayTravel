@@ -262,7 +262,7 @@ export default function InquiryForm() {
                     </Field>
                   )}
                   {fields.includes('package') && (
-                    <Field f="package" label={tr('الباقة', 'Package')} error={errors.package} hint={tr('الباقات المعروضة تجريبية لأغراض العرض.', 'The packages shown are samples for demonstration.')} className="sm:col-span-2">
+                    <Field f="package" label={tr('الباقة', 'Package')} error={errors.package} className="sm:col-span-2">
                       <Select {...props('package')} className={inputState(errors.package)}>
                         <option value="">{tr('اختار باقة', 'Choose a package')}</option>
                         {(['in', 'out'] as const).map((scope) => (

@@ -78,8 +78,8 @@ export default function MapExplorer() {
       .includes(query.trim().toLowerCase()),
   );
   const disclaimer = t(
-    "مسارات تقريبية للعرض، وليست للملاحة.",
-    "Illustrative routes, not navigation directions.",
+    "مسارات تقريبية، وليست للملاحة.",
+    "Approximate routes, not navigation directions.",
   );
   return (
     <section
@@ -279,7 +279,7 @@ export default function MapExplorer() {
                     </Link>
                   </div>
                 )}
-                <h3 className="mt-5 font-bold">{t("باقات تجريبية", "Sample packages")}</h3>
+                <h3 className="mt-5 font-bold">{t("الباقات", "Packages")}</h3>
                 {trips.map((pkg) => (
                   <Link
                     key={pkg.slug}

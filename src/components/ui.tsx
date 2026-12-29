@@ -1,6 +1,5 @@
 import { useEffect, type CSSProperties, type ReactNode } from 'react'
 import { tr } from '../i18n/locale'
-import { DEMO_NOTICE, DEMO_NOTICE_EN } from '../data/packages'
 
 /** Forward arrow. Drawn pointing right, mirrored in RTL because its meaning is directional. */
 export function Arrow({ className = '' }: { className?: string }) {
@@ -25,18 +24,6 @@ export function MenuIcon({ open }: { open: boolean }) {
     <span aria-hidden="true" className="relative block h-6 w-6">
       <span className={`${line} top-[7px] ${open ? 'translate-y-[4.5px] rotate-45' : ''}`} />
       <span className={`${line} top-[16px] ${open ? '-translate-y-[4.5px] -rotate-45' : ''}`} />
-    </span>
-  )
-}
-
-/** Marks illustrative content that must not be read as a verified business fact. */
-export function DemoTag({ children = tr('محتوى تجريبي', 'Sample content'), className = '' }: { children?: ReactNode; className?: string }) {
-  return (
-    <span
-      className={`inline-flex items-center gap-1.5 rounded-sm border border-current/35 px-2 py-0.5 font-plex text-[11px] leading-5 font-medium ${className}`}
-    >
-      <span className="h-1.5 w-1.5 rounded-full bg-current opacity-70" aria-hidden="true" />
-      {children}
     </span>
   )
 }
@@ -88,21 +75,6 @@ export function HeroLines({ lines, start = 120, step = 130 }: { lines: ReactNode
 
 /** Inline style helper for animation delays used by the hero classes. */
 export const delay = (ms: number) => ({ '--d': ms }) as CSSProperties
-
-/** The required demonstration-content notice, shown wherever sample packages appear. */
-export function DemoNotice({ className = '', tone = 'light' }: { className?: string; tone?: 'light' | 'dark' }) {
-  return (
-    <p
-      role="note"
-      className={`flex items-start gap-3 rounded-2xl border px-4 py-3 text-sm leading-[1.8] ${
-        tone === 'dark' ? 'border-paper/25 text-paper' : 'border-sand bg-sand/20 text-charcoal'
-      } ${className}`}
-    >
-      <InfoIcon className="mt-1 h-4 w-4 shrink-0" />
-      {tr(DEMO_NOTICE, DEMO_NOTICE_EN)}
-    </p>
-  )
-}
 
 const iconProps = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'aria-hidden': true } as const
 

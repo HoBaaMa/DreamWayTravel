@@ -15,7 +15,7 @@ export default function InquiryCTA({ packageTitle, slug }: { packageTitle: strin
         {tr('عايز تسأل عن الباقة دي؟', 'Have a question about this package?')}
       </h2>
       <p className="mt-3 max-w-xl text-base leading-[1.8]">
-        {tr(`«${packageTitle}» باقة تجريبية. افتح نموذج الاستفسار وهتلاقي الباقة مختارة تلقائيًا.`, `“${packageTitle}” is a sample package. Open the inquiry form and it will already be selected for you.`)}
+        {tr(`افتح نموذج الاستفسار وهتلاقي باقة «${packageTitle}» مختارة تلقائيًا.`, `Open the inquiry form and “${packageTitle}” will already be selected for you.`)}
       </p>
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-start">
         <Link

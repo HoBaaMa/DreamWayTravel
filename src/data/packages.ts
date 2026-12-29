@@ -6,8 +6,6 @@ import { enCount, tr } from '../i18n/locale'
 import { localize } from '../i18n/localize'
 import { durationBucketsEn, packagesEn, priceBucketsEn, tripTypesEn } from './en/packages'
 
-export const DEMO_NOTICE = 'هذه باقات تجريبية لأغراض العرض، وسيتم تحديثها بالرحلات الفعلية قريباً.'
-export const DEMO_NOTICE_EN = 'These are sample packages for demonstration and will be replaced with real trips soon.'
 
 export type TripTypeId = 'adventure' | 'beach' | 'culture' | 'family' | 'city' | 'honeymoon'
 
